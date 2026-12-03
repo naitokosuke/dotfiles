@@ -6,7 +6,7 @@ description: Hands a GitHub issue off to `herdr-issue`, which opens a dedicated 
 # start-issue: start an issue with `herdr-issue`
 
 Work on an issue happens in its own worktree, not in the checkout you are in.
-`herdr-issue` creates (or reopens) the worktree `<repo>---<number>-<slug>`, groups it as a Herdr space under the repository and starts Claude there with the issue URL as the first prompt.
+`herdr-issue` creates (or reopens) the worktree `<repo>---<number>-<slug>`, opens it as a Herdr space of its own and starts Claude there with the issue URL as the first prompt.
 
 ## Already in the issue's worktree
 
