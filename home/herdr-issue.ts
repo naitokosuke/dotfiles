@@ -33,12 +33,16 @@ const commonDir = (await $`git rev-parse --path-format=absolute --git-common-dir
 const root = commonDir.replace(/\/\.git$/, "");
 const path = `${root}---${branch}`;
 
-// `herdr worktree` rather than `herdr workspace create --cwd`: Herdr then
-// groups the space under the repository's space (tree) instead of adding an
-// unrelated top-level space (flat).
-const action = existsSync(path)
-  ? $`herdr worktree open --cwd ${root} --path ${path} --focus`
-  : $`herdr worktree create --cwd ${root} --branch ${branch} --path ${path} --focus`;
-const { result } = await action.json();
+// git rather than `herdr worktree create/open`, which would group the space
+// under the repository's space (tree): `herdr workspace create --cwd` opens a
+// top-level space of its own (flat, #648).
+if (!existsSync(path)) {
+  const exists =
+    (await $`git -C ${root} show-ref --quiet refs/heads/${branch}`.nothrow()).exitCode === 0;
+  await (exists
+    ? $`git -C ${root} worktree add ${path} ${branch}`
+    : $`git -C ${root} worktree add -b ${branch} ${path}`);
+}
+const { result } = await $`herdr workspace create --cwd ${path} --focus`.json();
 
 await $`herdr agent start issue-${number} --kind claude --timeout 120000 --pane ${result.root_pane.pane_id} -- ${url}`;
