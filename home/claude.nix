@@ -4,6 +4,7 @@
 # ./claude-sandbox.nix and the MCP integration from ./mcp.nix.
 {
   inputs,
+  pkgs,
   ...
 }:
 
@@ -111,12 +112,19 @@
   ## Rules and skills
   # CLAUDE.md and the rules live in ./claude-context and are installed from
   # the store, so they cannot dangle (#535). Skills come from the locked
-  # skill-skill-skill input, the single source for both their names and their
-  # content, so a skill change arrives with
+  # skill-skill-skill input, so a change there arrives with
   #   nix flake update skill-skill-skill
-  # home-manager links the files one by one, which leaves room for the MCP
-  # plugin it installs into the same directory.
+  # and from ./claude-skills for those tied to this repository's own tools,
+  # such as start-issue for herdr-issue (#645). The two are joined into one
+  # directory, so home-manager still links the files one by one, which leaves
+  # room for the MCP plugin it installs into the same directory.
   programs.claude-code.context = ./claude-context/CLAUDE.md;
   programs.claude-code.rulesDir = ./claude-context/rules;
-  programs.claude-code.skills = "${inputs.skill-skill-skill}/.claude/skills";
+  programs.claude-code.skills = pkgs.symlinkJoin {
+    name = "claude-skills";
+    paths = [
+      "${inputs.skill-skill-skill}/.claude/skills"
+      ./claude-skills
+    ];
+  };
 }
