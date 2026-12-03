@@ -41,4 +41,4 @@ const action = existsSync(path)
   : $`herdr worktree create --cwd ${root} --branch ${branch} --path ${path} --focus`;
 const { result } = await action.json();
 
-await $`herdr agent start issue-${number} --kind claude --pane ${result.root_pane.pane_id} -- ${url}`;
+await $`herdr agent start issue-${number} --kind claude --timeout 120000 --pane ${result.root_pane.pane_id} -- ${url}`;
