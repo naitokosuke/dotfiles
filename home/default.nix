@@ -17,6 +17,7 @@
     ./git.nix
     ./gomi.nix
     ./gwq.nix
+    ./herdr.nix
     ./mcp.nix
     ./nh.nix
     ./playwright.nix
