@@ -106,11 +106,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1796306097,
-        "narHash": "sha256-by/cGlnqHg3dm34gkyK8lPQkfHdbn/0dtdYO2R/BoqA=",
+        "lastModified": 1796307814,
+        "narHash": "sha256-9rKygvLmEO4AhYWvIiKLjjf8xQKu2ZJJmVHSl1GQa2o=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "d69844d749ba48f97e5d860106f8cdec573c2f67",
+        "rev": "db24287594f7f9bb51fecf0911d0b28a97073ac7",
         "type": "github"
       },
       "original": {
@@ -181,11 +181,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796205744,
-        "narHash": "sha256-4esiyV/FLWkcHlPAs4awYryk7QhiNDjZgO92xNBR9Vw=",
+        "lastModified": 1796307954,
+        "narHash": "sha256-28MM0hl6KEPgG7scd1Us9rUWthfelVBws3Ty7VxgwLo=",
         "owner": "natsukium",
         "repo": "mcp-servers-nix",
-        "rev": "015e407c6f12e66e484e6cac7ba04c518e03bf22",
+        "rev": "eb80e403c30f601f9235d8a3e53210d973d0a596",
         "type": "github"
       },
       "original": {
