@@ -15,6 +15,14 @@ catalog:
   postal-mime: ^4.0.8
   zod: ^4.6.6
   minimatch: ^11.0.8
+minimumReleaseAgeExclude:
+  - "@void/deploy-cloudflare@1.13.1"
+  - "@void/deploy-core@1.13.1"
+  - "@void/edge@1.13.1"
+  - "@void/isr@1.13.1"
+  - "@void/platform@1.13.1"
+  - "@void/vue@1.13.1"
+  - void@1.13.1
 overrides:
   esbuild: ">=0.28.1"
   sharp: "catalog:"

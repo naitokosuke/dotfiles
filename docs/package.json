@@ -11,13 +11,13 @@
     "deploy": "vp run facts && vp exec void deploy"
   },
   "dependencies": {
-    "@void/vue": "^1.6.2"
+    "@void/vue": "^1.13.1"
   },
   "devDependencies": {
     "typescript": "~7.0.2",
     "vite": "catalog:",
     "vite-plus": "catalog:",
-    "void": "^1.6.2",
+    "void": "^1.13.1",
     "vue": "^3.5.44",
     "wrangler": "^4.151.0"
   },

@@ -3,7 +3,7 @@ import { defineConfig } from "void/config";
 export default defineConfig({
   sourceDir: "src",
   worker: {
-    compatibility_date: "2026-02-24",
+    compatibility_date: "2026-03-24",
   },
   head: {
     title: "naitokosuke / dotfiles",

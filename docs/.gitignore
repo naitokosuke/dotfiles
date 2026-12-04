@@ -15,6 +15,7 @@ dist-ssr
 # Void
 .void
 .wrangler
+.cloudflare
 
 # Editor directories and files
 .vscode/*
