@@ -22,6 +22,7 @@
     ./nh.nix
     ./playwright.nix
     ./required-casks.nix
+    ./rex.nix
     ./ssh.nix
     ./starship.nix
     ./vite-plus.nix

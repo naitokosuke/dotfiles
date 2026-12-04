@@ -118,6 +118,9 @@ in
       "obsidian"
       "productdevbook/tap/portkiller"
       "raycast"
+      # Also links the `rex` CLI into /opt/homebrew/bin. Its init.lua comes
+      # from home/rex.nix.
+      "rex-app"
       "scroll-reverser"
       # Also ships the `orca` CLI. Orca updates itself in place, so the
       # flake.lock pin is only the floor version.
