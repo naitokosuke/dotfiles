@@ -3,6 +3,31 @@
 # is a read-only link into the store, so it changes only through this
 # repository. The server does not watch it: run `rex config reload` after a
 # rebuild.
+#
+# rex-issue is the Rex counterpart of herdr-issue (./herdr.nix, #659): a
+# worktree for an issue as a Rex session of its own, with Claude started in it
+# on the issue URL. The logic is ./issue/rex.ts run by Bun; `rex` itself comes
+# from the cask, so it is taken from PATH rather than from runtimeInputs.
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+
 {
   xdg.configFile."rex/init.lua".source = ./rex/init.lua;
+
+  home.packages = [
+    (pkgs.writeShellApplication {
+      name = "rex-issue";
+      runtimeInputs = [
+        config.programs.gh.package
+        pkgs.git
+      ];
+      text = ''
+        exec ${lib.getExe pkgs.bun} ${./issue}/rex.ts "$@"
+      '';
+    })
+  ];
 }

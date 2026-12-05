@@ -115,9 +115,10 @@
   # skill-skill-skill input, so a change there arrives with
   #   nix flake update skill-skill-skill
   # and from ./claude-skills for those tied to this repository's own tools,
-  # such as start-issue for herdr-issue (#645). The two are joined into one
-  # directory, so home-manager still links the files one by one, which leaves
-  # room for the MCP plugin it installs into the same directory.
+  # such as start-issue for herdr-issue (#645) and start-issue-rex for
+  # rex-issue (#659). The two are joined into one directory, so home-manager
+  # still links the files one by one, which leaves room for the MCP plugin it
+  # installs into the same directory.
   programs.claude-code.context = ./claude-context/CLAUDE.md;
   programs.claude-code.rulesDir = ./claude-context/rules;
   programs.claude-code.skills = pkgs.symlinkJoin {

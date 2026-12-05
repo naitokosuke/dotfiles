@@ -67,7 +67,7 @@ in
 
       # A new terminal starts in the ghq directory unless VS Code opened it or
       # it was opened somewhere other than $HOME, such as the worktree pane
-      # herdr-issue opens (#646).
+      # herdr-issue or rex-issue opens (#646).
       if [[ $PWD == "$HOME" && -z $VSCODE_GIT_IPC_HANDLE && $TERM_PROGRAM != vscode ]]; then
         cd ${lib.escapeShellArg config.naitokosuke.githubDirectory}
       fi
