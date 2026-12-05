@@ -1,6 +1,6 @@
 ---
 name: start-issue
-description: Hands a GitHub issue off to `herdr-issue`, which opens a dedicated worktree as a Herdr space and starts a fresh Claude session there. Invoke whenever you are asked to start, implement or work on an issue (a number like #123 or an issue URL) before creating a branch or editing anything. Don't branch in the current checkout — load this skill first.
+description: Hands a GitHub issue off to `herdr-issue`, which opens a dedicated worktree as a Herdr space and starts a fresh Claude session there. Invoke whenever you are asked to start, implement or work on an issue (a number like #123 or an issue URL) before creating a branch or editing anything. Inside Rex (`REX_BLOCK` is set) use start-issue-rex instead. Don't branch in the current checkout — load this skill first.
 ---
 
 # start-issue: start an issue with `herdr-issue`
