@@ -83,8 +83,6 @@
     let
       system = "aarch64-darwin";
 
-      # The single entry into ./pkgs, used by both the overlay and the
-      # `packages` output below.
       customPackages = final: import ./pkgs { pkgs = final; };
 
       nixpkgsConfig = {

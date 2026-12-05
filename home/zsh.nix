@@ -51,7 +51,8 @@ in
     ## Aliases and helpers
     # `cpwd` copies the current directory to the clipboard, `mkcd` makes a
     # directory and enters it, and a new terminal opened in $HOME starts in the
-    # ghq directory unless VS Code opened it.
+    # ghq directory unless VS Code opened it. One opened elsewhere, such as the
+    # worktree pane herdr-issue or rex-issue opens, stays put (#646).
     shellAliases = {
       l = "ls";
       la = "ls -la";
@@ -65,9 +66,6 @@ in
         mkdir -p "$1" && cd "$1"
       }
 
-      # A new terminal starts in the ghq directory unless VS Code opened it or
-      # it was opened somewhere other than $HOME, such as the worktree pane
-      # herdr-issue or rex-issue opens (#646).
       if [[ $PWD == "$HOME" && -z $VSCODE_GIT_IPC_HANDLE && $TERM_PROGRAM != vscode ]]; then
         cd ${lib.escapeShellArg config.naitokosuke.githubDirectory}
       fi

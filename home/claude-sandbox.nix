@@ -29,14 +29,12 @@ let
     "${home}/.claude.lock"
     "${home}/Library/Keychains"
 
-    # gomi moves files into its trash and writes its log here
     "${home}/.gomi"
     "${home}/.local/share/gomi"
 
     # cclens writes its analysis store here, also when run from a session
     "${home}/.local/state/cclens"
 
-    # Toolchain caches — losing them is harmless
     "${home}/.cache"
     "${home}/Library/Caches"
     "${home}/.npm"
@@ -82,7 +80,6 @@ let
     excludeShellChecks = [ "SC2016" ];
     text = ''
       cwd=$(pwd -P)
-      # Commits from a worktree write to the main checkout's .git
       if git_common_dir=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null); then
         git_common_dir=$(cd "$git_common_dir" && pwd -P)
         main_checkout=$(dirname "$git_common_dir")

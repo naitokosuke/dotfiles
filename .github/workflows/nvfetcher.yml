@@ -86,7 +86,6 @@ jobs:
             nix eval --raw --impure --expr "(builtins.fromJSON (builtins.readFile $1)).$2"
           }
           version=$(read_json ./pkgs/_sources/generated.json vite-plus.version)
-          # The lockfile only moves together with the launcher.
           if [ "$(read_json ./pkgs/vite-plus-runtime/package.json dependencies.vite-plus)" = "$version" ]; then
             exit 0
           fi

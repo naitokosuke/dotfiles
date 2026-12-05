@@ -54,7 +54,6 @@
     # domain, plus a tongue-in-cheek ban on perl and python.
     permissions = {
       deny = [
-        # Joke: discourage legacy / non-preferred runtimes
         "Bash(perl:*)"
         "Bash(python:*)"
         "Bash(python3:*)"
@@ -67,19 +66,15 @@
         "Read(~/.aws/**)"
         "Read(~/.gnupg/**)"
 
-        # Destructive shell — root / home wipes still trip the circuit breaker,
-        # but make it explicit
         "Bash(rm -rf /:*)"
         "Bash(rm -rf ~:*)"
         "Bash(rm -rf ~/:*)"
 
-        # Regular push stays in `ask`/allow
         "Bash(git push --force:*)"
         "Bash(git push -f:*)"
         "Bash(git push * --force:*)"
         "Bash(git push * -f:*)"
 
-        # Prefer WebFetch with explicit domain over raw curl/wget
         "Bash(curl:*)"
         "Bash(wget:*)"
       ];

@@ -1,6 +1,5 @@
 # frog records the friction coding agents run into, for review later (see
-# AGENTS.md). Upstream releases a gzipped single binary rather than an
-# archive, so the derivation decompresses it itself.
+# AGENTS.md).
 {
   lib,
   stdenvNoCC,

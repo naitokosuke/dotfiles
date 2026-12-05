@@ -43,8 +43,6 @@ in
   # input.
   nix-homebrew = {
     enable = true;
-    # nix-homebrew labels its package with the brew-src ref from its own
-    # flake.lock, so the label is rebuilt from the ref pinned here.
     package = inputs.brew-src // {
       name = "brew-${brewVersion}";
       version = brewVersion;
@@ -98,9 +96,9 @@ in
     };
 
     ## Casks
-    # The rule: GUI apps are casks, and CLIs come from Nix (#609). It holds
-    # for every app, also the ones nixpkgs could build, so which layer
-    # installs an app is never decided per app. Casks keep updating
+    # The rule from the top of this file holds for every app, also the ones
+    # nixpkgs could build, so which layer installs an app is never decided
+    # per app. Casks keep updating
     # themselves, and their Dock icons and file associations stay put.
     # Third-party taps slot in as `<tap>/<cask>`.
     casks = [

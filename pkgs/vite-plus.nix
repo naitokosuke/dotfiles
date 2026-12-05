@@ -109,16 +109,13 @@ stdenvNoCC.mkDerivation {
     # toolchain stays a single copy in the store.
     ln -s ${nodeModules}/node_modules $out/node_modules
 
-    # The JavaScript half needs a node to run on whatever the caller has on
-    # PATH. vp dispatches on argv[0], which makeWrapper preserves with
+    # vp dispatches on argv[0], which makeWrapper preserves with
     # `exec -a "$0"`, so the aliases below still work through the wrapper.
     wrapProgram $out/bin/vp --prefix PATH : ${lib.makeBinPath [ nodejs ]}
 
-    # Provide the standalone aliases the official installer creates via
-    # `vp env setup`: vp is a multi-call binary dispatching on argv[0]
-    # (vpr -> `vp run`, vpx -> `vp dlx`). The node/npm/npx/corepack shims
-    # it also creates are deliberately omitted — they belong to the
-    # opt-out-able Node version manager and would conflict with Nix-managed Node.
+    # vpr -> `vp run`, vpx -> `vp dlx`. The node/npm/npx/corepack shims
+    # `vp env setup` also creates are omitted: they would conflict with
+    # Nix-managed Node.
     ln -s vp $out/bin/vpr
     ln -s vp $out/bin/vpx
 
