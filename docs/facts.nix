@@ -1,9 +1,5 @@
-# What the walkthrough site shows as facts (installed casks, package versions,
-# enabled programs, …), evaluated from the configuration instead of restated
-# in prose (#612). The flake exposes it as `docsData`, and
-# `nix eval --json .#docsData` turns it into docs/src/facts.generated.json.
-# Only evaluated, never built, so a Linux runner can produce it for the
-# darwin hosts.
+# The flake's `docsData` (#612). Only evaluated, never built, so a Linux runner
+# can produce it.
 {
   lib,
   self,

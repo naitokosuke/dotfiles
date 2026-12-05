@@ -1,13 +1,5 @@
-# Rex is a terminal and multiplexer on libghostty (#635). The app is a cask
-# (hosts/common/homebrew.nix); only its Lua config is managed here. The file
-# is a read-only link into the store, so it changes only through this
-# repository. The server does not watch it: run `rex config reload` after a
-# rebuild.
-#
-# rex-issue is the Rex counterpart of herdr-issue (./herdr.nix, #659): a
-# worktree for an issue as a Rex session of its own, with Claude started in it
-# on the issue URL. The logic is ./issue/rex.ts run by Bun; `rex` itself comes
-# from the cask, so it is taken from PATH rather than from runtimeInputs.
+# Rex does not watch its config: run `rex config reload` after a rebuild.
+# `rex` comes from the cask, so rex-issue takes it from PATH (#659).
 {
   config,
   lib,

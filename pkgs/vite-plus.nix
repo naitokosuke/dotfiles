@@ -2,12 +2,9 @@
 # to pkgs.vite-plus and delete this file, pkgs/vite-plus-runtime and the
 # nvfetcher entry.
 #
-# `vp` is only the Rust launcher. Every subcommand that does real work is
-# handed to a JavaScript toolchain that vp resolves at
-# <prefix>/node_modules/vite-plus, relative to the executable, so the npm
-# dependency tree is built here and installed next to it (#413).
-#
-# The approach follows https://github.com/ryoppippi/nix-vite-plus.
+# `vp` is only the Rust launcher; it runs a JavaScript toolchain from
+# <prefix>/node_modules/vite-plus, so that tree is built here and installed
+# next to it (#413). Follows https://github.com/ryoppippi/nix-vite-plus.
 {
   lib,
   stdenvNoCC,
@@ -29,9 +26,6 @@ let
   lockedVersion =
     (lib.importJSON (runtime + "/package-lock.json")).packages."node_modules/vite-plus".version;
 
-  ## The JavaScript toolchain
-  # `node_modules` is built from the lockfile in pkgs/vite-plus-runtime, on the
-  # same Node as the system, then trimmed to what vp reaches by path.
   nodeModules = importNpmLock.buildNodeModules {
     npmRoot = runtime;
     inherit nodejs;
@@ -54,11 +48,8 @@ let
         # which would only put a second oxlint/oxfmt on PATH.
         rm -rf $out/node_modules/.bin
 
-        # npm's own bookkeeping copy of the lockfile still carries the rewritten
-        # `file:` sources importNpmLock pointed at the store, which keeps every
-        # dependency tarball alive in the runtime closure — around 300 MB of
-        # sources for a toolchain that is 144 MB extracted. Nothing reads it at
-        # runtime.
+        # npm's bookkeeping copy of the lockfile points at the store tarballs,
+        # which would keep ~300 MB of sources in the closure.
         rm -f $out/node_modules/.package-lock.json
       '';
     };
@@ -70,11 +61,8 @@ stdenvNoCC.mkDerivation {
   src = sources.vite-plus.src;
 
   ## Refusing to drift
-  # The launcher and the toolchain are two halves of one release and must not
-  # drift apart. nvfetcher bumps the launcher but never touches the lockfile,
-  # so a mismatch fails this build rather than evaluation, and the rest of the
-  # flake still evaluates (#559). The nvfetcher workflow bumps both together
-  # and builds the result before proposing it.
+  # nvfetcher bumps the launcher but not the lockfile, so a mismatch fails
+  # this build rather than evaluation (#559).
   preUnpack = lib.optionalString (lockedVersion != version) ''
     cat >&2 <<'MESSAGE'
     vite-plus: the launcher is at ${version}, but pkgs/vite-plus-runtime pins vite-plus ${lockedVersion}.
@@ -91,34 +79,24 @@ stdenvNoCC.mkDerivation {
     exit 1
   '';
 
-  # The npm tarball keeps everything under a single `package/` directory.
   sourceRoot = "package";
 
   nativeBuildInputs = [ makeWrapper ];
 
-  ## Install
-  # The launcher comes from the npm platform tarball. The toolchain is
-  # symlinked next to it, Nix's Node is put on PATH for the JavaScript half,
-  # and the `vpr` / `vpx` aliases are linked the way `vp env setup` would.
   installPhase = ''
     runHook preInstall
 
     install -Dm755 vp $out/bin/vp
 
-    # Symlinked rather than copied: node follows it transparently and the
-    # toolchain stays a single copy in the store.
     ln -s ${nodeModules}/node_modules $out/node_modules
 
-    # The JavaScript half needs a node to run on whatever the caller has on
-    # PATH. vp dispatches on argv[0], which makeWrapper preserves with
+    # vp dispatches on argv[0], which makeWrapper preserves with
     # `exec -a "$0"`, so the aliases below still work through the wrapper.
     wrapProgram $out/bin/vp --prefix PATH : ${lib.makeBinPath [ nodejs ]}
 
-    # Provide the standalone aliases the official installer creates via
-    # `vp env setup`: vp is a multi-call binary dispatching on argv[0]
-    # (vpr -> `vp run`, vpx -> `vp dlx`). The node/npm/npx/corepack shims
-    # it also creates are deliberately omitted — they belong to the
-    # opt-out-able Node version manager and would conflict with Nix-managed Node.
+    # vpr -> `vp run`, vpx -> `vp dlx`. The node/npm/npx/corepack shims
+    # `vp env setup` also creates are omitted: they would conflict with
+    # Nix-managed Node.
     ln -s vp $out/bin/vpr
     ln -s vp $out/bin/vpx
 
@@ -133,28 +111,19 @@ stdenvNoCC.mkDerivation {
   doInstallCheck = true;
 
   ## An install check that runs the toolchain
-  # `vp --version` is answered by the launcher alone, so it passes even when
-  # every JavaScript subcommand is broken. This runs a JavaScript subcommand
-  # from a directory with no project-local vite-plus instead, which only
-  # succeeds when the launcher finds the toolchain installed next to it, and
-  # fails if vp wrote anything into a throwaway HOME.
+  # `vp --version` never reaches the toolchain, so a JavaScript subcommand
+  # runs instead, and vp must not write into HOME.
   installCheckPhase = ''
     runHook preInstallCheck
     checkdir=$(mktemp -d)
     checkhome=$(mktemp -d)
-    # Mirrors home/vite-plus.nix. Without it vp falls back to managed mode
-    # and downloads its own Node into $HOME, which is not how it runs on a
-    # configured machine.
+    # Mirrors home/vite-plus.nix, so vp uses the Node on PATH.
     mkdir -p "$checkhome/.config/vite-plus"
     echo '{"shimMode":"system_first"}' > "$checkhome/.config/vite-plus/config.json"
     before=$(cd "$checkhome" && find . | sort)
-    # Deliberately no .node-version. Pinning one sends vp off to its own
-    # managed Node instead of the one wrapProgram put on PATH, and in the
-    # sandbox that fails outright with "Failed to download Node.js runtime".
+    # No .node-version: it makes vp download its own Node, which fails in the
+    # sandbox.
     ( cd "$checkdir" && HOME="$checkhome" $out/bin/vp fmt --help ) > /dev/null
-    # A store-installed vp must never set itself up again in $HOME. If
-    # upstream changes how self-setup is skipped, fail here rather than
-    # write into the user's home on first use.
     after=$(cd "$checkhome" && find . | sort)
     if [ "$before" != "$after" ]; then
       echo "vp wrote into HOME:" >&2

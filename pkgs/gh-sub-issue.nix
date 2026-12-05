@@ -16,19 +16,12 @@ stdenvNoCC.mkDerivation {
 
   dontUnpack = true;
 
-  ## Install
-  # The release asset is a bare executable, so there is nothing to unpack.
   installPhase = ''
     runHook preInstall
     install -Dm755 $src $out/bin/gh-sub-issue
     runHook postInstall
   '';
 
-  ## Install check
-  # `versionCheckHook` runs `gh-sub-issue --version` and expects `version` in
-  # the output, so a binary that does not run, or belongs to a different
-  # release than nvfetcher pinned, fails the build instead of surfacing as a
-  # broken gh extension.
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
 

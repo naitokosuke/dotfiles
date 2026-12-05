@@ -1,7 +1,5 @@
-# Claude Code's user-level configuration. settings.json, CLAUDE.md, the rules
-# and the skills are read-only store symlinks, so Nix is the single source of
-# truth and runtime edits are not persisted back. The binary comes from
-# ./claude-sandbox.nix and the MCP integration from ./mcp.nix.
+# settings.json, CLAUDE.md, the rules and the skills are read-only store
+# symlinks, so runtime edits are not persisted.
 {
   inputs,
   pkgs,
@@ -14,13 +12,6 @@
   programs.claude-code.enable = true;
 
   programs.claude-code.settings = {
-    ## Preferences
-    # Theme, editor mode, notifications and Japanese spinner verbs. The binary
-    # comes from the store (./claude-sandbox.nix), so nothing may update it in
-    # place: `env` turns off the auto-updater and the installation checks,
-    # which are the variables Claude Code reads for that. The llm-agents
-    # wrapper exports them too; these also cover a `claude` started without it
-    # (#485).
     theme = "dark-daltonized";
     verbose = false;
     preferredNotifChannel = "auto";
@@ -39,6 +30,7 @@
     hasUsedBackslashReturn = true;
     autoCompactEnabled = true;
     diffTool = "auto";
+    # The binary is in the store, so it must not update itself (#485).
     env = {
       DISABLE_AUTOUPDATER = "1";
       DISABLE_INSTALLATION_CHECKS = "1";
@@ -48,13 +40,9 @@
     autoConnectIde = false;
     autoInstallIdeExtension = true;
     checkpointingEnabled = true;
-    ## Permissions
-    # Denied outright rather than asked: reading credentials, wiping / or ~,
-    # force-pushing, and raw curl / wget in favour of WebFetch with an explicit
-    # domain, plus a tongue-in-cheek ban on perl and python.
+    # curl / wget are denied in favour of WebFetch with an explicit domain.
     permissions = {
       deny = [
-        # Joke: discourage legacy / non-preferred runtimes
         "Bash(perl:*)"
         "Bash(python:*)"
         "Bash(python3:*)"
@@ -67,32 +55,20 @@
         "Read(~/.aws/**)"
         "Read(~/.gnupg/**)"
 
-        # Destructive shell — root / home wipes still trip the circuit breaker,
-        # but make it explicit
         "Bash(rm -rf /:*)"
         "Bash(rm -rf ~:*)"
         "Bash(rm -rf ~/:*)"
 
-        # Regular push stays in `ask`/allow
         "Bash(git push --force:*)"
         "Bash(git push -f:*)"
         "Bash(git push * --force:*)"
         "Bash(git push * -f:*)"
 
-        # Prefer WebFetch with explicit domain over raw curl/wget
         "Bash(curl:*)"
         "Bash(wget:*)"
       ];
     };
-    ## Plan hook
-    # A PreToolUse hook on ExitPlanMode opens the newest plan in VS Code, so a
-    # plan can be read in the editor before it is approved. `code` comes from
-    # the cask through /opt/homebrew/bin (environment.systemPath in
-    # hosts/common/homebrew.nix), which `naitokosuke.requiredCasks` above ties
-    # this module to. With no plan file the glob would be passed through
-    # literally, so the match is tested before opening anything — the hook is
-    # best-effort, and a failure here is quiet enough to stay unnoticed.
-    # ./adrafinil.nix and ./claude-rm-guard merge their hooks in alongside.
+    # Opens the newest plan in VS Code before it is approved.
     hooks = {
       PreToolUse = [
         {
@@ -109,18 +85,10 @@
     };
   };
 
-  ## Rules and skills
-  # CLAUDE.md and the rules live in ./claude-context and are installed from
-  # the store, so they cannot dangle (#535). Skills come from the locked
-  # skill-skill-skill input, so a change there arrives with
-  #   nix flake update skill-skill-skill
-  # and from ./claude-skills for those tied to this repository's own tools,
-  # such as start-issue for herdr-issue (#645) and start-issue-rex for
-  # rex-issue (#659). The two are joined into one directory, so home-manager
-  # still links the files one by one, which leaves room for the MCP plugin it
-  # installs into the same directory.
   programs.claude-code.context = ./claude-context/CLAUDE.md;
   programs.claude-code.rulesDir = ./claude-context/rules;
+  # Joined, so home-manager still links file by file and leaves room for the
+  # MCP plugin it installs into the same directory.
   programs.claude-code.skills = pkgs.symlinkJoin {
     name = "claude-skills";
     paths = [

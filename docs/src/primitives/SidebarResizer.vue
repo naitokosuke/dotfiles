@@ -113,7 +113,6 @@ function onDoubleClick(): void {
 
 <style scoped>
 .sidebar-resizer {
-  /* `position: relative` gives `::before` a containing block. */
   position: relative;
   width: 6px;
   cursor: col-resize;

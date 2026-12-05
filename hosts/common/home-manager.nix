@@ -1,7 +1,3 @@
-# Wires home-manager into nix-darwin, so the user layer (../../home) ships
-# with the system. `useGlobalPkgs` and `useUserPackages` keep both layers on
-# the one nixpkgs instance, and a file in the way of a managed one is renamed
-# with a .backup extension instead of failing activation.
 {
   config,
   inputs,
@@ -15,10 +11,8 @@
   home-manager.backupFileExtension = "backup";
 
   ## Shared modules
-  # The personal-constants module is evaluated a second time inside
-  # home-manager, so the values this host resolved are handed over: an
-  # override made on the nix-darwin side applies to both. mcp-servers-nix's
-  # module comes along for home/mcp.nix.
+  # The personal constants are evaluated again inside home-manager, so the
+  # host's resolved values are passed in to keep overrides in sync.
   home-manager.sharedModules = [
     ../../modules/naitokosuke
     { inherit (config) naitokosuke; }
@@ -32,9 +26,7 @@
   home-manager.users.${config.naitokosuke.username} = import ../../home;
 
   ## specialArgs
-  # Forward nix-darwin's specialArgs so flake.nix stays the single source of
-  # truth and home modules receive the flake `inputs` directly (issue #324).
-  # nix-darwin injects its own modulesPath, which must not shadow
-  # home-manager's.
+  # Home modules get the flake `inputs` (#324). nix-darwin's own modulesPath
+  # must not shadow home-manager's.
   home-manager.extraSpecialArgs = removeAttrs specialArgs [ "modulesPath" ];
 }
