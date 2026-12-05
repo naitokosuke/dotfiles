@@ -1,6 +1,3 @@
-# Zsh is the only shell: the login shell for IDE integrations and SSH, and
-# the interactive shell in Ghostty. PATH comes from nix-darwin's /etc/zshenv
-# (hosts/common/nix.nix).
 {
   config,
   lib,
@@ -8,9 +5,7 @@
 }:
 
 let
-  ## Nix-managed binaries stay out of Homebrew
-  # Exported as HOMEBREW_FORBIDDEN_FORMULAE below, so `brew install` can never
-  # shadow one of these with a Homebrew copy (Homebrew/brew#19939).
+  # So `brew install` never shadows a Nix binary (Homebrew/brew#19939).
   homebrewForbiddenFormulae = [
     "bun"
     "claude"
@@ -39,20 +34,12 @@ in
   programs.zsh = {
     enable = true;
 
-    ## jiyu's SSR CA variables
-    # Sets NODE_EXTRA_CA_CERTS and the like so SSR in dev servers trusts jiyu's
-    # local CA. It lives in .zshenv so non-interactive shells get it too;
-    # `jiyu init` cannot write the file here because home-manager owns it.
-    # `jiyu doctor` finds the line by its trailing comment, so keep it as is.
+    # Written here because home-manager owns .zshenv. `jiyu doctor` finds the
+    # line by its trailing comment.
     envExtra = ''
       [ -r "$HOME/.local/share/jiyu/ssr/hook.zsh" ] && . "$HOME/.local/share/jiyu/ssr/hook.zsh" # added by jiyu init (SSR CA variables)
     '';
 
-    ## Aliases and helpers
-    # `cpwd` copies the current directory to the clipboard, `mkcd` makes a
-    # directory and enters it, and a new terminal opened in $HOME starts in the
-    # ghq directory unless VS Code opened it. One opened elsewhere, such as the
-    # worktree pane herdr-issue or rex-issue opens, stays put (#646).
     shellAliases = {
       l = "ls";
       la = "ls -la";

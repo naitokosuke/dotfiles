@@ -1,5 +1,4 @@
-# Input Mono, the editor font VS Code is set to (#569). It is unfree, so
-# flake.nix allows it by name.
+# The editor font VS Code is set to (#569).
 { pkgs, ... }:
 
 {

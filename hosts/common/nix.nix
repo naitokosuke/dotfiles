@@ -1,5 +1,3 @@
-# The Nix daemon itself: Lix, flakes, a weekly GC and store optimisation, and
-# the zsh files nix-darwin writes to /etc.
 {
   config,
   inputs,
@@ -10,9 +8,8 @@
 
 {
   ## System zsh files
-  # nix-darwin writes /etc/zsh*, which load the system environment and put
-  # every profile's share/zsh on fpath, so packaged completions work (#544).
-  # compinit and the prompt are left to home/zsh.nix and home/starship.nix.
+  # /etc/zsh* puts packaged completions on fpath (#544). compinit and the
+  # prompt are left to home-manager.
   programs.zsh = {
     enable = true;
     enableGlobalCompInit = false;
@@ -20,18 +17,13 @@
   };
 
   ## Lix
-  # nixd and devenv (./packages.nix) embed an evaluator and link the CppNix
-  # libraries. nixpkgs' lixPackageSets has no Lix build of either, so that mix
-  # is intentional (#561). nix-direnv has one and uses it (home/direnv.nix).
+  # nixd and devenv still link CppNix: lixPackageSets has no build of either
+  # (#561).
   nix.package = pkgs.lix;
 
   ## Weekly GC with nh
-  # `nh clean all` instead of nix.gc: besides system and user generations it
-  # also drops stale GC roots (`result` links, nix-direnv profiles). Keeps the
-  # last 14 days as a rollback window. Runs as root, so nh skips
-  # self-elevation. home-manager's programs.nh.clean is not used because on
-  # Darwin it only runs `nh clean user`. An hour later, `nix.optimise`
-  # hard-links identical files across whatever the cleanup left.
+  # `nh clean all` rather than nix.gc, as it also drops stale GC roots.
+  # home-manager's programs.nh.clean only cleans user profiles on Darwin.
   launchd.daemons.nh-clean = {
     command = "${lib.getExe pkgs.nh} clean all --keep-since 14d";
     path = [ config.nix.package ];
@@ -52,12 +44,8 @@
   };
 
   ## Flakes, and no trusted user
-  # Flakes only: without `nix.channel.enable = false` NIX_PATH still carries
-  # the root channels. The primary user is deliberately not in trusted-users.
-  # A trusted user can set any daemon setting, including substituters and
-  # post-build-hook, which amounts to root, and every process running as that
-  # user inherits it (#560). What needed that trust is declared here instead:
-  # the binary cache devenv's nixpkgs is built into.
+  # The user is deliberately not in trusted-users, which amounts to root
+  # (#560); devenv's cache is declared here instead.
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
@@ -68,9 +56,6 @@
     "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
   ];
 
-  ## Build provenance
-  # The flake's git revision, so a running system traces back to the commit
-  # it was built from.
   system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
   system.stateVersion = 5;
 }

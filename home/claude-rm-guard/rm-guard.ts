@@ -197,7 +197,6 @@ function check(words: Word[]): Finding[] {
   }
 }
 
-// Every call expression anywhere in the AST.
 function classify(ast: unknown): Finding[] {
   if (ast === null || typeof ast !== "object") return [];
   if (Array.isArray(ast)) return ast.flatMap(classify);

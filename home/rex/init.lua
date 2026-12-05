@@ -1,3 +1,1 @@
--- Rex config (Lua 5.1), linked to ~/.config/rex/init.lua by home/rex.nix.
--- Rex runs with no config; settings are added here as they are needed.
 -- https://www.superlogical.com/rex/docs/customize/config

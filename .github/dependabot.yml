@@ -1,7 +1,4 @@
-# Workflows reference actions by tag and .github/workflows/actions.lock
-# records the commit each tag stood for, because a tag can be moved and a
-# commit cannot. Pins do not update themselves, so Dependabot moves both
-# forward weekly, in one grouped pull request.
+# Moves the action tags and .github/workflows/actions.lock together.
 version: 2
 
 updates:

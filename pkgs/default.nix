@@ -1,23 +1,12 @@
-# Custom packages for tools not available in nixpkgs (issue #342). The pins
-# come from the colocated _sources/generated.nix that nvfetcher writes. The
-# set is put under `pkgs.naitokosuke` by an overlay in flake.nix, so no custom
-# package shadows a nixpkgs one, and exposed as the flake's `packages` output
-# for a standalone `nix build .#<name>`.
+# Tools not in nixpkgs (#342). Most install the upstream release binary
+# rather than building from source (#551):
 #
-# Most of these install the upstream release binary instead of building from
-# source, which is the opposite of what nixpkgs does. The choice is made per
-# package (#551):
-#
-# * cclens: upstream writes the version into Cargo.toml only while releasing,
-#   so a source build would have to repeat that release step.
-# * frog: a TypeScript project compiled into a single binary by its own
-#   release pipeline.
-# * gh-sub-issue: buildGoModule needs a vendorHash, which nvfetcher cannot keep
-#   in step with version bumps.
-# * vite-plus: the launcher is one crate of a large Rust workspace, and the
-#   toolchain it runs is prebuilt on npm either way.
-# * playwright-cli, fxtwitter: built from source, because they are only
-#   published on npm.
+# * cclens: the version is only written into Cargo.toml at release time.
+# * frog: compiled to a single binary by its own release pipeline.
+# * gh-sub-issue: nvfetcher cannot keep buildGoModule's vendorHash in step.
+# * vite-plus: the launcher is one crate of a large workspace, and the
+#   toolchain is prebuilt on npm either way.
+# * playwright-cli, fxtwitter: built from source, as they are npm-only.
 { pkgs }:
 let
   sources = pkgs.callPackage ./_sources/generated.nix { };
