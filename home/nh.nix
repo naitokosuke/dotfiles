@@ -19,8 +19,10 @@ let
   # own rather than an `nh` shell function: nh has no external subcommands,
   # and shadowing it would break outside interactive shells. The git steps run
   # against the flake checkout, so they work from any directory. The checkout
-  # is pulled first (#655) so the final push is not rejected; under `set -e`
-  # a failed pull stops before anything is updated, built or committed.
+  # is pulled first (#655) so the push starts from the remote's latest commit.
+  # `--ff-only` keeps a leftover local lock commit from starting a rebase that
+  # stops mid-conflict; under `set -e` a failed pull stops before anything is
+  # updated, built or committed.
   mkUpdate =
     name: action:
     pkgs.writeShellApplication {
@@ -30,7 +32,7 @@ let
         pkgs.git
       ];
       text = ''
-        git -C ${flake} pull
+        git -C ${flake} pull --ff-only
         nh darwin ${action} -u "$@"
         git -C ${flake} add .
         git -C ${flake} commit -m "Update flake.lock"
