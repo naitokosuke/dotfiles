@@ -31,7 +31,9 @@ in
   # VS Code has no setting for a background image, so ./vscode-background.ts
   # patches the workbench CSS inside the app bundle. It is host setup rather
   # than editor config, so it lives here and not in vscode-settings (#631).
-  # A VS Code update reverts it, and the next switch applies it again. macOS
+  # A VS Code update reverts it, and the next switch applies it again. The
+  # script ad-hoc re-signs the bundle, so VS Code's own updater no longer
+  # accepts updates: run `brew upgrade --cask visual-studio-code` instead. macOS
   # App Management blocks writes to the bundle unless the terminal running the
   # switch is allowed under System Settings > Privacy & Security > App
   # Management, so a failure only warns instead of failing activation.
