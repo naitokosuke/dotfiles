@@ -29,7 +29,10 @@ if (mode !== "apply" && mode !== "remove") {
   process.exit(1);
 }
 
-let css = readFileSync(cssPath, "utf8").replace(block, "");
+const originalCss = readFileSync(cssPath, "utf8");
+const originalProduct = readFileSync(productPath, "utf8");
+
+let css = originalCss.replace(block, "");
 if (mode === "apply") {
   css += `
 /* vscode-background:begin */
@@ -40,7 +43,7 @@ body::after{content:"";position:fixed;inset:0;z-index:10000;pointer-events:none;
 writeFileSync(cssPath, css);
 
 // VS Code stores the SHA-256 as unpadded base64.
-const product = JSON.parse(readFileSync(productPath, "utf8"));
+const product = JSON.parse(originalProduct);
 product.checksums[cssKey] = createHash("sha256").update(css).digest("base64").replace(/=+$/, "");
 // Write in place: product.json keeps its inode, as the bundle is signed.
 writeFileSync(productPath, `${JSON.stringify(product, null, "\t")}\n`);
@@ -48,12 +51,22 @@ writeFileSync(productPath, `${JSON.stringify(product, null, "\t")}\n`);
 // Gatekeeper rejects an ad-hoc signature only on a quarantined app, so drop
 // the quarantine first. Updates then come from brew, not VS Code itself.
 // Absolute paths: the home-manager activation PATH has no /usr/bin (#663).
+// If either step fails, put the original files back: a patched bundle with a
+// broken signature is what Gatekeeper trashes (#665).
 for (const cmd of [
   ["/usr/bin/xattr", "-dr", "com.apple.quarantine", bundle],
   ["/usr/bin/codesign", "--force", "--deep", "--sign", "-", bundle],
 ]) {
-  if (!Bun.spawnSync(cmd, { stdout: "inherit", stderr: "inherit" }).success) {
-    console.error(`failed: ${cmd.join(" ")}`);
+  let ok = false;
+  try {
+    ok = Bun.spawnSync(cmd, { stdout: "inherit", stderr: "inherit" }).success;
+  } catch (error) {
+    console.error(error);
+  }
+  if (!ok) {
+    writeFileSync(cssPath, originalCss);
+    writeFileSync(productPath, originalProduct);
+    console.error(`failed: ${cmd.join(" ")}; reverted the patch`);
     process.exit(1);
   }
 }
