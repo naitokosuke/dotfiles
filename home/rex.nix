@@ -22,7 +22,7 @@
   # Rex keeps Settings > Terminal > Typography > Font size (12 pt by default)
   # in its preferences file, com.superlogical.rex.plist.
   # cmd+= and cmd+- write the same key, and the next switch resets it (#670).
-  targets.darwin.defaults."com.superlogical.rex"."Workspace.terminalFontPointSize" = 18;
+  targets.darwin.defaults."com.superlogical.rex"."Workspace.terminalFontPointSize" = 16;
 
   home.packages = [
     (pkgs.writeShellApplication {
