@@ -322,11 +322,11 @@
     "vscode-settings": {
       "flake": false,
       "locked": {
-        "lastModified": 1796427881,
-        "narHash": "sha256-Jl8EV7TpZQSK8Nbr7WSfTc9lS8sZTKqlysp1oEhgiRc=",
+        "lastModified": 1796455533,
+        "narHash": "sha256-LfShCvpriPPqc8GYdLb0pKrq2XGiSW2RpMaWTV3kdp0=",
         "owner": "naitokosuke",
         "repo": "vscode-settings",
-        "rev": "3310839e80f868ec15dc42e3096886c531aa7904",
+        "rev": "d5b928d77894b331d6a5987326b2be82ff2be477",
         "type": "github"
       },
       "original": {
