@@ -1,6 +1,8 @@
 // Adds a background image to VS Code without an extension: appends a rule to
-// the workbench CSS inside the app bundle, then updates the CSS checksum in
-// product.json so VS Code does not report the install as corrupt.
+// the workbench CSS inside the app bundle, updates the CSS checksum in
+// product.json so VS Code does not report the install as corrupt, then ad-hoc
+// re-signs the bundle: the edit breaks the Microsoft signature, and Gatekeeper
+// offers to trash an app whose signature is broken (#661).
 //
 // usage: bun vscode-background.ts [apply|remove]
 // VSCODE_APP overrides the app bundle path.
@@ -13,7 +15,8 @@ const imageUrl =
   "https://images.unsplash.com/photo-1518837695005-2083093ee35b?fm=jpg&q=60&w=3000&auto=format&fit=crop";
 const opacity = 0.08;
 
-const app = `${process.env.VSCODE_APP ?? "/Applications/Visual Studio Code.app"}/Contents/Resources/app`;
+const bundle = process.env.VSCODE_APP ?? "/Applications/Visual Studio Code.app";
+const app = `${bundle}/Contents/Resources/app`;
 const cssKey = "vs/workbench/workbench.desktop.main.css";
 const cssPath = `${app}/out/${cssKey}`;
 const productPath = `${app}/product.json`;
@@ -41,5 +44,17 @@ const product = JSON.parse(readFileSync(productPath, "utf8"));
 product.checksums[cssKey] = createHash("sha256").update(css).digest("base64").replace(/=+$/, "");
 // Write in place: product.json keeps its inode, as the bundle is signed.
 writeFileSync(productPath, `${JSON.stringify(product, null, "\t")}\n`);
+
+// Gatekeeper rejects an ad-hoc signature only on a quarantined app, so drop
+// the quarantine first. Updates then come from brew, not VS Code itself.
+for (const cmd of [
+  ["xattr", "-dr", "com.apple.quarantine", bundle],
+  ["codesign", "--force", "--deep", "--sign", "-", bundle],
+]) {
+  if (!Bun.spawnSync(cmd, { stdout: "inherit", stderr: "inherit" }).success) {
+    console.error(`failed: ${cmd.join(" ")}`);
+    process.exit(1);
+  }
+}
 
 console.log("done: run 'Developer: Reload Window'");
