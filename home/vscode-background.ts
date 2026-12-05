@@ -47,9 +47,10 @@ writeFileSync(productPath, `${JSON.stringify(product, null, "\t")}\n`);
 
 // Gatekeeper rejects an ad-hoc signature only on a quarantined app, so drop
 // the quarantine first. Updates then come from brew, not VS Code itself.
+// Absolute paths: the home-manager activation PATH has no /usr/bin (#663).
 for (const cmd of [
-  ["xattr", "-dr", "com.apple.quarantine", bundle],
-  ["codesign", "--force", "--deep", "--sign", "-", bundle],
+  ["/usr/bin/xattr", "-dr", "com.apple.quarantine", bundle],
+  ["/usr/bin/codesign", "--force", "--deep", "--sign", "-", bundle],
 ]) {
   if (!Bun.spawnSync(cmd, { stdout: "inherit", stderr: "inherit" }).success) {
     console.error(`failed: ${cmd.join(" ")}`);
