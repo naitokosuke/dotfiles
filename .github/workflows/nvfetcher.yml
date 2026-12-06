@@ -1,4 +1,3 @@
-# Needs the repository setting that lets Actions create pull requests.
 name: nvfetcher
 
 on:
@@ -13,8 +12,7 @@ on:
     - cron: "0 23 * * *"
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   update:
@@ -76,17 +74,22 @@ jobs:
           rm -f package-lock.json
           npm install --package-lock-only --ignore-scripts --before="$COOLDOWN_CUTOFF"
 
-      ## Checking before proposing
+      ## App token
       # A pull request opened with GITHUB_TOKEN does not trigger the check
-      # workflow.
-      - name: Check the flake
-        run: |
-          git add --intent-to-add pkgs
-          nix flake check --print-build-logs --option allow-import-from-derivation false
+      # workflow; one opened by the updater app does (#676).
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v3.3.0
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
 
       - name: Create pull request
         uses: peter-evans/create-pull-request@v8.1.3
         with:
+          token: ${{ steps.app-token.outputs.token }}
           branch: nvfetcher-update
           commit-message: "chore: update nvfetcher sources"
           title: "chore: update nvfetcher sources"
