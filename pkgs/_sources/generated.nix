@@ -62,10 +62,10 @@
   };
   vite-plus = {
     pname = "vite-plus";
-    version = "1.8.0";
+    version = "1.9.0";
     src = fetchurl {
-      url = "https://registry.npmjs.org/@voidzero-dev/vite-plus-cli-darwin-arm64/-/vite-plus-cli-darwin-arm64-1.8.0.tgz";
-      sha256 = "sha256-Rc6iHrXSZR1VFRtu0oXi7mzpJwPv8PwJm4Q1e69rLtY=";
+      url = "https://registry.npmjs.org/@voidzero-dev/vite-plus-cli-darwin-arm64/-/vite-plus-cli-darwin-arm64-1.9.0.tgz";
+      sha256 = "sha256-oQ77BIOsOnah+LmeY1bgP1szkg3uJGvTXGWuNmjH9Is=";
     };
   };
 }
