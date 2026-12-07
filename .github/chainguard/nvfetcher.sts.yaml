@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/octo-sts/app/refs/heads/main/pkg/octosts/octosts.TrustPolicy.json
+
+# Only nvfetcher.yml on main may open its pull request (#676).
+issuer: https://token.actions.githubusercontent.com
+subject: repo:naitokosuke/dotfiles:ref:refs/heads/main
+claim_pattern:
+  job_workflow_ref: naitokosuke/dotfiles/\.github/workflows/nvfetcher\.yml@refs/heads/main
+
+permissions:
+  contents: write
+  pull_requests: write
