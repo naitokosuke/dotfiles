@@ -85,6 +85,7 @@ in
       "adrafinil"
       "blender"
       "claude"
+      "claude-duet"
       "dockdoor"
       "ghostty"
       "google-chrome"
