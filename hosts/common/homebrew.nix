@@ -45,6 +45,7 @@ in
       "homebrew/homebrew-core" = inputs.homebrew-core;
       "homebrew/homebrew-cask" = inputs.homebrew-cask;
       "productdevbook/homebrew-tap" = inputs.homebrew-productdevbook;
+      "dupinapp/homebrew-tap" = inputs.homebrew-dupin;
     };
     mutableTaps = false;
     # `brew shellenv` would put Homebrew ahead of the Nix profiles on every
@@ -87,13 +88,16 @@ in
       "claude"
       "claude-duet"
       "dockdoor"
+      # Nightly only: Dupin has no stable release yet. It updates itself.
+      "dupinapp/tap/dupin@nightly"
       "ghostty"
       "google-chrome"
+      # Caps Lock as the Hyper key, without Karabiner (home/dupin.nix).
+      "hyperkey"
       "monitorcontrol"
       "obs"
       "obsidian"
       "productdevbook/tap/portkiller"
-      "raycast"
       "rex-app"
       "scroll-reverser"
       "thebrowsercompany-dia"

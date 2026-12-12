@@ -8,6 +8,7 @@
     ./claude-sandbox.nix
     ./claude.nix
     ./direnv.nix
+    ./dupin.nix
     ./gh.nix
     ./ghostty.nix
     ./git.nix
