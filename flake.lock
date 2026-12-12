@@ -119,22 +119,6 @@
         "type": "github"
       }
     },
-    "homebrew-orca": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797024583,
-        "narHash": "sha256-rWPy15Qr0KEu+EIqhovhpSSiqUev056CwCnZpro2SB0=",
-        "owner": "stablyai",
-        "repo": "homebrew-orca",
-        "rev": "8fabdebff3cfda5488db5a549f12d6c642b500c1",
-        "type": "github"
-      },
-      "original": {
-        "owner": "stablyai",
-        "repo": "homebrew-orca",
-        "type": "github"
-      }
-    },
     "homebrew-productdevbook": {
       "flake": false,
       "locked": {
@@ -256,7 +240,6 @@
         "home-manager": "home-manager",
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
-        "homebrew-orca": "homebrew-orca",
         "homebrew-productdevbook": "homebrew-productdevbook",
         "llm-agents": "llm-agents",
         "mcp-servers-nix": "mcp-servers-nix",
