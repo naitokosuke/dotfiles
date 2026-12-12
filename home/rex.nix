@@ -32,6 +32,10 @@
 
     "rex.agents.names-sessions" = false;
 
+    # Settings > General > Remote Control, off when the key is absent.
+    # rex-issue needs it to switch Rex.app to the new session (#683).
+    "rex.client.remoteControl" = true;
+
     "rex.server.run-mode" = "bundled";
     "rex.server.automatic-restart-enabled" = true;
     "rex.server.block-plugin-reload-enabled" = false;
