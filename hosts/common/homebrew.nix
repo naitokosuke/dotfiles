@@ -45,7 +45,6 @@ in
       "homebrew/homebrew-core" = inputs.homebrew-core;
       "homebrew/homebrew-cask" = inputs.homebrew-cask;
       "productdevbook/homebrew-tap" = inputs.homebrew-productdevbook;
-      "stablyai/homebrew-orca" = inputs.homebrew-orca;
     };
     mutableTaps = false;
     # `brew shellenv` would put Homebrew ahead of the Nix profiles on every
@@ -96,7 +95,6 @@ in
       "raycast"
       "rex-app"
       "scroll-reverser"
-      "stablyai/orca/orca"
       "thebrowsercompany-dia"
       "visual-studio-code"
     ];
