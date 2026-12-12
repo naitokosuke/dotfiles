@@ -11,9 +11,10 @@ permissions:
   contents: read
   id-token: write
 
+# A newer push to main makes an older docs deploy stale, so it is cancelled.
 concurrency:
   group: deploy-docs
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   deploy:
@@ -35,16 +36,23 @@ jobs:
 
       - run: vp test
 
-      # void only accepts OIDC for the head of main, so an overtaken run is
-      # skipped (#605).
+      # void binds a deploy to the build for the head of main and drops it when
+      # main moves (#605), sometimes before the cancel above lands, so a failure
+      # after main moved is left to the newer run. void can also refuse with
+      # "concurrent build limit reached" for a few minutes, hence the retries.
       - name: Deploy
         run: |
-          if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]; then
-            echo "main has moved past $GITHUB_SHA; the run queued behind this one deploys instead."
-            exit 0
-          fi
           vp exec void connect "$VOID_API_URL" --no-login
-          vp run deploy
+          vp run facts
+          for attempt in 1 2 3; do
+            vp exec void deploy && exit 0
+            if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]; then
+              echo "main has moved past $GITHUB_SHA; the newer run deploys instead."
+              exit 0
+            fi
+            [ "$attempt" -lt 3 ] && sleep 120
+          done
+          exit 1
         env:
           VOID_API_URL: https://api.void.cloud
           VOID_PROJECT: naitokosuke-dotfiles
