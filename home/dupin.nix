@@ -41,6 +41,10 @@ in
     # Runs the folders in extensions/, which holds window-management below.
     extensions = true;
 
+    # ↩ on a snippet pastes it into the front app, as Raycast does, rather
+    # than only copying it. Uses the same Accessibility grant as the windows.
+    snippet_paste = true;
+
     bindings = {
       ${hyper "h"} = window "left-half";
       ${hyper "l"} = window "right-half";
