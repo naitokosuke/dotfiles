@@ -63,6 +63,14 @@ in
       ${hyper "f"} = window "maximise";
       ${hyper "c"} = window "centre";
       ${hyper "n"} = window "next-display";
+      # ⌃E opens Emoji & Symbols, as Raycast's Search Emoji & Symbols did: the
+      # extension bundled with Dupin, named by its package `emoji`. As a global
+      # chord it takes ⌃E (move to the end of the line) from text fields and
+      # shells.
+      "ctrl+e" = {
+        target = "dupin";
+        command = "emoji";
+      };
     };
   };
 
