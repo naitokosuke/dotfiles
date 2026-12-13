@@ -47,17 +47,17 @@
   };
   playwright-cli = {
     pname = "playwright-cli";
-    version = "v0.1.25";
+    version = "v0.1.26";
     src = fetchFromGitHub {
       owner = "microsoft";
       repo = "playwright-cli";
-      rev = "v0.1.25";
+      rev = "v0.1.26";
       fetchSubmodules = false;
-      sha256 = "sha256-WCtATa/1WKl7XJxvgrbgslKdH0vh4Bf/p6VX3nGC9rQ=";
+      sha256 = "sha256-QU3fsjBJeyiLiOxK/AukHuSJ+rc6Bd8ww7T2bN+8rLc=";
     };
     extract = {
-      "package-lock.json" = ./. + "/sha256-WCtATa_1WKl7XJxvgrbgslKdH0vh4Bf_p6VX3nGC9rQ=/package-lock.json";
-      "package.json" = ./. + "/sha256-WCtATa_1WKl7XJxvgrbgslKdH0vh4Bf_p6VX3nGC9rQ=/package.json";
+      "package-lock.json" = ./. + "/sha256-QU3fsjBJeyiLiOxK_AukHuSJ+rc6Bd8ww7T2bN+8rLc=/package-lock.json";
+      "package.json" = ./. + "/sha256-QU3fsjBJeyiLiOxK_AukHuSJ+rc6Bd8ww7T2bN+8rLc=/package.json";
     };
   };
   vite-plus = {
