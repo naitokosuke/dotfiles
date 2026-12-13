@@ -20,10 +20,8 @@
     herdr
     idris2
     nixd
-    nodejs_26
     oxfmt
     naitokosuke.playwright-cli
-    pnpm
     ripgrep
     sd
     tree

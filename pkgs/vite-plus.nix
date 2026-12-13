@@ -17,8 +17,8 @@
 let
   inherit (sources.vite-plus) version;
 
-  # Kept in step with the system Node in hosts/common/packages.nix, so the
-  # toolchain does not drag a second Node into the closure.
+  # Runs only the toolchain itself; projects get the Node they declare through
+  # the shims below (#704).
   nodejs = nodejs_26;
 
   runtime = ./vite-plus-runtime;
@@ -94,11 +94,12 @@ stdenvNoCC.mkDerivation {
     # `exec -a "$0"`, so the aliases below still work through the wrapper.
     wrapProgram $out/bin/vp --prefix PATH : ${lib.makeBinPath [ nodejs ]}
 
-    # vpr -> `vp run`, vpx -> `vp dlx`. The node/npm/npx/corepack shims
-    # `vp env setup` also creates are omitted: they would conflict with
-    # Nix-managed Node.
-    ln -s vp $out/bin/vpr
-    ln -s vp $out/bin/vpx
+    # vpr -> `vp run`, vpx -> `vp dlx`. The rest are the shims `vp env setup`
+    # would create, so Vite+ picks the Node and package manager a project
+    # declares (#704).
+    for name in vpr vpx node npm npx pnpm pnpx; do
+      ln -s vp $out/bin/$name
+    done
 
     # vp installs itself on first start unless this marker sits next to the
     # resolved executable (#434). wrapProgram moved the binary to .vp-wrapped
@@ -117,7 +118,7 @@ stdenvNoCC.mkDerivation {
     runHook preInstallCheck
     checkdir=$(mktemp -d)
     checkhome=$(mktemp -d)
-    # Mirrors home/vite-plus.nix, so vp uses the Node on PATH.
+    # So vp uses the Node on PATH instead of downloading one.
     mkdir -p "$checkhome/.config/vite-plus"
     echo '{"shimMode":"system_first"}' > "$checkhome/.config/vite-plus/config.json"
     before=$(cd "$checkhome" && find . | sort)
