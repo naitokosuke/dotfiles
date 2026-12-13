@@ -35,8 +35,10 @@ in
   xdg.configFile."dupin/config.jsonc".source = jsonFormat.generate "dupin-config.jsonc" {
     "$schema" = "https://dupin.app/config.schema.json";
 
-    # Spotlight's own ⌘Space is turned off in hosts/common/keyboard.nix.
-    hotkey = "cmd+space";
+    # Caps Lock, then Space. A double-tapped Control is what is wanted, but
+    # Dupin's hotkey only takes a chord (#691). Ctrl+Space stays with editors
+    # and shells (hosts/common/keyboard.nix).
+    hotkey = hyper "space";
 
     # Runs the folders in extensions/, which holds window-management below.
     extensions = true;
