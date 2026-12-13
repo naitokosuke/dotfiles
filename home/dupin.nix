@@ -4,7 +4,9 @@
 # Nix build is ad hoc signed and would lose it on every rebuild (#556). Only
 # config.jsonc and the window-management extension come from here.
 {
+  config,
   inputs,
+  lib,
   pkgs,
   ...
 }:
@@ -70,4 +72,25 @@ in
   # once in Dupin, and kept while the extension asks for nothing more.
   xdg.configFile."dupin/extensions/window-management".source =
     "${inputs.dupin}/examples/extensions/window-management";
+
+  ## Launch at login
+  # The agent upstream's home-manager module defines for launchd.enable, with
+  # the cask's app in place of the flake's package (#695). Dupin's own Launch
+  # at login switch registers the app with SMAppService, which macOS keeps
+  # outside any file, so leave that switch off: with both, Dupin starts twice.
+  launchd.agents.dupin = {
+    enable = true;
+    config = {
+      ProgramArguments = [ "/Applications/Dupin.app/Contents/MacOS/dupin" ];
+      RunAtLoad = true;
+      KeepAlive.SuccessfulExit = false;
+      ProcessType = "Interactive";
+      EnvironmentVariables = {
+        XDG_CONFIG_HOME = config.xdg.configHome;
+      }
+      // lib.optionalAttrs config.xdg.enable {
+        XDG_DATA_HOME = config.xdg.dataHome;
+      };
+    };
+  };
 }
