@@ -23,10 +23,9 @@ let
   };
 in
 {
-  naitokosuke.requiredCasks = {
-    "dupinapp/tap/dupin@nightly" = "home/dupin.nix writes the configuration of Dupin";
-    hyperkey = "home/dupin.nix binds Hyper chords that Caps Lock sends through Hyperkey";
-  };
+  # Hyperkey, which sends the Hyper chords below, is set up in home/hyperkey.nix.
+  naitokosuke.requiredCasks."dupinapp/tap/dupin@nightly" =
+    "home/dupin.nix writes the configuration of Dupin";
 
   ## config.jsonc
   # A store symlink, so the keys below show as Managed by Nix in Dupin's
