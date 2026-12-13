@@ -72,8 +72,8 @@
         "cargoLock": null,
         "date": null,
         "extract": {
-            "package-lock.json": "sha256-WCtATa_1WKl7XJxvgrbgslKdH0vh4Bf_p6VX3nGC9rQ=/package-lock.json",
-            "package.json": "sha256-WCtATa_1WKl7XJxvgrbgslKdH0vh4Bf_p6VX3nGC9rQ=/package.json"
+            "package-lock.json": "sha256-QU3fsjBJeyiLiOxK_AukHuSJ+rc6Bd8ww7T2bN+8rLc=/package-lock.json",
+            "package.json": "sha256-QU3fsjBJeyiLiOxK_AukHuSJ+rc6Bd8ww7T2bN+8rLc=/package.json"
         },
         "name": "playwright-cli",
         "passthru": null,
@@ -85,12 +85,12 @@
             "name": null,
             "owner": "microsoft",
             "repo": "playwright-cli",
-            "rev": "v0.1.25",
-            "sha256": "sha256-WCtATa/1WKl7XJxvgrbgslKdH0vh4Bf/p6VX3nGC9rQ=",
+            "rev": "v0.1.26",
+            "sha256": "sha256-QU3fsjBJeyiLiOxK/AukHuSJ+rc6Bd8ww7T2bN+8rLc=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v0.1.25"
+        "version": "v0.1.26"
     },
     "vite-plus": {
         "cargoLock": null,
