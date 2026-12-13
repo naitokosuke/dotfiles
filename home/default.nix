@@ -15,6 +15,7 @@
     ./gomi.nix
     ./gwq.nix
     ./herdr.nix
+    ./hyperkey.nix
     ./mcp.nix
     ./nh.nix
     ./playwright.nix

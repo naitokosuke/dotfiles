@@ -68,11 +68,11 @@ configuration — and in this order.
   playwright-cli install-browser chromium
   ```
 
-* Set up the launcher. macOS asks for these permissions in person, and neither app reads these
-  choices from a file. Open Hyperkey, make Caps Lock the Hyper key without ⇧ and turn on its
-  launch at login: the Hyper bindings in [`home/dupin.nix`](home/dupin.nix) are ⌃⌥⌘. Then open
-  Dupin, turn on Launch at login in its Settings, and allow Accessibility and the window
-  extension's request the first time a window shortcut asks.
+* Set up the launcher. macOS asks for these permissions in person. Open Hyperkey and allow it
+  Accessibility; Caps Lock as the ⌃⌥⌘ Hyper key and its launch at login come from
+  [`home/hyperkey.nix`](home/hyperkey.nix). Then open Dupin, turn on Launch at login in its
+  Settings, and allow Accessibility and the window extension's request the first time a window
+  shortcut asks.
 
 ### Secrets
 
@@ -108,7 +108,7 @@ create by hand first. Worth revisiting when there is a secret that actually want
 │   ├── ghostty.nix    # Terminal
 │   ├── starship.nix   # Prompt
 │   ├── claude-*       # Claude Code deletion guard hook and Seatbelt sandbox
-│   └── …              # adrafinil, atuin, direnv, dupin, gh, gomi, gwq, mcp, nh, rex, ssh, vite-plus, vscode, zoxide
+│   └── …              # adrafinil, atuin, direnv, dupin, gh, gomi, gwq, hyperkey, mcp, nh, rex, ssh, vite-plus, vscode, zoxide
 └── docs/              # Interactive walkthrough web app (Vite+ / void)
                        #   deployed to https://naitokosuke-dotfiles.void.app/
 ```
