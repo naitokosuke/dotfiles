@@ -49,12 +49,22 @@ in
     # than only copying it. Uses the same Accessibility grant as the windows.
     snippet_paste = true;
 
+    # Clipboard history, off by default. Its other keys keep their defaults:
+    # a week of text, images and files, with password managers excluded.
+    clipboard.enabled = true;
+
     bindings = {
       # Dupin takes one hotkey, so this chord runs `dupin open`, the command
       # line client inside Dupin.app. It only shows the panel; ⎋ hides it.
       ${hyper "space"} = {
         target = "command";
         command = "/Applications/Dupin.app/Contents/MacOS/dupin open";
+      };
+      # ⌥⌘V opens clipboard history, so Finder's ⌥⌘V (Move Item Here) and
+      # Paste Style in TextEdit and Pages no longer reach those apps.
+      "alt+cmd+v" = {
+        target = "dupin";
+        command = "clipboard";
       };
       ${hyper "h"} = window "left-half";
       ${hyper "l"} = window "right-half";
