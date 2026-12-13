@@ -46,6 +46,22 @@
         "type": "github"
       }
     },
+    "dupin": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796942165,
+        "narHash": "sha256-BZr0uM1H7LdRb/3TxugPPVvGJ+xoOWSiHYXTnGEfL+o=",
+        "owner": "dupinapp",
+        "repo": "dupin",
+        "rev": "4890e6556aa458df72b668a607dbd09b32b8687f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "dupinapp",
+        "repo": "dupin",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -116,6 +132,22 @@
       "original": {
         "owner": "homebrew",
         "repo": "homebrew-core",
+        "type": "github"
+      }
+    },
+    "homebrew-dupin": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796074162,
+        "narHash": "sha256-XO2SjQYz8pZHucVqVOsHk27CPeW7nGIy05aNpgjWztA=",
+        "owner": "dupinapp",
+        "repo": "homebrew-tap",
+        "rev": "0291ebc9a67e0791ca52b6bfef98b23889ded92c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "dupinapp",
+        "repo": "homebrew-tap",
         "type": "github"
       }
     },
@@ -237,9 +269,11 @@
     "root": {
       "inputs": {
         "brew-src": "brew-src",
+        "dupin": "dupin",
         "home-manager": "home-manager",
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
+        "homebrew-dupin": "homebrew-dupin",
         "homebrew-productdevbook": "homebrew-productdevbook",
         "llm-agents": "llm-agents",
         "mcp-servers-nix": "mcp-servers-nix",
