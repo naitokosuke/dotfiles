@@ -72,7 +72,8 @@ configuration — and in this order.
   Accessibility; Caps Lock as the ⌃⌥⌘ Hyper key and its launch at login come from
   [`home/hyperkey.nix`](home/hyperkey.nix). Dupin starts at login from a launchd agent in
   [`home/dupin.nix`](home/dupin.nix), so leave Launch at login off in its Settings; allow it
-  Accessibility and the window extension's request the first time a window shortcut asks.
+  Accessibility and the window extension's request the first time a window shortcut asks, and
+  Always Allow for pasting from other apps when clipboard history (⌥⌘V) asks.
 
 ### Secrets
 
