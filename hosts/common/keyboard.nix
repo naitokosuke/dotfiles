@@ -1,6 +1,7 @@
-# Ctrl+Space and Ctrl+Option+Space switch the input source by default and
-# collide with editor and shell keybinds, so both hotkeys are disabled.
-# Spotlight's Cmd+Space is disabled as well: Dupin is the launcher (home/dupin.nix).
+# Ctrl+Space and Ctrl+Option+Space switch the input source by default, so both
+# hotkeys are disabled. Ctrl+Space then opens Dupin (home/dupin.nix), which
+# takes it from editors and shells as well. Spotlight's Cmd+Space is disabled
+# too: Dupin is the launcher.
 {
   system.defaults.CustomUserPreferences = {
     "com.apple.symbolichotkeys" = {

@@ -35,10 +35,11 @@ in
   xdg.configFile."dupin/config.jsonc".source = jsonFormat.generate "dupin-config.jsonc" {
     "$schema" = "https://dupin.app/config.schema.json";
 
-    # Caps Lock, then Space. A double-tapped Control is what is wanted, but
-    # Dupin's hotkey only takes a chord (#691). Ctrl+Space stays with editors
-    # and shells (hosts/common/keyboard.nix).
-    hotkey = hyper "space";
+    # A double-tapped Control is what is wanted, but Dupin's hotkey only takes
+    # a chord (#691), so both Ctrl+Space and Hyper+Space (Caps Lock, then
+    # Space) open the panel. Ctrl+Space is the hotkey: it shows and hides the
+    # panel at once. Hyper+Space is a binding below.
+    hotkey = "ctrl+space";
 
     # Runs the folders in extensions/, which holds window-management below.
     extensions = true;
@@ -48,6 +49,12 @@ in
     snippet_paste = true;
 
     bindings = {
+      # Dupin takes one hotkey, so this chord runs `dupin open`, the command
+      # line client inside Dupin.app. It only shows the panel; ⎋ hides it.
+      ${hyper "space"} = {
+        target = "command";
+        command = "/Applications/Dupin.app/Contents/MacOS/dupin open";
+      };
       ${hyper "h"} = window "left-half";
       ${hyper "l"} = window "right-half";
       ${hyper "k"} = window "top-half";
