@@ -6,7 +6,7 @@
 
 let
   ## Hyper
-  # Hyperkey turns Caps Lock into ⌃⌥⌘ without ⇧, so a Hyper chord is these
+  # haipaki turns Caps Lock into ⌃⌥⌘ without ⇧, so a Hyper chord is these
   # three modifiers. Dupin has no Hyper key of its own.
   hyper = key: "ctrl+alt+cmd+${key}";
 
@@ -16,7 +16,7 @@ let
   };
 in
 {
-  # Hyperkey, which sends the Hyper chords below, is set up in home/hyperkey.nix.
+  # haipaki, which sends the Hyper chords below, is set up in home/haipaki.nix.
   programs.dupin.enable = true;
 
   ## config.jsonc

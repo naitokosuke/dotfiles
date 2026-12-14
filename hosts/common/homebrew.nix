@@ -89,8 +89,6 @@ in
       "dockdoor"
       "ghostty"
       "google-chrome"
-      # Caps Lock as the Hyper key, without Karabiner (home/dupin.nix).
-      "hyperkey"
       "monitorcontrol"
       "obs"
       "obsidian"

@@ -68,14 +68,18 @@ configuration — and in this order.
   playwright-cli install-browser chromium
   ```
 
-* Set up the launcher. macOS asks for these permissions in person. Open Hyperkey and allow it
-  Accessibility; Caps Lock as the ⌃⌥⌘ Hyper key and its launch at login come from
-  [`home/hyperkey.nix`](home/hyperkey.nix). Dupin is the Nix build from upstream's home-manager
-  module in [`home/dupin.nix`](home/dupin.nix) and starts at login from that module's launchd
-  agent, so leave Launch at login off in its Settings; allow it Accessibility the first time a
-  window shortcut asks, and Always Allow for pasting from other apps when clipboard history (⌥⌘V)
-  asks. The window extension's grants are declared there too. The Nix build is ad hoc signed, so
-  macOS asks for Accessibility again after a switch that changes it.
+* Set up the launcher. macOS asks for these permissions in person. Before the first switch,
+  make the certificate that signs haipaki, the Caps Lock Hyper key from
+  [`home/haipaki.nix`](home/haipaki.nix): in Keychain Access › Certificate Assistant › Create a
+  Certificate, name it `haipaki local signing`, with Identity Type Self Signed Root and
+  Certificate Type Code Signing, in the login keychain. On the switch, choose Always Allow when
+  codesign asks for the key, then allow haipaki Accessibility; haipaki's signed copy keeps that
+  permission across switches. Dupin is the Nix build from upstream's home-manager module in
+  [`home/dupin.nix`](home/dupin.nix) and starts at login from that module's launchd agent, so
+  leave Launch at login off in its Settings; allow it Accessibility the first time a window
+  shortcut asks, and Always Allow for pasting from other apps when clipboard history (⌥⌘V) asks.
+  The window extension's grants are declared there too. The Nix build is ad hoc signed, so macOS
+  asks for Accessibility again after a switch that changes it.
 
 ### Secrets
 
@@ -111,7 +115,7 @@ create by hand first. Worth revisiting when there is a secret that actually want
 │   ├── ghostty.nix    # Terminal
 │   ├── starship.nix   # Prompt
 │   ├── claude-*       # Claude Code deletion guard hook and Seatbelt sandbox
-│   └── …              # adrafinil, atuin, direnv, dupin, gh, gomi, gwq, hyperkey, mcp, nh, rex, ssh, vscode, zoxide
+│   └── …              # adrafinil, atuin, direnv, dupin, gh, gomi, gwq, haipaki, mcp, nh, rex, ssh, vscode, zoxide
 └── docs/              # Interactive walkthrough web app (Vite+ / void)
                        #   deployed to https://naitokosuke-dotfiles.void.app/
 ```

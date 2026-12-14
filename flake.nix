@@ -54,6 +54,10 @@
 
     dupin.url = "github:dupinapp/dupin";
 
+    # Caps Lock as the Hyper key (home/haipaki.nix).
+    haipaki.url = "github:naitokosuke/haipaki";
+    haipaki.inputs.nixpkgs.follows = "nixpkgs";
+
     llm-agents.url = "github:numtide/llm-agents.nix";
     llm-agents.inputs.nixpkgs.follows = "nixpkgs";
 
