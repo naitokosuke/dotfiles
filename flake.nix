@@ -54,6 +54,11 @@
 
     dupin.url = "github:dupinapp/dupin";
 
+    # Caps Lock as the Hyper key (home/haipaki.nix).
+    # The branch of naitokosuke/haipaki#1 until it is merged, then main.
+    haipaki.url = "github:naitokosuke/haipaki/feat/spec-and-core";
+    haipaki.inputs.nixpkgs.follows = "nixpkgs";
+
     llm-agents.url = "github:numtide/llm-agents.nix";
     llm-agents.inputs.nixpkgs.follows = "nixpkgs";
 

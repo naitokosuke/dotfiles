@@ -18,6 +18,7 @@
     { inherit (config) naitokosuke; }
     inputs.mcp-servers-nix.homeManagerModules.default
     inputs.dupin.homeManagerModules.default
+    inputs.haipaki.homeManagerModules.default
   ];
 
   ## The user's home
