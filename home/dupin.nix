@@ -73,6 +73,11 @@ in
       ${hyper "f"} = window "maximise";
       ${hyper "c"} = window "centre";
       ${hyper "n"} = window "next-display";
+      # The arrow keys and M as well (#705). The extension has no command that
+      # moves a window without resizing it, so ← and → are its halves.
+      ${hyper "left"} = window "left-half";
+      ${hyper "right"} = window "right-half";
+      ${hyper "m"} = window "maximise";
       # ⌃E opens Emoji & Symbols, as Raycast's Search Emoji & Symbols did: the
       # extension bundled with Dupin, named by its package `emoji`. As a global
       # chord it takes ⌃E (move to the end of the line) from text fields and
