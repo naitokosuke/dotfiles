@@ -109,7 +109,7 @@ create by hand first. Worth revisiting when there is a secret that actually want
 │   ├── ghostty.nix    # Terminal
 │   ├── starship.nix   # Prompt
 │   ├── claude-*       # Claude Code deletion guard hook and Seatbelt sandbox
-│   └── …              # adrafinil, atuin, direnv, dupin, gh, gomi, gwq, hyperkey, mcp, nh, rex, ssh, vite-plus, vscode, zoxide
+│   └── …              # adrafinil, atuin, direnv, dupin, gh, gomi, gwq, hyperkey, mcp, nh, rex, ssh, vscode, zoxide
 └── docs/              # Interactive walkthrough web app (Vite+ / void)
                        #   deployed to https://naitokosuke-dotfiles.void.app/
 ```

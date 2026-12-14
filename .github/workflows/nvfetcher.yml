@@ -53,9 +53,9 @@ jobs:
           export NIX_PATH
           nix run --inputs-from . nixpkgs#nvfetcher -- -c "$RUNNER_TEMP/nvfetcher.toml" -o pkgs/_sources
 
-      - uses: actions/setup-node@v7.2.0
+      - uses: voidzero-dev/setup-vp@v1.22.0
         with:
-          node-version: "26"
+          run-install: false
 
       ## Syncing the vite-plus runtime
       # nvfetcher only bumps the launcher, which must match the lockfile (#413).

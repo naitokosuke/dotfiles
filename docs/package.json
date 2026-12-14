@@ -20,5 +20,12 @@
     "void": "^1.13.1",
     "vue": "^3.5.44"
   },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.15.0",
+      "onFail": "ignore"
+    }
+  },
   "packageManager": "pnpm@11.2.2"
 }
