@@ -1,6 +1,7 @@
 # haipaki turns Caps Lock into the Hyper key that home/dupin.nix binds:
-# holding it adds ⌃⌥⌘ (without ⇧) to the keys pressed, and tapping it alone
-# sends ⎋. It replaces the Hyperkey cask (#693) and is built from source here.
+# holding it adds ⌃⌥⇧⌘ to the keys pressed, the same as pressing those four
+# modifiers, and tapping it alone sends ⎋. It replaces the Hyperkey cask
+# (#693) and is built from source here.
 #
 # Like Dupin, its home-manager module only declares the package and a launchd
 # agent that starts the app from the Nix store at login; nothing runs at
@@ -10,6 +11,14 @@
 {
   programs.haipaki = {
     enable = true;
-    # The defaults: ⌃⌥⌘, ⎋ on a tap of up to 200 ms.
+    # haipaki's default leaves ⇧ out, because macOS uses some ⌃⌥⇧⌘ chords
+    # itself: Caps Lock+. starts a sysdiagnose, as ⌃⌥⇧⌘. does. The tap keeps
+    # its default: ⎋ on a tap of up to 200 ms.
+    settings.hyper_modifiers = [
+      "control"
+      "option"
+      "shift"
+      "command"
+    ];
   };
 }
