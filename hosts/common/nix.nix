@@ -51,9 +51,13 @@
     "flakes"
   ];
   nix.channel.enable = false;
-  nix.settings.substituters = [ "https://devenv.cachix.org" ];
+  nix.settings.substituters = [
+    "https://devenv.cachix.org"
+    "https://ryoppippi.cachix.org"
+  ];
   nix.settings.trusted-public-keys = [
     "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
+    "ryoppippi.cachix.org-1:b2LbtWNvJeL/qb1B6TYOMK+apaCps4SCbzlPRfSQIms="
   ];
 
   system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;

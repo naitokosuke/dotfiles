@@ -17,6 +17,7 @@
     ../../modules/naitokosuke
     { inherit (config) naitokosuke; }
     inputs.mcp-servers-nix.homeManagerModules.default
+    inputs.dupin.homeManagerModules.default
   ];
 
   ## The user's home
