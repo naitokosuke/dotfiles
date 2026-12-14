@@ -191,11 +191,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797255910,
+        "lastModified": 1797256263,
         "narHash": "sha256-JRCJKKB1SNkbDIGC+2w4eM4Nc4KmJwwkGDTanpkdxug=",
         "owner": "naitokosuke",
         "repo": "haipaki",
-        "rev": "7cb403e90b68269cc73e637764e515101bbd769c",
+        "rev": "f9152613793b7e4348e9731dd41aa3e7ba38dddc",
         "type": "github"
       },
       "original": {
