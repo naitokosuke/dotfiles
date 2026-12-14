@@ -58,6 +58,10 @@
     haipaki.url = "github:naitokosuke/haipaki";
     haipaki.inputs.nixpkgs.follows = "nixpkgs";
 
+    # Reverses mouse wheel scrolling (home/gyaku.nix).
+    gyaku.url = "github:naitokosuke/gyaku";
+    gyaku.inputs.nixpkgs.follows = "nixpkgs";
+
     llm-agents.url = "github:numtide/llm-agents.nix";
     llm-agents.inputs.nixpkgs.follows = "nixpkgs";
 

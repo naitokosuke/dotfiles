@@ -70,13 +70,14 @@ configuration — and in this order.
 
 * Set up the launcher. macOS asks for these permissions in person. After the first switch, allow
   haipaki, the Caps Lock Hyper key from [`home/haipaki.nix`](home/haipaki.nix), Accessibility; it
-  starts as soon as it is allowed. Dupin is the Nix build from upstream's home-manager module in
-  [`home/dupin.nix`](home/dupin.nix) and starts at login from that module's launchd agent, so leave
-  Launch at login off in its Settings; allow it Accessibility the first time a window shortcut asks,
-  and Always Allow for pasting from other apps when clipboard history (⌥⌘V) asks. The window
-  extension's grants are declared there too. Both Nix builds are ad hoc signed, so macOS asks for
-  Accessibility again after a switch that rebuilds one; remove the old entry from the list and allow
-  the new one.
+  starts as soon as it is allowed. Allow gyaku, which reverses mouse wheel scrolling from
+  [`home/gyaku.nix`](home/gyaku.nix), the same way. Dupin is the Nix build from upstream's
+  home-manager module in [`home/dupin.nix`](home/dupin.nix) and starts at login from that module's
+  launchd agent, so leave Launch at login off in its Settings; allow it Accessibility the first
+  time a window shortcut asks, and Always Allow for pasting from other apps when clipboard history
+  (⌥⌘V) asks. The window extension's grants are declared there too. These Nix builds are ad hoc
+  signed, so macOS asks for Accessibility again after a switch that rebuilds one; remove the old
+  entry from the list and allow the new one.
 
 ### Secrets
 
@@ -112,7 +113,7 @@ create by hand first. Worth revisiting when there is a secret that actually want
 │   ├── ghostty.nix    # Terminal
 │   ├── starship.nix   # Prompt
 │   ├── claude-*       # Claude Code deletion guard hook and Seatbelt sandbox
-│   └── …              # adrafinil, atuin, direnv, dupin, gh, gomi, gwq, haipaki, mcp, nh, rex, ssh, vscode, zoxide
+│   └── …              # adrafinil, atuin, direnv, dupin, gh, gomi, gwq, gyaku, haipaki, mcp, nh, rex, ssh, vscode, zoxide
 └── docs/              # Interactive walkthrough web app (Vite+ / void)
                        #   deployed to https://naitokosuke-dotfiles.void.app/
 ```

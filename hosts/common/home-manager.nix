@@ -19,6 +19,7 @@
     inputs.mcp-servers-nix.homeManagerModules.default
     inputs.dupin.homeManagerModules.default
     inputs.haipaki.homeManagerModules.default
+    inputs.gyaku.homeManagerModules.default
   ];
 
   ## The user's home
