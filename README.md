@@ -70,10 +70,12 @@ configuration — and in this order.
 
 * Set up the launcher. macOS asks for these permissions in person. Open Hyperkey and allow it
   Accessibility; Caps Lock as the ⌃⌥⌘ Hyper key and its launch at login come from
-  [`home/hyperkey.nix`](home/hyperkey.nix). Dupin starts at login from a launchd agent in
-  [`home/dupin.nix`](home/dupin.nix), so leave Launch at login off in its Settings; allow it
-  Accessibility and the window extension's request the first time a window shortcut asks, and
-  Always Allow for pasting from other apps when clipboard history (⌥⌘V) asks.
+  [`home/hyperkey.nix`](home/hyperkey.nix). Dupin is the Nix build from upstream's home-manager
+  module in [`home/dupin.nix`](home/dupin.nix) and starts at login from that module's launchd
+  agent, so leave Launch at login off in its Settings; allow it Accessibility and the window
+  extension's request the first time a window shortcut asks, and Always Allow for pasting from
+  other apps when clipboard history (⌥⌘V) asks. The Nix build is ad hoc signed, so macOS asks for
+  Accessibility again after a switch that changes it.
 
 ### Secrets
 

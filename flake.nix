@@ -44,11 +44,6 @@
       flake = false;
     };
 
-    homebrew-dupin = {
-      url = "github:dupinapp/homebrew-tap";
-      flake = false;
-    };
-
     vscode-settings.url = "github:naitokosuke/vscode-settings";
     vscode-settings.flake = false;
 
@@ -57,12 +52,7 @@
       flake = false;
     };
 
-    # Not as a flake: the app is a cask, and only the window-management
-    # example extension is read from the source (home/dupin.nix).
-    dupin = {
-      url = "github:dupinapp/dupin";
-      flake = false;
-    };
+    dupin.url = "github:dupinapp/dupin";
 
     llm-agents.url = "github:numtide/llm-agents.nix";
     llm-agents.inputs.nixpkgs.follows = "nixpkgs";

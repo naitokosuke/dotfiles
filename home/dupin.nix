@@ -1,19 +1,10 @@
-# Dupin, the launcher that replaces Raycast (#688). The app is the
-# dupin@nightly cask rather than the flake's package: the cask is signed with a
-# Developer ID, so macOS keeps its Accessibility grant across updates, while a
-# Nix build is ad hoc signed and would lose it on every rebuild (#556). Only
-# config.jsonc and the window-management extension come from here.
 {
   config,
   inputs,
-  lib,
-  pkgs,
   ...
 }:
 
 let
-  jsonFormat = pkgs.formats.json { };
-
   ## Hyper
   # Hyperkey turns Caps Lock into ⌃⌥⌘ without ⇧, so a Hyper chord is these
   # three modifiers. Dupin has no Hyper key of its own.
@@ -26,16 +17,13 @@ let
 in
 {
   # Hyperkey, which sends the Hyper chords below, is set up in home/hyperkey.nix.
-  naitokosuke.requiredCasks."dupinapp/tap/dupin@nightly" =
-    "home/dupin.nix writes the configuration of Dupin";
+  programs.dupin.enable = true;
 
   ## config.jsonc
   # A store symlink, so the keys below show as Managed by Nix in Dupin's
   # Settings. Anything changed there instead is kept in Dupin's encrypted
   # storage on that Mac only.
-  xdg.configFile."dupin/config.jsonc".source = jsonFormat.generate "dupin-config.jsonc" {
-    "$schema" = "https://dupin.app/config.schema.json";
-
+  programs.dupin.settings = {
     # A double-tapped Control is what is wanted, but Dupin's hotkey only takes
     # a chord (#691), so both Ctrl+Space and Hyper+Space (Caps Lock, then
     # Space) open the panel. Ctrl+Space is the hotkey: it shows and hides the
@@ -58,7 +46,7 @@ in
       # line client inside Dupin.app. It only shows the panel; ⎋ hides it.
       ${hyper "space"} = {
         target = "command";
-        command = "/Applications/Dupin.app/Contents/MacOS/dupin open";
+        command = "${config.programs.dupin.package}/Applications/Dupin.app/Contents/MacOS/dupin open";
       };
       # ⌥⌘V opens clipboard history, so Finder's ⌥⌘V (Move Item Here) and
       # Paste Style in TextEdit and Pages no longer reach those apps.
@@ -96,24 +84,5 @@ in
   xdg.configFile."dupin/extensions/window-management".source =
     "${inputs.dupin}/examples/extensions/window-management";
 
-  ## Launch at login
-  # The agent upstream's home-manager module defines for launchd.enable, with
-  # the cask's app in place of the flake's package (#695). Dupin's own Launch
-  # at login switch registers the app with SMAppService, which macOS keeps
-  # outside any file, so leave that switch off: with both, Dupin starts twice.
-  launchd.agents.dupin = {
-    enable = true;
-    config = {
-      ProgramArguments = [ "/Applications/Dupin.app/Contents/MacOS/dupin" ];
-      RunAtLoad = true;
-      KeepAlive.SuccessfulExit = false;
-      ProcessType = "Interactive";
-      EnvironmentVariables = {
-        XDG_CONFIG_HOME = config.xdg.configHome;
-      }
-      // lib.optionalAttrs config.xdg.enable {
-        XDG_DATA_HOME = config.xdg.dataHome;
-      };
-    };
-  };
+  programs.dupin.launchd.enable = true;
 }
