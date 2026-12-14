@@ -78,11 +78,15 @@ in
   };
 
   ## Window management
-  # Upstream's example extension, pinned by the `dupin` input. It does not
-  # ship with the app. The windows:read and windows:arrange grants are given
-  # once in Dupin, and kept while the extension asks for nothing more.
-  xdg.configFile."dupin/extensions/window-management".source =
-    "${inputs.dupin}/examples/extensions/window-management";
+  programs.dupin.extensions = [
+    {
+      src = "${inputs.dupin}/examples/extensions/window-management";
+      grants = [
+        "windows:read"
+        "windows:arrange"
+      ];
+    }
+  ];
 
   programs.dupin.launchd.enable = true;
 }
