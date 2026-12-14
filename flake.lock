@@ -191,16 +191,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1797231998,
+        "lastModified": 1797253838,
         "narHash": "sha256-1u75wUZNsKx4gN4dYCfnQTscnmQvkRUw+4Ig7l0kZE0=",
         "owner": "naitokosuke",
         "repo": "haipaki",
-        "rev": "583f045958e712966fb9d52ad246820d81b6b384",
+        "rev": "bf23f698e0335e6c6c26b50224c54f7bdfb7c33b",
         "type": "github"
       },
       "original": {
         "owner": "naitokosuke",
-        "ref": "feat/spec-and-core",
         "repo": "haipaki",
         "type": "github"
       }
