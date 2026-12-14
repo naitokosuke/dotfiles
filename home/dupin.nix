@@ -6,9 +6,10 @@
 
 let
   ## Hyper
-  # haipaki turns Caps Lock into ⌃⌥⌘ without ⇧, so a Hyper chord is these
-  # three modifiers. Dupin has no Hyper key of its own.
-  hyper = key: "ctrl+alt+cmd+${key}";
+  # Hyper is ⌃⌥⇧⌘: Caps Lock held (haipaki, home/haipaki.nix) or all four
+  # modifiers pressed together. Dupin has no Hyper key of its own and matches
+  # a chord's modifiers exactly, in any order, so each binding names all four.
+  hyper = key: "ctrl+alt+shift+cmd+${key}";
 
   window = id: {
     target = "dupin";
