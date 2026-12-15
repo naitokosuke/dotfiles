@@ -1,12 +1,24 @@
 # Full Xcode for iOS development (#523). `mas` hangs silently on an app the
 # Apple ID has never gotten, so on a fresh Apple ID get Xcode once by hand in
 # the App Store first.
+{ pkgs, ... }:
+
 let
+  adamId = 497799835;
   developerDir = "/Applications/Xcode.app/Contents/Developer";
   xcodebuild = "${developerDir}/usr/bin/xcodebuild";
 in
 {
-  homebrew.masApps.Xcode = 497799835;
+  homebrew.masApps.Xcode = adamId;
+  homebrew.onActivation.extraEnv.HOMEBREW_BUNDLE_MAS_SKIP = toString adamId;
+
+  system.activationScripts.preActivation.text = ''
+    if [ ! -d /Applications/Xcode.app ]; then
+      echo "installing Xcode from the Mac App Store..." >&2
+      ${pkgs.mas}/bin/mas install ${toString adamId} ||
+        echo "warning: could not install Xcode" >&2
+    fi
+  '';
 
   ## First-launch setup
   # A failing step warns instead of aborting activation (#549). `xcode-select`
