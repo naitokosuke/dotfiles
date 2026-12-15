@@ -26,6 +26,9 @@ let
     # cclens writes its analysis store here, also when run from a session
     "${home}/.local/state/cclens"
 
+    # ai-cant-comment's hooks run inside this sandbox and record grants here
+    "${home}/.local/state/ai-cant-comment"
+
     "${home}/.cache"
     "${home}/Library/Caches"
     "${home}/.npm"

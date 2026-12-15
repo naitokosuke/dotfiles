@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "ai-cant-comment": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797306388,
+        "narHash": "sha256-dFJ72thq3oE3KAtLq7u1SD7eQgNhaQXBxus+UBbCXP0=",
+        "owner": "naitokosuke",
+        "repo": "ai-cant-comment",
+        "rev": "ce563364d5a3d3a178a84c8cb5de6fcadaa0b306",
+        "type": "github"
+      },
+      "original": {
+        "owner": "naitokosuke",
+        "repo": "ai-cant-comment",
+        "type": "github"
+      }
+    },
     "brew-src": {
       "flake": false,
       "locked": {
@@ -513,6 +533,7 @@
     },
     "root": {
       "inputs": {
+        "ai-cant-comment": "ai-cant-comment",
         "brew-src": "brew-src",
         "dupin": "dupin",
         "gyaku": "gyaku",

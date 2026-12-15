@@ -40,6 +40,48 @@
     autoConnectIde = false;
     autoInstallIdeExtension = true;
     checkpointingEnabled = true;
+    sandbox = {
+      enabled = true;
+      failIfUnavailable = true;
+      allowUnsandboxedCommands = false;
+      excludedCommands = [ "gh *" ];
+      filesystem = {
+        allowWrite = [
+          "/private/tmp"
+          "/dev/tty"
+          "~/.claude"
+          "~/.claude.json"
+          "~/.claude.json.backup"
+          "~/.claude.json.lock"
+          "~/.claude.lock"
+          "~/Library/Keychains"
+          "~/.gomi"
+          "~/.local/share/gomi"
+          "~/.local/state/cclens"
+          "~/.cache"
+          "~/Library/Caches"
+          "~/.npm"
+          "~/Library/pnpm"
+          "~/.bun"
+          "~/.cargo"
+        ];
+      };
+      network = {
+        allowedDomains = [
+          "github.com"
+          "*.github.com"
+          "*.githubusercontent.com"
+          "cache.nixos.org"
+          "channels.nixos.org"
+          "*.cachix.org"
+          "registry.npmjs.org"
+          "*.npmjs.org"
+          "crates.io"
+          "*.crates.io"
+        ];
+        allowUnixSockets = [ "/nix/var/nix/daemon-socket/socket" ];
+      };
+    };
     # curl / wget are denied in favour of WebFetch with an explicit domain.
     permissions = {
       deny = [

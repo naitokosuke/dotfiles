@@ -67,6 +67,9 @@
 
     mcp-servers-nix.url = "github:natsukium/mcp-servers-nix";
     mcp-servers-nix.inputs.nixpkgs.follows = "nixpkgs";
+
+    ai-cant-comment.url = "github:naitokosuke/ai-cant-comment";
+    ai-cant-comment.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
