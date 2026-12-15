@@ -184,6 +184,26 @@
         "type": "github"
       }
     },
+    "gyaku": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797292072,
+        "narHash": "sha256-ndwymvL5MISMv9HQZdv1ZFQ26Sv2zHEvlqb8zjROl2c=",
+        "owner": "naitokosuke",
+        "repo": "gyaku",
+        "rev": "4e6ff1bc7632ce743a13f76c3ec56930f26cffb1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "naitokosuke",
+        "repo": "gyaku",
+        "type": "github"
+      }
+    },
     "haipaki": {
       "inputs": {
         "nixpkgs": [
@@ -495,6 +515,7 @@
       "inputs": {
         "brew-src": "brew-src",
         "dupin": "dupin",
+        "gyaku": "gyaku",
         "haipaki": "haipaki",
         "home-manager": "home-manager",
         "homebrew-cask": "homebrew-cask",

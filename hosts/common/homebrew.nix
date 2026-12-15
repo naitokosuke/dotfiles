@@ -94,7 +94,6 @@ in
       "obsidian"
       "productdevbook/tap/portkiller"
       "rex-app"
-      "scroll-reverser"
       "thebrowsercompany-dia"
       "visual-studio-code"
     ];

@@ -14,6 +14,7 @@
     ./git.nix
     ./gomi.nix
     ./gwq.nix
+    ./gyaku.nix
     ./haipaki.nix
     ./herdr.nix
     ./mcp.nix
