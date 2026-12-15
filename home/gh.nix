@@ -8,6 +8,7 @@
     enable = true;
     extensions = [
       pkgs.gh-actions-lock
+      pkgs.naitokosuke.gh-secure
       pkgs.naitokosuke.gh-sub-issue
     ];
     settings = {
