@@ -3,6 +3,7 @@
 {
   imports = [
     ./adrafinil.nix
+    ./ai-cant-comment.nix
     ./atuin.nix
     ./claude-rm-guard
     ./claude-sandbox.nix
