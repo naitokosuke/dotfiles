@@ -1,5 +1,3 @@
-# home/claude.nix lets sandboxed commands write to these `<repo>---<branch>`
-# worktrees.
 {
   config,
   pkgs,

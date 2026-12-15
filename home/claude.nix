@@ -1,7 +1,6 @@
 # settings.json, CLAUDE.md, the rules and the skills are read-only store
 # symlinks, so runtime edits are not persisted.
 {
-  config,
   inputs,
   pkgs,
   ...
@@ -62,12 +61,9 @@
       ];
       filesystem = {
         # The working directory, $TMPDIR and a worktree's git common dir are
-        # writable by default.
+        # writable by default. Globs are not expanded here (#727), so other
+        # gwq worktrees are not: start a session in the worktree it edits.
         allowWrite = [
-          "${config.naitokosuke.srcDirectory}/*/*/*---*"
-          "/private/var/folders/*/*/C"
-          "/private/var/folders/*/*/T"
-          "/private/var/folders/*/*/0"
           "/private/tmp"
           "/dev/tty"
           "~/.claude"
