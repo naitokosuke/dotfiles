@@ -1,6 +1,7 @@
 # settings.json, CLAUDE.md, the rules and the skills are read-only store
 # symlinks, so runtime edits are not persisted.
 {
+  config,
   inputs,
   pkgs,
   ...
@@ -10,6 +11,7 @@
   naitokosuke.requiredCasks.visual-studio-code = "home/claude.nix runs `code` in its plan hook";
 
   programs.claude-code.enable = true;
+  programs.claude-code.package = pkgs.llm-agents.claude-code;
 
   programs.claude-code.settings = {
     theme = "dark-daltonized";
@@ -40,13 +42,32 @@
     autoConnectIde = false;
     autoInstallIdeExtension = true;
     checkpointingEnabled = true;
+    # Claude Code's sandbox confines Bash, and the permission rules confine
+    # the file tools, so nothing an agent runs can write outside these paths
+    # (#460). Hooks and MCP servers run outside it (#725).
     sandbox = {
       enabled = true;
       failIfUnavailable = true;
       allowUnsandboxedCommands = false;
-      excludedCommands = [ "gh *" ];
+      # Signing a commit needs ssh-agent (home/git.nix), whose socket the
+      # sandbox blocks, so git commands that make commits run outside it.
+      excludedCommands = [
+        "gh *"
+        "git commit *"
+        "git merge *"
+        "git rebase *"
+        "git cherry-pick *"
+        "git revert *"
+        "git am *"
+      ];
       filesystem = {
+        # The working directory, $TMPDIR and a worktree's git common dir are
+        # writable by default.
         allowWrite = [
+          "${config.naitokosuke.srcDirectory}/*/*/*---*"
+          "/private/var/folders/*/*/C"
+          "/private/var/folders/*/*/T"
+          "/private/var/folders/*/*/0"
           "/private/tmp"
           "/dev/tty"
           "~/.claude"
@@ -84,7 +105,10 @@
     };
     # curl / wget are denied in favour of WebFetch with an explicit domain.
     permissions = {
+      blockWritesOutsideWorkingDirectories = true;
       deny = [
+        "Edit(~/.local/state/ai-cant-comment/**)"
+
         "Bash(perl:*)"
         "Bash(python:*)"
         "Bash(python3:*)"
