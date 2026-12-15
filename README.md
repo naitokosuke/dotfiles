@@ -96,7 +96,7 @@ create by hand first. Worth revisiting when there is a secret that actually want
 .
 ├── flake.nix          # Entry point: flake inputs and darwinConfigurations
 ├── nvfetcher.toml     # Version tracker for CLI tools not in nixpkgs (nvfetcher)
-├── pkgs/              # Custom package derivations (cclens, frog, gh-sub-issue, playwright-cli, vite-plus)
+├── pkgs/              # Custom package derivations (cclens, frog, gh-secure, gh-sub-issue, playwright-cli, vite-plus)
 │   └── _sources/      # nvfetcher-generated pins (version + URL + hash) — never edit by hand
 ├── modules/
 │   └── naitokosuke/   # Shared module: personal constants (username, email, …)
@@ -125,6 +125,7 @@ Each `default.nix` aggregates the modules in its directory — see them for the 
 Managed via nixpkgs. See [`hosts/common/packages.nix`](hosts/common/packages.nix).
 
 Tools not available in nixpkgs ([`frog`](https://github.com/wevm/frog),
+[`gh-secure`](https://github.com/GitHubSecurityLab/gh-secure),
 [`gh-sub-issue`](https://github.com/yahsan2/gh-sub-issue),
 [`vite-plus`](https://github.com/voidzero-dev/vite-plus) (`vp`),
 [`playwright-cli`](https://github.com/microsoft/playwright-cli))
