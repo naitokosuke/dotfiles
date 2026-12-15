@@ -58,6 +58,11 @@
         "git cherry-pick *"
         "git revert *"
         "git am *"
+        "git fetch *"
+        "git pull *"
+        "git push *"
+        "git worktree add *"
+        "gwq add *"
       ];
       filesystem = {
         # The working directory, $TMPDIR and a worktree's git common dir are
