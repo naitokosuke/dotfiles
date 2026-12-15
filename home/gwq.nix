@@ -1,4 +1,5 @@
-# home/claude-sandbox.nix relies on this `<repo>---<branch>` layout.
+# home/claude.nix lets sandboxed commands write to these `<repo>---<branch>`
+# worktrees.
 {
   config,
   pkgs,

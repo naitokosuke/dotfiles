@@ -2,8 +2,8 @@
 
 {
   # Only tools used outside any project; projects pin their own toolchain
-  # (#550). Claude Code is absent on purpose: the only `claude` is the
-  # sandboxed one from home/claude-sandbox.nix.
+  # (#550). Claude Code is absent on purpose: the only `claude` is the one
+  # home/claude.nix installs.
   environment.systemPackages = with pkgs; [
     agent-browser
     bun
