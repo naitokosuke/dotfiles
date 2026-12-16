@@ -79,6 +79,45 @@ configuration — and in this order.
   signed, so macOS asks for Accessibility again after a switch that rebuilds one; remove the old
   entry from the list and allow the new one.
 
+### The Mac mini as Claude's Machine
+
+`Mac-big` stays on for Claude (#736): it never sleeps, starts again after a power cut, and keeps
+Claude Code's [Remote Control](https://code.claude.com/docs/en/remote-control) server running from
+a launchd agent ([`hosts/Mac-big/claude-remote-control.nix`](hosts/Mac-big/claude-remote-control.nix)),
+so Claude's project threads and sessions started from claude.ai or the Claude app can run on it.
+The server only makes outbound HTTPS requests.
+
+Once, at the Mac mini, after the steps above:
+
+* Connect it by Ethernet, and leave FileVault on. A restarted Mac waits for a password before it
+  finishes booting. Typing it over SSH (below) works on Ethernet; over Wi-Fi it was reported to
+  work only from macOS 26.5.
+
+* Sign in to Claude Code, then answer the two one-time questions the server asks in a terminal:
+  trusting the repositories directory, and enabling Remote Control. The agent cannot answer them,
+  so until then it exits and launchd retries every 30 seconds.
+  ```bash
+  claude            # /login if it asks, then /exit
+  cd ~/src/github.com/naitokosuke
+  claude remote-control
+  ```
+  Answer `y` to both, then stop it with Ctrl+C; the agent starts the server again by itself. Its
+  output is in `~/Library/Logs/claude-remote-control.log`.
+
+After a power cut, unlock FileVault from another Mac on the same network with an administrator
+password (macOS 26 or later). The connection closes while the Mac finishes booting.
+```bash
+ssh naitokosuke@Mac-big.local
+```
+Then check that the server is running. If `launchctl` finds no such service, nobody is logged in
+yet: log in at the Mac mini.
+```bash
+ssh naitokosuke@Mac-big.local 'launchctl print gui/$(id -u)/org.nix-community.home.claude-remote-control | grep state'
+```
+
+macOS updates do not install themselves on `Mac-big`, as they would restart it into that same
+password screen; install them by hand.
+
 ### Secrets
 
 Nothing in this repository is encrypted and no secrets framework (`sops-nix`, `agenix`) is in the
@@ -104,7 +143,7 @@ create by hand first. Worth revisiting when there is a secret that actually want
 ├── hosts/             # System-level macOS settings (nix-darwin)
 │   ├── common/        # Shared settings — Dock, Finder, keyboard, Homebrew,
 │   │                  #   packages, Nix daemon, and home-manager wiring
-│   ├── Mac-big/       # Mac mini host
+│   ├── Mac-big/       # Mac mini host: always on, runs Claude's Remote Control server
 │   └── Macbook-heavy/ # MacBook host (Touch ID for sudo)
 ├── home/              # User-level settings (home-manager), one module per program
 │   ├── zsh.nix        # Shell: PATH, environment variables, aliases
@@ -152,10 +191,10 @@ Managed via Homebrew Casks: GUI apps are casks, and CLIs come from Nix. See
 
 The flake builds one `darwinConfiguration` per host listed in [`flake.nix`](flake.nix):
 
-| Host            | Machine     |
-| --------------- | ----------- |
-| `Mac-big`       | Mac mini    |
-| `Macbook-heavy` | MacBook     |
+| Host            | Machine                        |
+| --------------- | ------------------------------ |
+| `Mac-big`       | Mac mini, always on for Claude |
+| `Macbook-heavy` | MacBook                        |
 
 ## Customization
 
