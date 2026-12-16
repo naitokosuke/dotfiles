@@ -27,7 +27,7 @@ const rawModules: Record<string, string> = {
     query: "?raw",
     import: "default",
   }),
-  ...import.meta.glob("../../.github/dependabot.yml", {
+  ...import.meta.glob("../../renovate.json", {
     eager: true,
     query: "?raw",
     import: "default",
