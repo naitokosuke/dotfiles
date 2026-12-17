@@ -79,6 +79,34 @@ configuration — and in this order.
   signed, so macOS asks for Accessibility again after a switch that rebuilds one; remove the old
   entry from the list and allow the new one.
 
+### The Mac mini as an always-on machine
+
+[`hosts/Mac-big`](hosts/Mac-big/default.nix) keeps the Mac mini awake, turns on Remote Login for
+naitokosuke and runs `claude remote-control` from a launchd agent in
+`~/src/github.com/naitokosuke` (#736). Remote Control asks some things only in a terminal at the Mac,
+so the agent keeps exiting until these are done once, after the first switch on the Mac mini.
+
+* Sign in to Claude Code through claude.ai: run `claude` and use `/login`.
+
+* Trust the repositories directory and accept Remote Control. Answer `y` to `Trust …? [y/N]` and
+  to `Enable Remote Control? (y/n)`, then stop the server with Ctrl-C; the launchd agent starts its
+  own within seconds and writes to `~/Library/Logs/claude-remote-control.log`.
+  ```bash
+  cd ~/src/github.com/naitokosuke
+  claude remote-control
+  ```
+
+FileVault stays on, so macOS does not log in by itself after a restart (a power cut, a freeze, or
+an update installed by hand). From another Mac on the same network, unlock it over SSH with
+naitokosuke's password, which lets the boot finish (macOS 26 or later):
+
+```bash
+ssh naitokosuke@Mac-big.local
+```
+
+Then log in as naitokosuke at the login window if the Mac stops there: the launchd agent, and with
+it Remote Control, runs only while naitokosuke is logged in.
+
 ### Secrets
 
 Nothing in this repository is encrypted and no secrets framework (`sops-nix`, `agenix`) is in the
@@ -104,7 +132,7 @@ create by hand first. Worth revisiting when there is a secret that actually want
 ├── hosts/             # System-level macOS settings (nix-darwin)
 │   ├── common/        # Shared settings — Dock, Finder, keyboard, Homebrew,
 │   │                  #   packages, Nix daemon, and home-manager wiring
-│   ├── Mac-big/       # Mac mini host
+│   ├── Mac-big/       # Mac mini host (always on, Remote Control server)
 │   └── Macbook-heavy/ # MacBook host (Touch ID for sudo)
 ├── home/              # User-level settings (home-manager), one module per program
 │   ├── zsh.nix        # Shell: PATH, environment variables, aliases
