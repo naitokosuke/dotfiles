@@ -94,6 +94,7 @@ in
       "obsidian"
       "productdevbook/tap/portkiller"
       "rex-app"
+      "rscode"
       "thebrowsercompany-dia"
       "visual-studio-code"
     ];
