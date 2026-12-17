@@ -86,6 +86,7 @@ in
       "blender"
       "claude"
       "claude-duet"
+      "dimble"
       "dockdoor"
       "ghostty"
       "google-chrome"
