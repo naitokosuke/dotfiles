@@ -1,4 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>naitokosuke/renovate-config"]
+  "extends": ["github>naitokosuke/renovate-config"],
+  "packageRules": [
+    {
+      "description": "Skip action releases younger than a week, so a hijacked release is likely caught upstream before it is proposed here",
+      "matchManagers": ["github-actions"],
+      "minimumReleaseAge": "7 days"
+    }
+  ]
 }
