@@ -199,6 +199,7 @@ overrides:
   zod: ^4.6.7
   minimatch: ^11.0.18
   vite@*: npm:@voidzero-dev/vite-plus-core@8.4.4001
+  vite:peer: '*'
 
 importers:
 
@@ -371,7 +372,7 @@ packages:
   '@cloudflare/vite-plugin@2.1.1':
     resolution: {integrity: sha512-zULqKyhD7PAnttamcrYuoCyACAl5YI+8vdaL7gQYWlMx1PPYlsUvbt0dGVl03ai6pLr8thuAkTYotx5ryGvgIA==}
     peerDependencies:
-      vite: ^7.0.0 || ^8.0.0
+      vite: '*'
 
   '@cloudflare/workerd-darwin-64@1.20261210.1':
     resolution: {integrity: sha512-NAP6o5Vgc+hPkCKXmAgdMH2tl0ZsDEEWhh8+qYYKK89ACHnn3YIoA8aiPCddniU+QAmBmDDh0R7HIYyoXZYreQ==}
@@ -1370,7 +1371,7 @@ packages:
     resolution: {integrity: sha512-ESHe2nVa454xILK3YHLF0NCbtk6CMib3VdxAcGuyis1P6amD5WtTxkPXrQc6s6NtGzqz/Nf9aNA22wJJA8rK7g==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
-      vite: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
+      vite: '*'
       vue: ^3.2.25 || ^3.6.0-rc.15
 
   '@vitest/browser-preview@5.1.2':
@@ -1387,7 +1388,7 @@ packages:
     resolution: {integrity: sha512-UGc97wUIy0Ji2+9GxzHEJiOhiwkaukgE7VYcUNnjpX3sWnwQ8XogmNXX4WyOukxYgKb8Nh2XFa7KId0ZjpmVhQ==}
     peerDependencies:
       msw: ^2.4.9 || ^3.0.0
-      vite: ^6.0.0 || ^7.0.0 || ^8.0.0
+      vite: '*'
     peerDependenciesMeta:
       msw:
         optional: true
@@ -1429,7 +1430,7 @@ packages:
   '@void/vue@1.18.1':
     resolution: {integrity: sha512-nd9bp1uiK8Z2o/rNHE/I0qoZuJxxjo6UExBWe+8Zi5TiU4Fo/BkcRT81sjGnMdBB0kvLEdwi54GSKrohq/WnSw==}
     peerDependencies:
-      vite: ^8.0.0
+      vite: '*'
       void: 1.18.1
       vue: ^3.5.0
 
@@ -2452,7 +2453,7 @@ packages:
       '@vitest/ui': 5.1.2
       happy-dom: '*'
       jsdom: '*'
-      vite: ^6.4.0 || ^7.0.0 || ^8.0.0
+      vite: '*'
     peerDependenciesMeta:
       '@edge-runtime/vm':
         optional: true
@@ -2484,7 +2485,7 @@ packages:
     peerDependencies:
       arktype: '>=2.0.0'
       valibot: '>=1.0.0-beta.7'
-      vite: ^8.4.2
+      vite: '*'
       zod: ^4.6.7
     peerDependenciesMeta:
       arktype:
