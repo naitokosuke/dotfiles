@@ -6,6 +6,12 @@
       "description": "nvfetcher's extracted copies of upstream files must match the fetched source; the nvfetcher workflow updates them (#764)",
       "matchFileNames": ["pkgs/_sources/**"],
       "enabled": false
+    },
+    {
+      "description": "The runtime's vite-plus must match the nvfetcher launcher, so the nvfetcher workflow bumps it; lock file maintenance stays (#769)",
+      "matchFileNames": ["pkgs/vite-plus-runtime/**"],
+      "matchPackageNames": ["vite-plus"],
+      "enabled": false
     }
   ]
 }
