@@ -9,12 +9,12 @@ catalog:
   # Security floors for transitive deps whose parents pin or allow vulnerable versions
   # (miniflare/wrangler pin ws/undici exactly; sharp 0.35 is outside miniflare's ^0.34.5;
   # void's ^11.0.3 still admits minimatch 11.0.3-11.0.7)
-  sharp: ^0.35.0
-  ws: ^8.23.0
+  sharp: ^0.35.6
+  ws: ^8.23.3
   undici: ^8.14.1
-  postal-mime: ^4.0.8
-  zod: ^4.6.6
-  minimatch: ^11.0.8
+  postal-mime: ^4.2.1
+  zod: ^4.6.7
+  minimatch: ^11.0.18
 minimumReleaseAgeExclude:
   - "@void/deploy-cloudflare@1.13.1"
   - "@void/deploy-core@1.13.1"
@@ -24,7 +24,7 @@ minimumReleaseAgeExclude:
   - "@void/vue@1.13.1"
   - void@1.13.1
 overrides:
-  esbuild: ">=0.28.1"
+  esbuild: ">=0.28.2"
   sharp: "catalog:"
   ws: "catalog:"
   undici: "catalog:"
