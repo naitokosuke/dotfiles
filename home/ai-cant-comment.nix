@@ -1,5 +1,6 @@
 # AI agents add comments they were never asked for, so ai-cant-comment blocks
-# new comments in Claude Code edits and in every commit unless allowed.
+# new comments that Claude Code writes, through its user-level hooks, unless
+# allowed.
 # This repository writes a "why" comment on purpose (AGENTS.md), so it and its
 # gwq worktrees (home/gwq.nix) are left out.
 {
