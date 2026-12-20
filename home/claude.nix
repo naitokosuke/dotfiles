@@ -41,69 +41,6 @@
     autoConnectIde = false;
     autoInstallIdeExtension = true;
     checkpointingEnabled = true;
-    # Claude Code's sandbox confines Bash, and the permission rules confine
-    # the file tools, so nothing an agent runs can write outside these paths
-    # (#460). Hooks and MCP servers run outside it (#725).
-    sandbox = {
-      enabled = true;
-      failIfUnavailable = true;
-      allowUnsandboxedCommands = false;
-      # Signing a commit needs ssh-agent (home/git.nix), whose socket the
-      # sandbox blocks, so git commands that make commits run outside it.
-      excludedCommands = [
-        "gh *"
-        "git commit *"
-        "git merge *"
-        "git rebase *"
-        "git cherry-pick *"
-        "git revert *"
-        "git am *"
-        "git fetch *"
-        "git pull *"
-        "git push *"
-        "git worktree add *"
-        "gwq add *"
-      ];
-      filesystem = {
-        # The working directory, $TMPDIR and a worktree's git common dir are
-        # writable by default. Globs are not expanded here (#727), so other
-        # gwq worktrees are not: start a session in the worktree it edits.
-        allowWrite = [
-          "/private/tmp"
-          "/dev/tty"
-          "~/.claude"
-          "~/.claude.json"
-          "~/.claude.json.backup"
-          "~/.claude.json.lock"
-          "~/.claude.lock"
-          "~/Library/Keychains"
-          "~/.gomi"
-          "~/.local/share/gomi"
-          "~/.local/state/cclens"
-          "~/.cache"
-          "~/Library/Caches"
-          "~/.npm"
-          "~/Library/pnpm"
-          "~/.bun"
-          "~/.cargo"
-        ];
-      };
-      network = {
-        allowedDomains = [
-          "github.com"
-          "*.github.com"
-          "*.githubusercontent.com"
-          "cache.nixos.org"
-          "channels.nixos.org"
-          "*.cachix.org"
-          "registry.npmjs.org"
-          "*.npmjs.org"
-          "crates.io"
-          "*.crates.io"
-        ];
-        allowUnixSockets = [ "/nix/var/nix/daemon-socket/socket" ];
-      };
-    };
     # curl / wget are denied in favour of WebFetch with an explicit domain.
     permissions = {
       blockWritesOutsideWorkingDirectories = true;

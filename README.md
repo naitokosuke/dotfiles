@@ -140,7 +140,7 @@ create by hand first. Worth revisiting when there is a secret that actually want
 │   ├── claude.nix     # Claude Code settings, rules, skills
 │   ├── ghostty.nix    # Terminal
 │   ├── starship.nix   # Prompt
-│   ├── claude-*       # Claude Code deletion guard hook and Seatbelt sandbox
+│   ├── claude-*       # Claude Code context, skills and deletion guard hook
 │   └── …              # adrafinil, atuin, direnv, dupin, gh, gomi, gwq, gyaku, haipaki, mcp, nh, rex, ssh, vscode, zoxide
 └── docs/              # Interactive walkthrough web app (Vite+ / void)
                        #   deployed to https://naitokosuke-dotfiles.void.app/
