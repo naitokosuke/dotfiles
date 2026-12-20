@@ -1,4 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>naitokosuke/renovate-config"]
+  "extends": ["github>naitokosuke/renovate-config"],
+  "packageRules": [
+    {
+      "description": "nvfetcher's extracted copies of upstream files must match the fetched source; the nvfetcher workflow updates them (#764)",
+      "matchFileNames": ["pkgs/_sources/**"],
+      "enabled": false
+    }
+  ]
 }
