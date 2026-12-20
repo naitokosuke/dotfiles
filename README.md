@@ -202,9 +202,11 @@ nh darwin switch
 `nh` picks the host from the hostname, shows nix-output-monitor progress and a closure diff before
 activating. `sudo darwin-rebuild switch --flake .#Mac-big` is the plain equivalent.
 
-Update flake inputs:
+Flake inputs are updated by a daily GitHub Actions workflow (07:00 JST), which holds back input commits
+younger than one day and opens an update PR. CI builds it and pushes the result to the
+`naitokosuke-dotfiles` Cachix cache, so after merging, pull and switch:
 ```bash
-nix flake update
+git pull
 nh darwin switch
 ```
 
