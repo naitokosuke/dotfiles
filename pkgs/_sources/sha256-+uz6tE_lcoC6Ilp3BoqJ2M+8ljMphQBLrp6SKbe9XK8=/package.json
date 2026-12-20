@@ -82,7 +82,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^22.20.1",
-    "@vitest/coverage-v8": "^4.1.10",
+    "@vitest/coverage-v8": "^4.1.12",
     "citty": "^0.2.2",
     "eslint": "^10.8.0",
     "eslint-config-prettier": "^10.1.8",
@@ -91,6 +91,6 @@
     "tsdown": "^0.22.14",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.65.0",
-    "vitest": "^4.1.10"
+    "vitest": "^4.1.12"
   }
 }
