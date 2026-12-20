@@ -24,6 +24,12 @@ jobs:
             extra-substituters = https://ryoppippi.cachix.org
             extra-trusted-public-keys = ryoppippi.cachix.org-1:b2LbtWNvJeL/qb1B6TYOMK+apaCps4SCbzlPRfSQIms=
 
+      # Pushes what the check builds, so the Macs substitute it (#757).
+      - uses: cachix/cachix-action@v18.0.0
+        with:
+          name: naitokosuke-dotfiles
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
       - run: nix flake check --print-build-logs --option allow-import-from-derivation false
 
   docs:
