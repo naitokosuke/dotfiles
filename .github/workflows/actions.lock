@@ -12,6 +12,11 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'cachix/install-nix-action@v32.1.1'
         - 'voidzero-dev/setup-vp@v1.23.1'
+    '.github/workflows/flake-update.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'cachix/install-nix-action@v32.1.1'
+        - 'octo-sts/action@v1.1.1'
+        - 'peter-evans/create-pull-request@v8.1.4'
     '.github/workflows/nvfetcher.yml':
         - 'actions/checkout@v7.0.1'
         - 'cachix/install-nix-action@v32.1.1'

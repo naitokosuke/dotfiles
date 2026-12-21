@@ -1,0 +1,85 @@
+# Updates flake.lock every day and opens a pull request, so the check workflow
+# builds the new lock and pushes it to the Cachix cache before any Mac
+# switches to it (#771).
+name: flake-update
+
+on:
+  workflow_dispatch:
+    inputs:
+      skip-cooldown:
+        description: Take the newest commits regardless of their age (for urgent fixes)
+        type: boolean
+        default: false
+  schedule:
+    # Daily at 07:00 JST
+    - cron: "0 22 * * *"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: cachix/install-nix-action@v32.1.1
+
+      - name: Update flake.lock
+        run: |
+          cp flake.lock "$RUNNER_TEMP/flake.lock"
+          nix flake update
+
+      ## Cooldown
+      # Input commits younger than the cooldown are held back, so a hijacked
+      # one can be noticed upstream first (#771).
+      - name: Hold back commits younger than the cooldown
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COOLDOWN_DAYS: ${{ inputs.skip-cooldown && '0' || '1' }}
+        run: |
+          set -euo pipefail
+          cutoff=$(date -u -d "-${COOLDOWN_DAYS} days" +%s)
+          until=$(date -u -d "@$cutoff" +%Y-%m-%dT%H:%M:%SZ)
+          cooldown="import ./.github/flake-lock-cooldown.nix { old = $RUNNER_TEMP/flake.lock; cutoff = $cutoff;"
+          commits=$RUNNER_TEMP/commits
+          mkdir -p "$commits"
+          nix eval --raw --impure --expr "($cooldown }).held" |
+            while read -r name repo ref; do
+              if [ "$ref" = - ]; then
+                gh api "repos/$repo/commits?until=$until&per_page=1" > "$commits/$name.json"
+              else
+                gh api "repos/$repo/commits?sha=$ref&until=$until&per_page=1" > "$commits/$name.json"
+              fi
+            done
+          mapfile -t overrides < <(
+            nix eval --raw --impure --expr "($cooldown commits = $commits; }).overrides" | tr ' ' '\n'
+          )
+          if [ "${#overrides[@]}" -gt 0 ]; then
+            nix flake lock "${overrides[@]}"
+          fi
+
+      ## Token
+      # A pull request opened with GITHUB_TOKEN does not trigger the check
+      # workflow, so octo-sts trades this job's OIDC token for an app token,
+      # with no key stored here (#676). The grant is in
+      # .github/chainguard/flake-update.sts.yaml.
+      - name: Federate a token
+        id: octo-sts
+        uses: octo-sts/action@v1.1.1
+        with:
+          scope: naitokosuke/dotfiles
+          identity: flake-update
+
+      - name: Create pull request
+        uses: peter-evans/create-pull-request@v8.1.4
+        with:
+          token: ${{ steps.octo-sts.outputs.token }}
+          branch: flake-update
+          commit-message: "chore: update flake.lock"
+          title: "chore: update flake.lock"
+          body: |
+            Automated update of `flake.lock` by the flake-update workflow.
+          add-paths: flake.lock
+          delete-branch: true
