@@ -47,25 +47,25 @@
   };
   playwright-cli = {
     pname = "playwright-cli";
-    version = "v0.1.26";
+    version = "v0.1.27";
     src = fetchFromGitHub {
       owner = "microsoft";
       repo = "playwright-cli";
-      rev = "v0.1.26";
+      rev = "v0.1.27";
       fetchSubmodules = false;
-      sha256 = "sha256-QU3fsjBJeyiLiOxK/AukHuSJ+rc6Bd8ww7T2bN+8rLc=";
+      sha256 = "sha256-Fmw8u25KkRBaBfHDe6O3ZXbTGQ8Gd+Y4aEz/0Z/xe9s=";
     };
     extract = {
-      "package-lock.json" = ./. + "/sha256-QU3fsjBJeyiLiOxK_AukHuSJ+rc6Bd8ww7T2bN+8rLc=/package-lock.json";
-      "package.json" = ./. + "/sha256-QU3fsjBJeyiLiOxK_AukHuSJ+rc6Bd8ww7T2bN+8rLc=/package.json";
+      "package-lock.json" = ./. + "/sha256-Fmw8u25KkRBaBfHDe6O3ZXbTGQ8Gd+Y4aEz_0Z_xe9s=/package-lock.json";
+      "package.json" = ./. + "/sha256-Fmw8u25KkRBaBfHDe6O3ZXbTGQ8Gd+Y4aEz_0Z_xe9s=/package.json";
     };
   };
   vite-plus = {
     pname = "vite-plus";
-    version = "1.11.0";
+    version = "1.11.1";
     src = fetchurl {
-      url = "https://registry.npmjs.org/@voidzero-dev/vite-plus-cli-darwin-arm64/-/vite-plus-cli-darwin-arm64-1.11.0.tgz";
-      sha256 = "sha256-NYEnppDf1ojuKNGEEej4s2IwMEQwYT/IqShNKzNXJCA=";
+      url = "https://registry.npmjs.org/@voidzero-dev/vite-plus-cli-darwin-arm64/-/vite-plus-cli-darwin-arm64-1.11.1.tgz";
+      sha256 = "sha256-YC/6BpWMU/dhqjKkPFQb5prb3ntc8w0upf0+v2qlnt4=";
     };
   };
 }
