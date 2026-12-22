@@ -21,16 +21,24 @@
   # (#561).
   nix.package = pkgs.lix;
 
-  ## Weekly GC with nh
-  # `nh clean all` rather than nix.gc, as it also drops stale GC roots.
+  ## GC: daily nix.gc, weekly nh
+  # Weekly `nh clean all` also drops stale GC roots, which nix.gc does not.
   # home-manager's programs.nh.clean only cleans user profiles on Darwin.
+  nix.gc = {
+    automatic = true;
+    interval = {
+      Hour = 3;
+      Minute = 15;
+    };
+    options = "--delete-older-than 14d";
+  };
   launchd.daemons.nh-clean = {
     command = "${lib.getExe pkgs.nh} clean all --keep-since 14d";
     path = [ config.nix.package ];
     serviceConfig.RunAtLoad = false;
     serviceConfig.StartCalendarInterval = {
       Weekday = 0;
-      Hour = 3;
+      Hour = 2;
       Minute = 15;
     };
   };
