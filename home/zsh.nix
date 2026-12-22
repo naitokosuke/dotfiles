@@ -33,6 +33,7 @@ in
 
   programs.zsh = {
     enable = true;
+    autocd = true;
 
     # Written here because home-manager owns .zshenv. `jiyu doctor` finds the
     # line by its trailing comment.
