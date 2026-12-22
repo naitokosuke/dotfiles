@@ -24,17 +24,17 @@
   };
   fxtwitter = {
     pname = "fxtwitter";
-    version = "v2.1.0";
+    version = "v2.1.1";
     src = fetchFromGitHub {
       owner = "otnc";
       repo = "fxtwitter-wrapper";
-      rev = "v2.1.0";
+      rev = "v2.1.1";
       fetchSubmodules = false;
-      sha256 = "sha256-+uz6tE/lcoC6Ilp3BoqJ2M+8ljMphQBLrp6SKbe9XK8=";
+      sha256 = "sha256-jOpAuN+OP1Qlou4l1cujfoCA5LLTbCP2jzKeCWLZQI8=";
     };
     extract = {
-      "package-lock.json" = ./. + "/sha256-+uz6tE_lcoC6Ilp3BoqJ2M+8ljMphQBLrp6SKbe9XK8=/package-lock.json";
-      "package.json" = ./. + "/sha256-+uz6tE_lcoC6Ilp3BoqJ2M+8ljMphQBLrp6SKbe9XK8=/package.json";
+      "package-lock.json" = ./. + "/sha256-jOpAuN+OP1Qlou4l1cujfoCA5LLTbCP2jzKeCWLZQI8=/package-lock.json";
+      "package.json" = ./. + "/sha256-jOpAuN+OP1Qlou4l1cujfoCA5LLTbCP2jzKeCWLZQI8=/package.json";
     };
   };
   gh-sub-issue = {
