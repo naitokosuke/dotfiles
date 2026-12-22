@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797754341,
-        "narHash": "sha256-S6C/P4Q04W8RQmriGWKefKw4ZT9lwbDiUTirT16Z31k=",
+        "lastModified": 1797950788,
+        "narHash": "sha256-U6XPILtVaN52glXmxw+4YEwtQhbBfy2HsBUdKTS7dwA=",
         "owner": "naitokosuke",
         "repo": "ai-cant-comment",
-        "rev": "4b68f0a14db6f81795bccddb25921643c07cb8fa",
+        "rev": "61d437b3a7c78d6d50be44b9932618dbe861dfcb",
         "type": "github"
       },
       "original": {
