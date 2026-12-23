@@ -1,6 +1,6 @@
 {
   "name": "fxtwitter",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Typed wrapper for the FxTwitter API.",
   "keywords": [
     "x",
@@ -9,13 +9,13 @@
     "wrapper",
     "api"
   ],
-  "homepage": "https://github.com/otnc/fxtwitter-wrapper#readme",
+  "homepage": "https://github.com/betterlib/fxtwitter-wrapper#readme",
   "bugs": {
-    "url": "https://github.com/otnc/fxtwitter-wrapper/issues"
+    "url": "https://github.com/betterlib/fxtwitter-wrapper/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/otnc/fxtwitter-wrapper.git"
+    "url": "git+https://github.com/betterlib/fxtwitter-wrapper.git"
   },
   "license": "MIT",
   "author": "otoneko.",
@@ -60,7 +60,6 @@
     "node": ">=22"
   },
   "scripts": {
-    "setup": "node scripts/setup.js",
     "build": "tsdown",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -77,20 +76,20 @@
   "dependencies": {
     "defu": "^6.1.7",
     "ofetch": "^1.5.1",
-    "std-env": "^4.2.0"
+    "std-env": "^4.3.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/node": "^22.20.1",
+    "@types/node": "^22.20.8",
     "@vitest/coverage-v8": "^4.1.10",
     "citty": "^0.2.2",
-    "eslint": "^10.8.0",
-    "eslint-config-prettier": "^10.1.8",
-    "globals": "^17.8.0",
-    "prettier": "^3.9.6",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
     "tsdown": "^0.22.14",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.65.0",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^4.1.10"
   }
 }
