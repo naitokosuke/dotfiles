@@ -25,8 +25,7 @@ let
       text = ''
         git -C ${flake} pull --ff-only
         cachix watch-exec --watch-mode store naitokosuke-dotfiles -- nh darwin ${action} -u "$@"
-        git -C ${flake} add .
-        git -C ${flake} commit -m "Update flake.lock"
+        git -C ${flake} commit -m "chore: update flake.lock" flake.lock
         git -C ${flake} push
       '';
     };
