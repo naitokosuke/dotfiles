@@ -41,6 +41,7 @@
     autoConnectIde = false;
     autoInstallIdeExtension = true;
     checkpointingEnabled = true;
+    cleanupPeriodDays = 7;
     # curl / wget are denied in favour of WebFetch with an explicit domain.
     permissions = {
       blockWritesOutsideWorkingDirectories = true;
