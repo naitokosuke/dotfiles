@@ -40,11 +40,19 @@ body::after{content:"";position:fixed;inset:0;z-index:10000;pointer-events:none;
 /* vscode-background:end */
 `;
 }
-writeFileSync(cssPath, css);
-
 // VS Code stores the SHA-256 as unpadded base64.
 const product = JSON.parse(originalProduct);
-product.checksums[cssKey] = createHash("sha256").update(css).digest("base64").replace(/=+$/, "");
+const checksum = createHash("sha256").update(css).digest("base64").replace(/=+$/, "");
+
+// Every switch runs this, so an unchanged bundle is left alone rather than
+// re-signed (#806).
+if (css === originalCss && product.checksums[cssKey] === checksum) {
+  console.log("unchanged: VS Code background is already up to date");
+  process.exit(0);
+}
+
+writeFileSync(cssPath, css);
+product.checksums[cssKey] = checksum;
 // Write in place: product.json keeps its inode, as the bundle is signed.
 writeFileSync(productPath, `${JSON.stringify(product, null, "\t")}\n`);
 
