@@ -110,6 +110,7 @@ in
   # No StandardOutPath: gomi logs each prune itself (#369).
   launchd.agents.gomi-prune = {
     enable = true;
+    waitForNixStore = false;
     config = {
       ProgramArguments = [
         (lib.getExe pkgs.gomi)

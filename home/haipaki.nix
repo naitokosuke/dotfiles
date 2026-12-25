@@ -22,4 +22,5 @@
       "command"
     ];
   };
+  launchd.agents.haipaki.waitForNixStore = false;
 }

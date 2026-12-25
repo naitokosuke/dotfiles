@@ -36,6 +36,7 @@ in
     {
       launchd.agents.claude-remote-control = {
         enable = true;
+        waitForNixStore = false;
         config = {
           ProgramArguments = [
             (lib.getExe config.programs.claude-code.finalPackage)

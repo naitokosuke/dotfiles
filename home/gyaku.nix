@@ -15,4 +15,5 @@
     # The defaults: a wheel scrolls the classic way, trackpads and the Magic
     # Mouse stay as macOS sets them, and horizontal follows vertical.
   };
+  launchd.agents.gyaku.waitForNixStore = false;
 }
