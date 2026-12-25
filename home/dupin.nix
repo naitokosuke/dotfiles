@@ -90,4 +90,5 @@ in
   ];
 
   programs.dupin.launchd.enable = true;
+  launchd.agents.dupin.waitForNixStore = false;
 }
