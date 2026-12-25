@@ -29,7 +29,13 @@ An interactive, VS Code-flavoured walkthrough of this repository is published at
    cd dotfiles
    ```
 
-4. Apply the configuration:
+4. Grant Full Disk Access to the app that runs the switch, in System Settings > Privacy &
+   Security > Full Disk Access: the terminal you use, or, over SSH, Allow full disk access for
+   remote users under Remote Login. [`hosts/common/universalaccess.nix`](hosts/common/universalaccess.nix)
+   writes `com.apple.universalaccess`, which macOS protects, so without it activation aborts at
+   user defaults. Only a person or an MDM server can grant it. Restart the terminal after granting.
+
+5. Apply the configuration:
    ```bash
    sudo nix run nix-darwin --extra-experimental-features "nix-command flakes" -- switch --flake .#Mac-big
    ```
