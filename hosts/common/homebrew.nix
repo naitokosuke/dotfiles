@@ -75,6 +75,10 @@ in
       cleanup = "uninstall";
       extraEnv = {
         HOMEBREW_NO_INSTALL_FROM_API = "1";
+        # Casks with auto_updates update themselves. Upgrading one runs its
+        # uninstall stanza, and rex-app's boots out the Rex server and every
+        # session in it, including a switch run from Rex (#792).
+        HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS = "1";
       }
       // lib.optionalAttrs (!config.security.pam.services.sudo_local.touchIdAuth) {
         SUDO_ASKPASS = "${sudoAskpass}";
