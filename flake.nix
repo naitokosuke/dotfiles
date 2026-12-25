@@ -54,13 +54,15 @@
 
     dupin.url = "github:dupinapp/dupin";
 
+    # haipaki and gyaku keep their own nixpkgs: macOS ties an Accessibility
+    # grant to the ad hoc cdhash, and following ours would rebuild them, and so
+    # revoke the grant, on every flake.lock update instead of only on their own.
+
     # Caps Lock as the Hyper key (home/haipaki.nix).
     haipaki.url = "github:naitokosuke/haipaki";
-    haipaki.inputs.nixpkgs.follows = "nixpkgs";
 
     # Reverses mouse wheel scrolling (home/gyaku.nix).
     gyaku.url = "github:naitokosuke/gyaku";
-    gyaku.inputs.nixpkgs.follows = "nixpkgs";
 
     llm-agents.url = "github:numtide/llm-agents.nix";
     llm-agents.inputs.nixpkgs.follows = "nixpkgs";

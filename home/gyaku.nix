@@ -6,7 +6,8 @@
 # Like haipaki, its home-manager module only declares the package and a launchd
 # agent that starts the app from the Nix store at login; nothing runs at
 # activation. The build is ad hoc signed, so macOS asks for Accessibility again
-# after a switch that rebuilds gyaku (README.md). The module itself is imported
+# after a switch that rebuilds gyaku (README.md); flake.nix keeps it off our
+# nixpkgs so that happens only when gyaku changes. The module itself is imported
 # in hosts/common/home-manager.nix.
 {
   programs.gyaku = {
