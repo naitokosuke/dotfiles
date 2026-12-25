@@ -6,7 +6,8 @@
 # Like Dupin, its home-manager module only declares the package and a launchd
 # agent that starts the app from the Nix store at login; nothing runs at
 # activation. The build is ad hoc signed, so macOS asks for Accessibility again
-# after a switch that rebuilds haipaki (README.md). The module itself is
+# after a switch that rebuilds haipaki (README.md); flake.nix keeps it off our
+# nixpkgs so that happens only when haipaki changes. The module itself is
 # imported in hosts/common/home-manager.nix.
 {
   programs.haipaki = {

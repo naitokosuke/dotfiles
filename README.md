@@ -76,8 +76,9 @@ configuration — and in this order.
   launchd agent, so leave Launch at login off in its Settings; allow it Accessibility the first
   time a window shortcut asks, and Always Allow for pasting from other apps when clipboard history
   (⌥⌘V) asks. The window extension's grants are declared there too. These Nix builds are ad hoc
-  signed, so macOS asks for Accessibility again after a switch that rebuilds one; remove the old
-  entry from the list and allow the new one.
+  signed, so macOS asks for Accessibility again after a switch that rebuilds one, and the old entry
+  still looks allowed but no longer matches: remove it from the list and allow the new one.
+  haipaki and gyaku build from their own pinned nixpkgs, so only their own updates rebuild them.
 
 ### The Mac mini as an always-on machine
 
