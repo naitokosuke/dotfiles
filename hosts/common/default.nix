@@ -10,6 +10,7 @@
     ./nsglobaldomain.nix
     ./packages.nix
     ./screen_capture.nix
+    ./universalaccess.nix
     ./xcode.nix
   ];
 }
