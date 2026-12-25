@@ -227,6 +227,7 @@ nix run --inputs-from . nixpkgs#nvfetcher -- -o pkgs/_sources
 VSCode settings are automatically synchronized from the [vscode-settings](https://github.com/naitokosuke/vscode-settings) repository
 
 - Settings and keybindings are managed through Home Manager
+- The same files are linked into `~/.rscode/User/` for [RSCode](https://github.com/rokartur/rscode), which reads VS Code's formats as they are (the background patch stays VS Code only)
 - Existing settings are automatically backed up with `.backup` extension
 - JSONC keybindings are converted to JSON format automatically
 - Changes to the settings repository are applied with `nix flake update vscode-settings` and a rebuild
