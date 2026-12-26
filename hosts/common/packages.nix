@@ -8,7 +8,11 @@
     agent-browser
     bun
     naitokosuke.cclens
-    devenv
+    (devenv.override {
+      nixVersions = nixVersions // {
+        nixComponents_git = nixVersions.nixComponents_git.overrideScope (_: _: { inherit libgit2; });
+      };
+    })
     dust
     fd
     naitokosuke.frog
