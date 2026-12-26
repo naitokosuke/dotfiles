@@ -11,21 +11,14 @@ let
   keybindings-json = pkgs.runCommand "keybindings.json" { } ''
     ${lib.getExe' pkgs.jsonnet "jsonnet"} ${inputs.vscode-settings}/keybinding.jsonc -o $out
   '';
-
-  # RSCode reads VS Code's settings and keybindings formats as they are, so
-  # both editors share the same files (#791).
-  userDirs = [
-    "Library/Application Support/Code/User"
-    ".rscode/User"
-  ];
 in
 {
-  home.file = lib.mergeAttrsList (
-    map (dir: {
-      "${dir}/settings.json".source = "${inputs.vscode-settings}/.vscode/settings.json";
-      "${dir}/keybindings.json".source = keybindings-json;
-    }) userDirs
-  );
+  home.file = {
+    "Library/Application Support/Code/User/settings.json".source =
+      "${inputs.vscode-settings}/.vscode/settings.json";
+
+    "Library/Application Support/Code/User/keybindings.json".source = keybindings-json;
+  };
 
   # The patch re-signs the bundle, so VS Code's updater stops working: use
   # `brew upgrade --cask visual-studio-code`. Writing to the bundle needs the
