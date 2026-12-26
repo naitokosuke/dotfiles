@@ -7,6 +7,23 @@
 
 let
   yamlFormat = pkgs.formats.yaml { };
+
+  weeklyPrune = _name: target: {
+    enable = true;
+    waitForNixStore = false;
+    config = {
+      ProgramArguments = [
+        (lib.getExe pkgs.gomi)
+        "--prune=${target}"
+      ];
+      StartCalendarInterval = [
+        {
+          Weekday = 0;
+          Hour = 3;
+        }
+      ];
+    };
+  };
 in
 {
   xdg.configFile."gomi/config.yaml".source = yamlFormat.generate "gomi-config.yaml" {
@@ -108,20 +125,8 @@ in
   };
 
   # No StandardOutPath: gomi logs each prune itself (#369).
-  launchd.agents.gomi-prune = {
-    enable = true;
-    waitForNixStore = false;
-    config = {
-      ProgramArguments = [
-        (lib.getExe pkgs.gomi)
-        "--prune=45d,orphans"
-      ];
-      StartCalendarInterval = [
-        {
-          Weekday = 0;
-          Hour = 3;
-        }
-      ];
-    };
+  launchd.agents = lib.mapAttrs weeklyPrune {
+    gomi-prune = "45d";
+    gomi-prune-orphans = "orphans";
   };
 }
