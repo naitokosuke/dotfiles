@@ -110,7 +110,7 @@ in
         globs = [ ];
         size = {
           min = "0KB";
-          max = "10GB";
+          max = "";
         };
       };
     };
