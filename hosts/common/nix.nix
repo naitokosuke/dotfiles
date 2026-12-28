@@ -17,8 +17,7 @@
   };
 
   ## Lix
-  # nixd and devenv still link CppNix: lixPackageSets has no build of either
-  # (#561).
+  # nixd still links CppNix: lixPackageSets has no build of it (#561).
   nix.package = pkgs.lix;
 
   ## GC: daily nix.gc, weekly nh
@@ -53,20 +52,18 @@
 
   ## Flakes, and no trusted user
   # The user is deliberately not in trusted-users, which amounts to root
-  # (#560); devenv's cache is declared here instead. naitokosuke-dotfiles holds
-  # what CI builds for this flake (#757).
+  # (#560); caches are declared here instead. naitokosuke-dotfiles holds what CI
+  # builds for this flake (#757).
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
   ];
   nix.channel.enable = false;
   nix.settings.substituters = [
-    "https://devenv.cachix.org"
     "https://naitokosuke-dotfiles.cachix.org"
     "https://ryoppippi.cachix.org"
   ];
   nix.settings.trusted-public-keys = [
-    "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
     "naitokosuke-dotfiles.cachix.org-1:qV7sclcKKVM/Lwuhk2i5AccGBTOOxuRJeAMdhoAbccY="
     "ryoppippi.cachix.org-1:b2LbtWNvJeL/qb1B6TYOMK+apaCps4SCbzlPRfSQIms="
   ];
