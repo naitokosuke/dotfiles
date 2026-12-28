@@ -32,5 +32,3 @@ overrides:
   zod: "catalog:"
   minimatch: "catalog:"
   vite@*: "catalog:"
-  # Any vite peer range, since vite is Vite+'s core (#772)
-  "vite:peer": "*"
