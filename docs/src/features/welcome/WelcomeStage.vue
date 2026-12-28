@@ -14,7 +14,7 @@ const entries: ReadonlyArray<Entry> = [
   {
     label: "flake.nix",
     path: "flake.nix",
-    blurb: "Entry point — composes inputs and per-host darwinConfigurations.",
+    blurb: "Entry point — composes the tack pins and per-host darwinConfigurations.",
   },
   {
     label: "hosts/",

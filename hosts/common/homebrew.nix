@@ -10,15 +10,19 @@
 
 let
   ## Homebrew's version label
-  # A flake input carries no tag, so the one brew-src is pinned to is read
-  # from the lock to label the nix-homebrew package (#432).
-  brewNode = (lib.importJSON (inputs.self + "/flake.lock")).nodes.brew-src.original;
+  # An input carries no tag, so the one brew-src is pinned to is read from its
+  # url to label the nix-homebrew package (#432).
+  brewUrl = (lib.importTOML ../../.tack/pins.toml).inputs.brew-src.url;
+  brewTag = builtins.match "github:[^/]+/[^/]+/(.+)" brewUrl;
   brewVersion =
-    brewNode.ref or (throw ''
-      hosts/common/homebrew.nix expects the brew-src input to be pinned to a tag,
-      so the nix-homebrew package can be labelled with that version (#432).
-      flake.lock has it as: ${builtins.toJSON brewNode}
-    '');
+    if brewTag != null then
+      lib.head brewTag
+    else
+      throw ''
+        hosts/common/homebrew.nix expects the brew-src input to be pinned to a tag,
+        so the nix-homebrew package can be labelled with that version (#432).
+        .tack/pins.toml has it as: ${brewUrl}
+      '';
 
   ## Sudo prompts go to a dialog
   # nom repaints over the terminal sudo prompt during cask upgrades (#416).
@@ -34,7 +38,8 @@ in
 {
   nix-homebrew = {
     enable = true;
-    package = inputs.brew-src // {
+    package = {
+      outPath = inputs.brew-src;
       name = "brew-${brewVersion}";
       version = brewVersion;
     };
@@ -68,7 +73,7 @@ in
 
     ## Activation policy
     # HOMEBREW_NO_INSTALL_FROM_API reads casks from the pinned taps, so
-    # activation converges on flake.lock (#363).
+    # activation converges on pins.lock.json (#363).
     onActivation = {
       autoUpdate = false;
       upgrade = true;

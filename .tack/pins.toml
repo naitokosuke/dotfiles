@@ -1,0 +1,84 @@
+# Every input is pinned here and locked in pins.lock.json by `tack update`.
+# flake.nix reads them with `import ./.tack` and declares no inputs itself
+# (#835). Inputs that depend on nixpkgs follow the one here, so everything
+# ships one package set.
+
+[inputs.nixpkgs]
+url = "github:NixOS/nixpkgs/nixpkgs-unstable"
+
+[inputs.nix-darwin]
+url = "github:nix-darwin/nix-darwin"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.home-manager]
+url = "github:nix-community/home-manager"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.treefmt-nix]
+url = "github:numtide/treefmt-nix"
+follows = { nixpkgs = "nixpkgs" }
+
+## Homebrew
+# brew-src is Homebrew itself, pinned ahead of nix-homebrew's own (#432).
+[inputs.nix-homebrew]
+url = "github:zhaofengli/nix-homebrew"
+follows = { brew-src = "brew-src" }
+
+[inputs.brew-src]
+url = "github:Homebrew/brew/7.0.1"
+type = "fetch"
+
+## Homebrew taps
+# brew bundle unconditionally loads the core tap when
+# HOMEBREW_NO_INSTALL_FROM_API is set, so it must be pinned even though no
+# formulae are installed via Homebrew.
+[inputs.homebrew-core]
+url = "github:homebrew/homebrew-core"
+type = "fetch"
+
+[inputs.homebrew-cask]
+url = "github:homebrew/homebrew-cask"
+type = "fetch"
+
+[inputs.homebrew-productdevbook]
+url = "github:productdevbook/homebrew-tap"
+type = "fetch"
+
+## Inputs that keep their own nixpkgs
+# haipaki makes Caps Lock the Hyper key (home/haipaki.nix) and gyaku reverses
+# mouse wheel scrolling (home/gyaku.nix). macOS ties an Accessibility grant to
+# the ad hoc cdhash. Following our nixpkgs would rebuild them, and so revoke
+# the grant, on every lock update instead of only on their own.
+[inputs.haipaki]
+url = "github:naitokosuke/haipaki"
+
+[inputs.gyaku]
+url = "github:naitokosuke/gyaku"
+
+[inputs.dupin]
+url = "github:dupinapp/dupin"
+
+[inputs.llm-agents]
+url = "github:numtide/llm-agents.nix"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.mcp-servers-nix]
+url = "github:natsukium/mcp-servers-nix"
+follows = { nixpkgs = "nixpkgs" }
+
+# System Settings that nix-darwin has no option for (#826).
+[inputs.nix-plist-manager]
+url = "github:SushyDev/nix-plist-manager"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.ai-cant-comment]
+url = "github:naitokosuke/ai-cant-comment"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.vscode-settings]
+url = "github:naitokosuke/vscode-settings"
+type = "fetch"
+
+[inputs.skill-skill-skill]
+url = "github:naitokosuke/skill-skill-skill"
+type = "fetch"

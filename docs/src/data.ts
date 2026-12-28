@@ -12,6 +12,11 @@ const rawModules: Record<string, string> = {
     query: "?raw",
     import: "default",
   }),
+  ...import.meta.glob("../../.tack/pins.toml", {
+    eager: true,
+    query: "?raw",
+    import: "default",
+  }),
   ...import.meta.glob("../../nvfetcher.toml", {
     eager: true,
     query: "?raw",

@@ -49,9 +49,9 @@ jobs:
       # NIX_PATH.
       - name: Run nvfetcher
         run: |
-          NIX_PATH="nixpkgs=$(nix eval --raw --inputs-from . nixpkgs#path)"
+          NIX_PATH="nixpkgs=$(nix eval --raw --file .tack nixpkgs.outPath)"
           export NIX_PATH
-          nix run --inputs-from . nixpkgs#nvfetcher -- -c "$RUNNER_TEMP/nvfetcher.toml" -o pkgs/_sources
+          nix run .#nvfetcher -- -c "$RUNNER_TEMP/nvfetcher.toml" -o pkgs/_sources
 
       - uses: voidzero-dev/setup-vp@v1.23.1
         with:

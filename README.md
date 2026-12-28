@@ -135,7 +135,9 @@ create by hand first. Worth revisiting when there is a secret that actually want
 
 ```
 .
-├── flake.nix          # Entry point: flake inputs and darwinConfigurations
+├── flake.nix          # Entry point: darwinConfigurations, packages and checks
+├── .tack/             # Inputs, pinned with tack: pins.toml is edited by hand,
+│                      #   pins.lock.json and default.nix are generated
 ├── nvfetcher.toml     # Version tracker for CLI tools not in nixpkgs (nvfetcher)
 ├── pkgs/              # Custom package derivations (cclens, frog, gh-secure, gh-sub-issue, playwright-cli, vite-plus)
 │   └── _sources/      # nvfetcher-generated pins (version + URL + hash) — never edit by hand
@@ -215,7 +217,11 @@ nh darwin switch
 `nh` picks the host from the hostname, shows nix-output-monitor progress and a closure diff before
 activating. `sudo darwin-rebuild switch --flake .#Mac-big` is the plain equivalent.
 
-Flake inputs are updated by a daily GitHub Actions workflow (07:00 JST), which holds back input commits
+Inputs are pinned with [tack](https://github.com/manic-systems/tack) in [`.tack/pins.toml`](.tack/pins.toml), and
+`flake.nix` declares none itself. After editing the pins, run `tack update <name>`; `tack look` shows what is behind
+upstream, and `tack undo` reverts the last change to the pins.
+
+They are updated by a daily GitHub Actions workflow (07:00 JST), which holds back input commits
 younger than one day and opens an update PR. CI builds it and pushes the result to the
 `naitokosuke-dotfiles` Cachix cache, so after merging, pull and switch:
 ```bash
@@ -232,7 +238,7 @@ nix run nixpkgs#cachix -- authtoken --stdin
 
 Update nvfetcher-tracked tool versions (regenerates `pkgs/_sources/`):
 ```bash
-nix run --inputs-from . nixpkgs#nvfetcher -- -o pkgs/_sources
+nix run .#nvfetcher -- -o pkgs/_sources
 ```
 
 ## VSCode Settings Sync
@@ -242,7 +248,7 @@ VSCode settings are automatically synchronized from the [vscode-settings](https:
 - Settings and keybindings are managed through Home Manager
 - Existing settings are automatically backed up with `.backup` extension
 - JSONC keybindings are converted to JSON format automatically
-- Changes to the settings repository are applied with `nix flake update vscode-settings` and a rebuild
+- Changes to the settings repository are applied with `tack update vscode-settings` and a rebuild
 
 ## Walkthrough Site (`docs/`)
 

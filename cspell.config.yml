@@ -48,5 +48,6 @@ ignorePaths:
   - .git
   - "*.lock"
   - result
-  - flake.lock
+  - .tack/default.nix
+  - .tack/pins.lock.json
   - ___naito___/

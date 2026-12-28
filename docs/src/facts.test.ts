@@ -42,8 +42,8 @@ const fixture: Facts = {
   ],
 };
 
-test("flake.nix lists the locked inputs with a short revision and the date", () => {
-  expect(factsFor("flake.nix", fixture)[0]?.rows).toEqual([
+test(".tack/pins.toml lists the locked inputs with a short revision and the date", () => {
+  expect(factsFor(".tack/pins.toml", fixture)[0]?.rows).toEqual([
     ["nixpkgs", "github:NixOS/nixpkgs/nixpkgs-unstable", "9397dcb", "2026-11-11"],
   ]);
 });
@@ -72,5 +72,5 @@ test("home/default.nix gets programs, packages and agents", () => {
 
 test("files without facts, or a missing JSON file, give no tables", () => {
   expect(factsFor("home/zoxide.nix", fixture)).toEqual([]);
-  expect(factsFor("flake.nix", undefined)).toEqual([]);
+  expect(factsFor(".tack/pins.toml", undefined)).toEqual([]);
 });
