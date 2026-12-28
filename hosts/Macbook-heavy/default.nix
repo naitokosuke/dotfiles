@@ -12,6 +12,9 @@
       swipeBetweenFullScreenApplications = "Swipe Left or Right with Four Fingers";
     };
 
+  programs.nix-plist-manager.options.applications.systemSettings.general.softwareUpdate.automaticallyInstallApplicationUpdatesFromTheAppStore =
+    false;
+
   ## Display timeout
   # power.sleep.display cannot tell battery from power adapter.
   programs.nix-plist-manager.options.applications.systemSettings.lockScreen = {
