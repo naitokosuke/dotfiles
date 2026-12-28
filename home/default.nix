@@ -21,6 +21,7 @@
     ./nh.nix
     ./playwright.nix
     ./pnpm.nix
+    ./privacy.nix
     ./required-casks.nix
     ./rex.nix
     ./ssh.nix

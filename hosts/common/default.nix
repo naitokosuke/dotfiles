@@ -10,6 +10,7 @@
     ./nix.nix
     ./nsglobaldomain.nix
     ./packages.nix
+    ./privacy.nix
     ./screen_capture.nix
     ./universalaccess.nix
     ./xcode.nix
