@@ -15,6 +15,14 @@ in
 
   security.pam.services.sudo_local.touchIdAuth = true;
 
+  ## Text input and hot corners
+  system.defaults.NSGlobalDomain = {
+    NSAutomaticCapitalizationEnabled = false;
+    NSAutomaticPeriodSubstitutionEnabled = false;
+  };
+  # 1 is "disabled"; macOS defaults this corner to Quick Note.
+  system.defaults.dock.wvous-br-corner = 1;
+
   ## Display timeout
   # power.sleep.display cannot tell battery from power adapter.
   programs.nix-plist-manager = {
