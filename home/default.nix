@@ -20,6 +20,7 @@
     ./mcp.nix
     ./nh.nix
     ./playwright.nix
+    ./pnpm.nix
     ./required-casks.nix
     ./rex.nix
     ./ssh.nix

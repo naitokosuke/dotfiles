@@ -154,7 +154,7 @@ create by hand first. Worth revisiting when there is a secret that actually want
 │   ├── ghostty.nix    # Terminal
 │   ├── starship.nix   # Prompt
 │   ├── claude-*       # Claude Code context, skills and deletion guard hook
-│   └── …              # adrafinil, atuin, direnv, dupin, gh, gomi, gwq, gyaku, haipaki, mcp, nh, rex, ssh, vscode, zoxide
+│   └── …              # adrafinil, atuin, direnv, dupin, gh, gomi, gwq, gyaku, haipaki, mcp, nh, pnpm, rex, ssh, vscode, zoxide
 └── docs/              # Interactive walkthrough web app (Vite+ / void)
                        #   deployed to https://naitokosuke-dotfiles.void.app/
 ```
