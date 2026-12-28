@@ -2,6 +2,7 @@
   imports = [
     ./dock.nix
     ./finder.nix
+    ./firewall.nix
     ./fonts.nix
     ./home-manager.nix
     ./homebrew.nix
