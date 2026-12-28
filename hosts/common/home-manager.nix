@@ -21,6 +21,7 @@
     inputs.haipaki.homeManagerModules.default
     inputs.gyaku.homeManagerModules.default
     inputs.ai-cant-comment.homeManagerModules.default
+    inputs.nix-plist-manager.homeManagerModules.default
   ];
 
   ## The user's home
