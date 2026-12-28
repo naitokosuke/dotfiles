@@ -4,6 +4,8 @@
 {
   security.pam.services.sudo_local.touchIdAuth = true;
 
+  system.defaults.NSGlobalDomain."com.apple.keyboard.fnState" = true;
+
   home-manager.users.${config.naitokosuke.username}.programs.nix-plist-manager.options.applications.systemSettings.trackpad.moreGestures =
     {
       notificationCenter = false;
