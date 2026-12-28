@@ -29,6 +29,8 @@
         email = config.naitokosuke.email;
       };
       branch.sort = "-committerdate";
+      # One worker per logical core.
+      checkout.workers = 0;
       commit.verbose = true;
       core.editor = "vim";
       # Show non-ASCII (e.g. Japanese) filenames verbatim instead of octal escapes.
