@@ -1,6 +1,14 @@
 # The MacBook Air, the one host with Touch ID.
+{ config, ... }:
+
 {
   security.pam.services.sudo_local.touchIdAuth = true;
+
+  home-manager.users.${config.naitokosuke.username}.programs.nix-plist-manager.options.applications.systemSettings.trackpad.moreGestures =
+    {
+      notificationCenter = false;
+      swipeBetweenFullScreenApplications = "Swipe Left or Right with Four Fingers";
+    };
 
   ## Display timeout
   # power.sleep.display cannot tell battery from power adapter.

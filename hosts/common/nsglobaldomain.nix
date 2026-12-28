@@ -8,6 +8,7 @@
     _HIHideMenuBar = true;
 
     "com.apple.swipescrolldirection" = true;
+    "com.apple.trackpad.scaling" = 2.0;
     AppleShowScrollBars = "WhenScrolling";
   };
 }
