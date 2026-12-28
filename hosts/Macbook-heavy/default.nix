@@ -35,4 +35,14 @@ in
       StandardErrorPath = "${homeDirectory}/Library/Logs/pnpm-store-prune.log";
     };
   };
+
+  ## Application firewall
+  # Signed software may still accept connections. Only this host for now:
+  # Mac-big is reached over SSH and Remote Control, which need checking first
+  # (#827).
+  networking.applicationFirewall = {
+    enable = true;
+    allowSigned = true;
+    allowSignedApp = true;
+  };
 }
