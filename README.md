@@ -86,6 +86,12 @@ configuration — and in this order.
   still looks allowed but no longer matches: remove it from the list and allow the new one.
   haipaki and gyaku build from their own pinned nixpkgs, so only their own updates rebuild them.
 
+* Require a password as soon as the display turns off, on the MacBook. macOS asks for the user's
+  password to change this, so it cannot be declared.
+  ```bash
+  sysadminctl -screenLock immediate -password -
+  ```
+
 ### The Mac mini as an always-on machine
 
 [`hosts/Mac-big`](hosts/Mac-big/default.nix) keeps the Mac mini awake, turns on Remote Login for
