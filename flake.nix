@@ -70,6 +70,10 @@
     mcp-servers-nix.url = "github:natsukium/mcp-servers-nix";
     mcp-servers-nix.inputs.nixpkgs.follows = "nixpkgs";
 
+    # System Settings that nix-darwin has no option for (#826).
+    nix-plist-manager.url = "github:SushyDev/nix-plist-manager";
+    nix-plist-manager.inputs.nixpkgs.follows = "nixpkgs";
+
     ai-cant-comment.url = "github:naitokosuke/ai-cant-comment";
     ai-cant-comment.inputs.nixpkgs.follows = "nixpkgs";
   };

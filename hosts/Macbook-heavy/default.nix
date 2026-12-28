@@ -1,6 +1,7 @@
 # The MacBook Air, the one host with Touch ID.
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -10,7 +11,19 @@ let
   inherit (config.naitokosuke) username homeDirectory;
 in
 {
+  imports = [ inputs.nix-plist-manager.darwinModules.default ];
+
   security.pam.services.sudo_local.touchIdAuth = true;
+
+  ## Display timeout
+  # power.sleep.display cannot tell battery from power adapter.
+  programs.nix-plist-manager = {
+    enable = true;
+    options.applications.systemSettings.lockScreen = {
+      turnDisplayOffOnBatteryWhenInactive = "For 10 minutes";
+      turnDisplayOffOnPowerAdapterWhenInactive = "For 30 minutes";
+    };
+  };
 
   ## pnpm store
   # Weekly, after the Nix store jobs in hosts/common/nix.nix (#828). Only this
