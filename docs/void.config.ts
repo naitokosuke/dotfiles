@@ -50,11 +50,11 @@ export default defineConfig({
       },
       {
         property: "og:url",
-        content: "https://naitokosuke-dotfiles.void.app/",
+        content: "https://dotfiles.naito.dev/",
       },
       {
         property: "og:image",
-        content: "https://naitokosuke-dotfiles.void.app/og.png",
+        content: "https://dotfiles.naito.dev/og.png",
       },
       {
         property: "og:image:type",
@@ -100,7 +100,7 @@ export default defineConfig({
       },
       {
         name: "twitter:image",
-        content: "https://naitokosuke-dotfiles.void.app/og.png",
+        content: "https://dotfiles.naito.dev/og.png",
       },
       {
         name: "twitter:image:alt",
@@ -121,7 +121,7 @@ export default defineConfig({
       },
       {
         rel: "canonical",
-        href: "https://naitokosuke-dotfiles.void.app/",
+        href: "https://dotfiles.naito.dev/",
       },
     ],
   },
