@@ -23,9 +23,9 @@
     "type": "github",
     "owner": "naitokosuke",
     "repo": "ai-cant-comment",
-    "rev": "a0e76bf563d58dcdec02600746028ef33a160855",
-    "narHash": "sha256-J4Sd7yAMjGn0ncLeQLU2lE5J6WwBLPSWyWlcZQRTkwE=",
-    "lastModified": 1798363088,
+    "rev": "ae1051e5745414a15d02ea1b941148603b15533c",
+    "narHash": "sha256-qab5YmrZeJoYU3P+M9thHX2fQhCtX8GGcJ4z3aquDNc=",
+    "lastModified": 1798386654,
     "public": true
   },
   "brew-src": {
@@ -45,48 +45,48 @@
     "type": "github",
     "owner": "dupinapp",
     "repo": "dupin",
-    "rev": "18660a4979b6801d270f02ab7d04b71129ae1391",
-    "narHash": "sha256-CaSLliKv88POFvkjCZV03p3fZA12eW0UphFJ3kLV6Gs=",
-    "lastModified": 1797291911,
+    "rev": "71ed73bdd25f5abdccb66f15560b18025ae21cf5",
+    "narHash": "sha256-+jf+zF6o1z0pLcyETwWEOaXc1QGWMZfanP0kaUW3Hsk=",
+    "lastModified": 1798407479,
     "public": true
   },
   "gyaku": {
     "type": "github",
     "owner": "naitokosuke",
     "repo": "gyaku",
-    "rev": "8fa08dd93b4084550a51e1650853358bdbe469ea",
-    "narHash": "sha256-DGEz6MxsgWRkwfGdNNTv3hqat905tkiu8H7g3PJ0Wi4=",
-    "lastModified": 1797384882,
+    "rev": "4c68e26c3474bc2f87bbd181f43f603de28e1051",
+    "narHash": "sha256-SWGs1K2jRZg6TPfW3+Y4JMxWtXLN5yaQfRFVhXJa7do=",
+    "lastModified": 1798383587,
     "public": true
   },
   "haipaki": {
     "type": "github",
     "owner": "naitokosuke",
     "repo": "haipaki",
-    "rev": "599a0063badc99bbe6dcb62cf64ffb8cad0c558d",
-    "narHash": "sha256-U47IzAV/ca4ZD9SuzydJo/4ETzVRm7Gg+PWqo0NQk9Q=",
-    "lastModified": 1797384887,
+    "rev": "9a293591bf583c5f1fd4223f7358546ba7942ac2",
+    "narHash": "sha256-xP4fNEY2EY+RkOUSP2LZWK4pns+tUYygtLE/Kh0NHNE=",
+    "lastModified": 1798382768,
     "public": true
   },
   "home-manager": {
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "b6cc56a63aff4bbf35f9b147820d3ff55a4acdce",
-    "narHash": "sha256-yM6W4sQ/zq3zhPxuGWHf+3YWEmdH2kLDiOzrBLToFt4=",
-    "lastModified": 1798249372,
+    "rev": "e05b268846553278ff4a10ab21686c80ccd9547a",
+    "narHash": "sha256-ch9pyThdDWHOs9VjXe6V+c+N6cGraKo5vWpSzxM32To=",
+    "lastModified": 1798366254,
     "public": true
   },
   "homebrew-cask": {
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-cask",
-    "rev": "070e5460a6cef69379f7c3f705a3d44be8e7896f",
-    "narHash": "sha256-9IU1L0N+0umRLwKJbPUtF5H4pi/tR2F3JOO0RNXz4CE=",
-    "lastModified": 1798322380,
+    "rev": "7fc9c353ec54ab3f8d4b27fbc21bd21f68f32a1b",
+    "narHash": "sha256-qPXu11lsHGqlMg2beonK8s4O7LMz3hU/UGksTfUsju8=",
+    "lastModified": 1798403572,
     "archive": {
-      "hash": "sha256-evSKuXFk9rjIW0eaLy7xhgJ+exkPIMgqj9fm7kGVJFs=",
-      "outHash": "sha256-D9nsgvSjc3eN0dskVvPGanzgmpRmACSbkSauyvI3MEk="
+      "hash": "sha256-9n2IiDz/UwBuWnTypc3ugfJwfLa48nIpd0w49R0UUR0=",
+      "outHash": "sha256-KouVgIeEgw091ap+6alDAEvINBW906Oi0nL6XkP6iuA="
     },
     "public": true
   },
@@ -94,12 +94,12 @@
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-core",
-    "rev": "1e0d6019995e1b3a07399995e377c192ad9d14a5",
-    "narHash": "sha256-ypH0aL57/jlUJ90C5tnczP2nXLxippmEaSqdJYJZtHQ=",
-    "lastModified": 1798322859,
+    "rev": "4ec99cdca5190675dbd635bbbea73f82312f4e22",
+    "narHash": "sha256-G7iTgNjGRYqmyknzaQkM54rszqLkzT+HEYDRA/sZwo8=",
+    "lastModified": 1798409410,
     "archive": {
-      "hash": "sha256-OHl36LhacSDYW61THWJsQXFlsL2g7U8t+EEEnuVYao8=",
-      "outHash": "sha256-l862zgW0yVDueVnXVr6khrYglfe7aiZTDm8zMv4k5y0="
+      "hash": "sha256-+oSNDFMKbSLY+vr0jZpjU4HTfnkSWWEwRouT2CMCTsg=",
+      "outHash": "sha256-8hVebiWxDLO4LaMdhK9Nk8hWImGIqDhiGH0hCYm3PVg="
     },
     "public": true
   },
@@ -120,9 +120,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "f20c0b0cee7b1b762725e4561d785c9005d72717",
-    "narHash": "sha256-UjbBi98uQ/a+ml1+Ud8aw7erUfstp3QFAiHQFySriag=",
-    "lastModified": 1798320849,
+    "rev": "cd84787edc07d98f2dac4ac0e922853d86765628",
+    "narHash": "sha256-BsEAN3wZfxZgj7udYf+6woH9yB7QxO+jRDTMPjx7TYw=",
+    "lastModified": 1798406645,
     "public": true
   },
   "mcp-servers-nix": {
@@ -196,12 +196,12 @@
     "type": "github",
     "owner": "naitokosuke",
     "repo": "vscode-settings",
-    "rev": "1327b301bcebe2239c6d41d8b676ac7603d9599a",
-    "narHash": "sha256-4pSHu+38THOz/ZIcTyN1hxAXl0U6yP6S8wlVx9r3HRE=",
-    "lastModified": 1798001490,
+    "rev": "e0fe648dcd54af7bbc57c20c7128296f9e70b48b",
+    "narHash": "sha256-/jW+cvSmpVoj3HC5o+z9+vE3ucHpDrXyyPHMyQ1pPgA=",
+    "lastModified": 1798386509,
     "archive": {
-      "hash": "sha256-9pcE1bn/NkgBbqIkRJWo/09NEhk9joMvMyEDMH4QJ+4=",
-      "outHash": "sha256-x8ZiA9VUdz3aJgAB+6++7gFc8evpoPN+jWH4qGZfCqg="
+      "hash": "sha256-BgTyFgVFJt9Mv3jXhwYGWjE3V+bUkjXJsp/6SgcLT1s=",
+      "outHash": "sha256-wii6AVGZZYq2gvN+R+bT8d1aboV9sNEUZNPMoWwxKdk="
     },
     "public": true
   }

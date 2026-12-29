@@ -51,23 +51,27 @@ jobs:
           set -euo pipefail
           cutoff=$(date -u -d "-${COOLDOWN_DAYS} days" +%s)
           until=$(date -u -d "@$cutoff" +%Y-%m-%dT%H:%M:%SZ)
-          cooldown="import ./.github/tack-cooldown.nix { old = $RUNNER_TEMP/pins.lock.json; cutoff = $cutoff;"
+          cooldown=(
+            --file .github/tack-cooldown.nix
+            --argstr old "$RUNNER_TEMP/pins.lock.json"
+            --arg cutoff "$cutoff"
+          )
           commits=$RUNNER_TEMP/commits
           mkdir -p "$commits"
-          nix eval --raw --impure --expr "($cooldown }).held" |
+          nix eval --raw "${cooldown[@]}" held |
             while read -r name repo ref; do
-              if [ "$ref" = - ]; then
-                gh api "repos/$repo/commits?until=$until&per_page=1" > "$commits/$name.json"
-              else
-                gh api "repos/$repo/commits?sha=$ref&until=$until&per_page=1" > "$commits/$name.json"
-              fi
+              gh api --method GET "repos/$repo/commits" \
+                -f sha="$ref" -f until="$until" -F per_page=1 > "$commits/$name.json"
             done
-          nix eval --raw --impure --expr "($cooldown commits = $commits; }).sed" |
-            tee "$RUNNER_TEMP/freeze.sed"
-          cp .tack/pins.toml "$RUNNER_TEMP/pins.toml"
-          sed -f "$RUNNER_TEMP/freeze.sed" "$RUNNER_TEMP/pins.toml" > .tack/pins.toml
+          nix build "${cooldown[@]}" config --argstr commits "$commits" \
+            --out-link "$RUNNER_TEMP/pins.toml"
+          cat "$RUNNER_TEMP/pins.toml"
+          export TACK_DIR=$RUNNER_TEMP/tack
+          cp -R .tack "$TACK_DIR"
+          cp "$RUNNER_TEMP/pins.toml" "$TACK_DIR/pins.toml"
           tack update
-          cp "$RUNNER_TEMP/pins.toml" .tack/pins.toml
+          cp "$TACK_DIR/pins.lock.json" .tack/pins.lock.json
+          nix eval "${cooldown[@]}" verified
 
       ## Token
       # A pull request opened with GITHUB_TOKEN does not trigger the check

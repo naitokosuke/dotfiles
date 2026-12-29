@@ -7,24 +7,42 @@
 # `commits` a directory with one `<input>.json` per held input, holding the
 # output of `gh api repos/<owner>/<repo>/commits?sha=<ref>&until=<cutoff>`.
 {
+  pkgs ? import (import ../.tack).nixpkgs { },
   old,
   cutoff,
   commits ? null,
 }:
 let
+  inherit (pkgs) lib;
+
   json = file: builtins.fromJSON (builtins.readFile file);
-  inherit (builtins.fromTOML (builtins.readFile ../.tack/pins.toml)) inputs;
-  new = json ../.tack/pins.lock.json;
+  pins = builtins.fromTOML (builtins.readFile ../.tack/pins.toml);
+  new = removeAttrs (json ../.tack/pins.lock.json) [ "$declared" ];
   before = json old;
 
-  # `[ owner repo "/ref" ref ]`, or null for an input that is not on GitHub.
-  github = name: builtins.match "github:([^/]+)/([^/]+)(/(.+))?" inputs.${name}.url;
+  tooNew = locked: !(locked ? lastModified) || locked.lastModified > cutoff;
+  commit = locked: locked.rev or locked;
+  held = lib.filterAttrs (
+    name: locked: commit locked != commit (before.${name} or null) && tooNew locked
+  ) new;
 
-  held = builtins.filter (name: github name != null && new.${name}.lastModified > cutoff) (
-    builtins.attrNames inputs
-  );
+  refuse = name: reason: throw "tack-cooldown: cannot hold back ${name}: ${reason}";
 
-  lines = f: builtins.concatStringsSep "" (map f held);
+  source =
+    name:
+    let
+      pin = pins.inputs.${name} or { };
+      parsed = builtins.parseFlakeRef (pin.url or (refuse name "it has no url in [inputs.${name}]"));
+      branch = {
+        type = "github";
+        inherit (parsed) owner repo;
+        ref = parsed.ref or "HEAD";
+      };
+    in
+    if parsed.type == "github" && { ref = "HEAD"; } // parsed == branch && !(pin ? tag) then
+      branch
+    else
+      refuse name "it does not follow a branch on GitHub";
 
   # The newest commit that is old enough. A pin that was already newer than
   # the cutoff is kept, so nothing is downgraded, and an input with no commit
@@ -35,28 +53,35 @@ let
       previous = before.${name} or null;
       candidates = json "${commits}/${name}.json";
     in
-    if previous != null && previous.lastModified > cutoff then
+    if previous != null && (tooNew previous || candidates == [ ]) then
       previous.rev
     else if candidates != [ ] then
       (builtins.head candidates).sha
-    else if previous != null then
-      previous.rev
     else
-      new.${name}.rev;
+      refuse name "it has no commit that is old enough";
 in
 {
-  # `<input> <owner>/<repo> <ref>` per held input; `-` when it follows the
-  # default branch.
-  held = lines (
+  # `<input> <owner>/<repo> <ref>` per held input.
+  held = lib.concatMapStrings (
     name:
     let
-      url = github name;
-      ref = builtins.elemAt url 3;
+      branch = source name;
     in
-    "${name} ${builtins.elemAt url 0}/${builtins.elemAt url 1} ${if ref == null then "-" else ref}\n"
+    "${name} ${branch.owner}/${branch.repo} ${branch.ref}\n"
+  ) (builtins.attrNames held);
+
+  # pins.toml with every held input frozen at the selected commit, where
+  # `tack update` then locks it, and the others where they are.
+  config = (pkgs.formats.toml { }).generate "pins.toml" (
+    pins
+    // {
+      inputs = lib.mapAttrs (
+        name: pin: pin // { frozen = if held ? ${name} then select name else true; }
+      ) pins.inputs;
+    }
   );
 
-  # A sed script that freezes every held input at the selected commit, where
-  # `tack update` then locks it.
-  sed = lines (name: ''s|^\[inputs\.${name}]$|&\nfrozen = "${select name}"|'' + "\n");
+  verified =
+    held == { }
+    || throw "tack-cooldown: the lock moves these inputs to commits that are too new: ${toString (builtins.attrNames held)}";
 }

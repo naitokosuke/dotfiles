@@ -13,16 +13,12 @@ let
   # An input carries no tag, so the one brew-src is pinned to is read from its
   # url to label the nix-homebrew package (#432).
   brewUrl = (lib.importTOML ../../.tack/pins.toml).inputs.brew-src.url;
-  brewTag = builtins.match "github:[^/]+/[^/]+/(.+)" brewUrl;
   brewVersion =
-    if brewTag != null then
-      lib.head brewTag
-    else
-      throw ''
-        hosts/common/homebrew.nix expects the brew-src input to be pinned to a tag,
-        so the nix-homebrew package can be labelled with that version (#432).
-        .tack/pins.toml has it as: ${brewUrl}
-      '';
+    (builtins.parseFlakeRef brewUrl).ref or (throw ''
+      hosts/common/homebrew.nix expects the brew-src input to be pinned to a tag,
+      so the nix-homebrew package can be labelled with that version (#432).
+      .tack/pins.toml has it as: ${brewUrl}
+    '');
 
   ## Sudo prompts go to a dialog
   # nom repaints over the terminal sudo prompt during cask upgrades (#416).
