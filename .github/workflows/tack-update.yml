@@ -49,21 +49,23 @@ jobs:
           COOLDOWN_DAYS: ${{ inputs.skip-cooldown && '0' || '1' }}
         run: |
           set -euo pipefail
-          cutoff=$(date -u -d "-${COOLDOWN_DAYS} days" +%s)
-          until=$(date -u -d "@$cutoff" +%Y-%m-%dT%H:%M:%SZ)
+          cutoff=$(date -u -d "-${COOLDOWN_DAYS} days" +%Y-%m-%dT%H:%M:%SZ)
           cooldown=(
             --file .github/tack-cooldown.nix
             --argstr old "$RUNNER_TEMP/pins.lock.json"
-            --arg cutoff "$cutoff"
+            --argstr cutoff "$cutoff"
           )
-          commits=$RUNNER_TEMP/commits
-          mkdir -p "$commits"
-          nix eval --raw "${cooldown[@]}" held |
+          activity=$RUNNER_TEMP/activity
+          mkdir -p "$activity"
+          nix eval --raw "${cooldown[@]}" updated |
             while read -r name repo ref; do
-              gh api --method GET "repos/$repo/commits" \
-                -f sha="$ref" -f until="$until" -F per_page=1 > "$commits/$name.json"
+              if [ "$ref" = HEAD ]; then
+                ref=$(gh api "repos/$repo" --template '{{.default_branch}}')
+              fi
+              gh api --method GET "repos/$repo/activity" --paginate --slurp \
+                -f ref="refs/heads/$ref" -f time_period=month -F per_page=100 > "$activity/$name.json"
             done
-          nix build "${cooldown[@]}" config --argstr commits "$commits" \
+          nix build "${cooldown[@]}" config --argstr activity "$activity" \
             --out-link "$RUNNER_TEMP/pins.toml"
           cat "$RUNNER_TEMP/pins.toml"
           export TACK_DIR=$RUNNER_TEMP/tack
@@ -71,7 +73,7 @@ jobs:
           cp "$RUNNER_TEMP/pins.toml" "$TACK_DIR/pins.toml"
           tack update
           cp "$TACK_DIR/pins.lock.json" .tack/pins.lock.json
-          nix eval "${cooldown[@]}" verified
+          nix eval "${cooldown[@]}" verified --argstr activity "$activity"
 
       ## Token
       # A pull request opened with GITHUB_TOKEN does not trigger the check
