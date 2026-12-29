@@ -8,7 +8,8 @@
 }:
 
 let
-  lock = lib.importJSON (self + "/flake.lock");
+  pins = (lib.importTOML (self + "/.tack/pins.toml")).inputs;
+  lock = lib.importJSON (self + "/.tack/pins.lock.json");
 
   byName = lib.sort (a: b: a.name < b.name);
 
@@ -67,23 +68,12 @@ let
       };
     };
 
-  # Root inputs only; the rest are their transitive dependencies.
-  input =
-    name: nodeName:
-    let
-      node = lock.nodes.${nodeName};
-      inherit (node) original;
-      source =
-        if original.type == "github" then
-          "github:${original.owner}/${original.repo}${lib.optionalString (original ? ref) "/${original.ref}"}"
-        else
-          original.url or original.type;
-    in
-    {
-      inherit name source;
-      rev = node.locked.rev or null;
-      lastModified = node.locked.lastModified or null;
-    };
+  input = name: pin: {
+    inherit name;
+    source = pin.url;
+    rev = lock.${name}.rev or null;
+    lastModified = lock.${name}.lastModified or null;
+  };
 
   option = o: {
     inherit (o) name description;
@@ -94,7 +84,7 @@ in
 {
   hosts = lib.mapAttrs (_: host) darwinConfigurations;
 
-  inputs = byName (lib.mapAttrsToList input lock.nodes.root.inputs);
+  inputs = byName (lib.mapAttrsToList input pins);
 
   packages = byName (
     lib.mapAttrsToList (name: p: {

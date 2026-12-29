@@ -1,10 +1,10 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/octo-sts/app/refs/heads/main/pkg/octosts/octosts.TrustPolicy.json
 
-# Only flake-update.yml on main may open its pull request (#771).
+# Only tack-update.yml on main may open its pull request (#771).
 issuer: https://token.actions.githubusercontent.com
 subject: repo:naitokosuke/dotfiles:ref:refs/heads/main
 claim_pattern:
-  job_workflow_ref: naitokosuke/dotfiles/\.github/workflows/flake-update\.yml@refs/heads/main
+  job_workflow_ref: naitokosuke/dotfiles/\.github/workflows/tack-update\.yml@refs/heads/main
 
 permissions:
   contents: write

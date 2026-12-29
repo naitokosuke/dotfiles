@@ -1,5 +1,5 @@
 # Regenerate pkgs/_sources after editing:
-#   nix run --inputs-from . nixpkgs#nvfetcher -- -o pkgs/_sources
+#   nix run .#nvfetcher -- -o pkgs/_sources
 
 ## gh-sub-issue
 # The asset name embeds the version without the "v" prefix.

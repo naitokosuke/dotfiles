@@ -29,7 +29,7 @@ export function factsFor(path: string, data: Facts | undefined): FactTable[] {
   const hostName = Object.keys(data.hosts)[0];
   const host = hostName === undefined ? undefined : data.hosts[hostName];
   const evaluated = `Evaluated from darwinConfigurations.${hostName ?? "?"}.`;
-  const locked = "Read from flake.lock.";
+  const locked = "Read from .tack/pins.lock.json.";
 
   const customPackages: FactTable = {
     title: "Packaged here",
@@ -39,7 +39,7 @@ export function factsFor(path: string, data: Facts | undefined): FactTable[] {
   };
 
   switch (path) {
-    case "flake.nix":
+    case ".tack/pins.toml":
       return [
         {
           title: "Locked inputs",

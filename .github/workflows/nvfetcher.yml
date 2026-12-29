@@ -27,7 +27,7 @@ jobs:
       # locked nixpkgs goes on NIX_PATH.
       - name: Put the locked nixpkgs on NIX_PATH
         run: |
-          nixpkgs=$(nix eval --raw --inputs-from . nixpkgs#path)
+          nixpkgs=$(nix eval --raw --file .tack nixpkgs.outPath)
           echo "NIX_PATH=nixpkgs=$nixpkgs" >> "$GITHUB_ENV"
 
       ## Cooldown
@@ -53,7 +53,7 @@ jobs:
           cat "$RUNNER_TEMP/nvfetcher.toml"
 
       - name: Run nvfetcher
-        run: nix run --inputs-from . nixpkgs#nvfetcher -- -c "$RUNNER_TEMP/nvfetcher.toml" -o pkgs/_sources
+        run: nix run .#nvfetcher -- -c "$RUNNER_TEMP/nvfetcher.toml" -o pkgs/_sources
 
       - uses: voidzero-dev/setup-vp@v1.23.1
         with:
