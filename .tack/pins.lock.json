@@ -46,9 +46,9 @@
     "type": "github",
     "owner": "dupinapp",
     "repo": "dupin",
-    "rev": "bb09dd6f64b22b1a0254e3354440cd7af9bb0a81",
-    "narHash": "sha256-7kMHINyBhBv1eqQokvCKNhBrYuFVarvf7Qf22ri6hOc=",
-    "lastModified": 1798426922,
+    "rev": "a2365270ab406972bb96c297483eb589e6ca1ecf",
+    "narHash": "sha256-/OaKVZnh38Pr+bVTIzIQjrnv+O1xb4jPHry9kRXn0OA=",
+    "lastModified": 1798452312,
     "public": true
   },
   "gyaku": {
@@ -82,12 +82,12 @@
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-cask",
-    "rev": "442b0d3c3d731d14ab05f199357b0b2f47760db9",
-    "narHash": "sha256-X0GOVOQnoxqt6NoZl7iDTzna49dmULYNgsRJS68p/ks=",
-    "lastModified": 1798426547,
+    "rev": "d98bcf4ac5de1e2c6b907c02f673408205fcc400",
+    "narHash": "sha256-h4sWBmOnjQ8Th0dozpkfoKeFgaB1F2C3QDZ1wvbHVKE=",
+    "lastModified": 1798490308,
     "archive": {
-      "hash": "sha256-1ukErHCRYHpuQHnk11pfHBdUfxds1GBj6/UBC0ZcwGI=",
-      "outHash": "sha256-Ay8RjN7qKcO5Yhnu3M8qVXKpRqL6ZnfOLVfiGnIyqZQ="
+      "hash": "sha256-TgvOw54Ept5oqMXlhqA7ndyXRAuqBlHfEsnQR1O6314=",
+      "outHash": "sha256-GP9DWm0wug5cSV33GUoLJvM6Rmr0nYIh5PwzofNg8EM="
     },
     "public": true
   },
@@ -95,12 +95,12 @@
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-core",
-    "rev": "a649acc2af88143576b835c7bdeb956e3b446b71",
-    "narHash": "sha256-oE8zntEx1+LxaexihR6+2RGc01wUQYS0uRB8yTd4F+I=",
-    "lastModified": 1798426476,
+    "rev": "ad2e6745b66fde64de7631201d5ad196afce887a",
+    "narHash": "sha256-Fp83HLDvKdFi2pZilhCwquxpdcPKF9EDGf9J1c4J4zQ=",
+    "lastModified": 1798495060,
     "archive": {
-      "hash": "sha256-tqxcXV/p4Y3CDX72OOB7qE8ffjf/kmaABldOCk92eSg=",
-      "outHash": "sha256-1o3gOClzbV/SN7A2FeYCnr6l3zn/7sGCshdQrRJBF70="
+      "hash": "sha256-ORhqWz01MPP4q4DVqvk/l77XK7lExSKSWtdZeqJ5i6g=",
+      "outHash": "sha256-398iypWRwO864jtyFWfftx75ozGaYnDoj/KKHBIdZpU="
     },
     "public": true
   },
@@ -134,9 +134,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "175cb3f4eee2da1d1013c69de25bc2a2eec32e35",
-    "narHash": "sha256-vKBnO1v8RmYUEDgfzLduhAI84zNa94kIv/URAlBdyes=",
-    "lastModified": 1798418020,
+    "rev": "62d69db4e44ecd9a13f10be455d20edb50cf16fc",
+    "narHash": "sha256-BsTsnFB0bbH+8i+KBM22BT6bE0XtDzTqwv2KytXBFkk=",
+    "lastModified": 1798485089,
     "public": true
   },
   "mcp-servers-nix": {
@@ -152,9 +152,9 @@
     "type": "github",
     "owner": "nix-darwin",
     "repo": "nix-darwin",
-    "rev": "01dde221faa09bec1d8a34520c7dfba645eacb13",
-    "narHash": "sha256-OF24AGNBAzo46raRPbYagAlIXutoG8zq9kwn0zvukt0=",
-    "lastModified": 1798120042,
+    "rev": "2f904fcb274fc2a2e3b297779c995e099ec3375e",
+    "narHash": "sha256-A9vMSKKByiVxMSOTF5G2j41/QRfhVa3Vaa6WtvkOmMc=",
+    "lastModified": 1798434492,
     "public": true
   },
   "nix-homebrew": {
