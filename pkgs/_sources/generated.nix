@@ -8,10 +8,10 @@
 {
   cclens = {
     pname = "cclens";
-    version = "v0.5.0";
+    version = "v0.5.2";
     src = fetchurl {
-      url = "https://github.com/lambdalisue/cclens/releases/download/v0.5.0/cclens-v0.5.0-aarch64-apple-darwin.tar.gz";
-      sha256 = "sha256-3Aw4YDKpLFom8OG9xVOwWfxIimswXsDGaw4g7rM/2Y0=";
+      url = "https://github.com/lambdalisue/cclens/releases/download/v0.5.2/cclens-v0.5.2-aarch64-apple-darwin.tar.gz";
+      sha256 = "sha256-ECZx/SXAhyqcVkW0bTPwFlq4deAyISaxp21BTC16jdQ=";
     };
   };
   frog = {
