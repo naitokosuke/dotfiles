@@ -77,14 +77,16 @@ configuration — and in this order.
 * Set up the launcher. macOS asks for these permissions in person. After the first switch, allow
   haipaki, the Caps Lock Hyper key from [`home/haipaki.nix`](home/haipaki.nix), Accessibility; it
   starts as soon as it is allowed. Allow gyaku, which reverses mouse wheel scrolling from
-  [`home/gyaku.nix`](home/gyaku.nix), the same way. Dupin is the Nix build from upstream's
-  home-manager module in [`home/dupin.nix`](home/dupin.nix) and starts at login from that module's
-  launchd agent, so leave Launch at login off in its Settings; allow it Accessibility the first
-  time a window shortcut asks, and Always Allow for pasting from other apps when clipboard history
-  (⌥⌘V) asks. The window extension's grants are declared there too. These Nix builds are ad hoc
+  [`home/gyaku.nix`](home/gyaku.nix), the same way. haipaki and gyaku are Nix builds and ad hoc
   signed, so macOS asks for Accessibility again after a switch that rebuilds one, and the old entry
-  still looks allowed but no longer matches: remove it from the list and allow the new one.
-  haipaki and gyaku build from their own pinned nixpkgs, so only their own updates rebuild them.
+  still looks allowed but no longer matches: remove it from the list and allow the new one. They
+  build from their own pinned nixpkgs, so only their own updates rebuild them. Dupin is a cask
+  signed with a Developer ID, so it keeps its permissions when it updates itself. It starts at login
+  from the launchd agent in [`home/dupin.nix`](home/dupin.nix), so leave Launch at login off in its
+  Settings; allow it Accessibility the first time a window shortcut asks, and Always Allow for
+  pasting from other apps when clipboard history (⌥⌘V) asks. The window extension and its grants
+  come from the `dupin` pin. If a Dupin update changes its extension sandbox, the grants stop
+  applying: update the pin and switch, or turn the extension on in Dupin's Settings.
 
 * Require a password as soon as the display turns off, on the MacBook. macOS asks for the user's
   password to change this, so it cannot be declared.

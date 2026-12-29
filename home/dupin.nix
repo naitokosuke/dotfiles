@@ -1,10 +1,16 @@
 {
   config,
   inputs,
+  lib,
+  pkgs,
   ...
 }:
 
 let
+  dupin = "/Applications/Dupin.app/Contents/MacOS/dupin";
+  pinnedDupin = inputs.dupin.packages.${pkgs.stdenv.hostPlatform.system}.dupin;
+  windowManagement = "${inputs.dupin}/examples/extensions/window-management";
+
   ## Hyper
   # Hyper is ⌃⌥⇧⌘: Caps Lock held (haipaki, home/haipaki.nix) or all four
   # modifiers pressed together. Dupin has no Hyper key of its own and matches
@@ -18,13 +24,18 @@ let
 in
 {
   # haipaki, which sends the Hyper chords below, is set up in home/haipaki.nix.
-  programs.dupin.enable = true;
+  naitokosuke.requiredCasks."dupinapp/tap/dupin@nightly" =
+    "home/dupin.nix configures and starts Dupin";
 
   ## config.jsonc
   # A store symlink, so the keys below show as Managed by Nix in Dupin's
   # Settings. Anything changed there instead is kept in Dupin's encrypted
   # storage on that Mac only.
-  programs.dupin.settings = {
+  xdg.configFile."dupin/config.jsonc".source = (pkgs.formats.json { }).generate "dupin-config.jsonc" {
+    "$schema" = "https://dupin.app/config.schema.json";
+
+    telemetry = false;
+
     # A double-tapped Control is what is wanted, but Dupin's hotkey only takes
     # a chord (#691), so both Ctrl+Space and Hyper+Space (Caps Lock, then
     # Space) open the panel. Ctrl+Space is the hotkey: it shows and hides the
@@ -47,7 +58,7 @@ in
       # line client inside Dupin.app. It only shows the panel; ⎋ hides it.
       ${hyper "space"} = {
         target = "command";
-        command = "${config.programs.dupin.package}/Applications/Dupin.app/Contents/MacOS/dupin open";
+        command = "${dupin} open";
       };
       # ⌥⌘V opens clipboard history, so Finder's ⌥⌘V (Move Item Here) and
       # Paste Style in TextEdit and Pages no longer reach those apps.
@@ -79,16 +90,30 @@ in
   };
 
   ## Window management
-  programs.dupin.extensions = [
-    {
-      src = "${inputs.dupin}/examples/extensions/window-management";
-      grants = [
-        "windows:read"
-        "windows:arrange"
-      ];
-    }
-  ];
+  xdg.configFile."dupin/extensions/window-management".source = windowManagement;
+  xdg.configFile."dupin/extension-grants.toml".source =
+    pkgs.runCommand "dupin-extension-grants.toml" { }
+      ''
+        revision=$(${lib.getExe' pinnedDupin "dupin"} ext revision ${windowManagement})
+        cat > $out <<EOF
+        version = 1
 
-  programs.dupin.launchd.enable = true;
-  launchd.agents.dupin.waitForNixStore = false;
+        [packages.window-management]
+        revision = "$revision"
+        enabled = true
+        grant = ["windows:read", "windows:arrange"]
+        EOF
+      '';
+
+  launchd.agents.dupin = {
+    enable = true;
+    waitForNixStore = false;
+    config = {
+      ProgramArguments = [ dupin ];
+      RunAtLoad = true;
+      KeepAlive.SuccessfulExit = false;
+      ProcessType = "Interactive";
+      EnvironmentVariables.XDG_CONFIG_HOME = config.xdg.configHome;
+    };
+  };
 }

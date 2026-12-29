@@ -17,7 +17,6 @@
     ../../modules/naitokosuke
     { inherit (config) naitokosuke; }
     inputs.mcp-servers-nix.homeManagerModules.default
-    inputs.dupin.homeManagerModules.default
     inputs.haipaki.homeManagerModules.default
     inputs.gyaku.homeManagerModules.default
     inputs.ai-cant-comment.homeManagerModules.default
