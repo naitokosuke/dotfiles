@@ -1,0 +1,17 @@
+name: test-836
+on:
+  push:
+    branches: [test-836-tack-update]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - run: |
+          gh api repos/NixOS/nixpkgs/pulls/608337 --template '{{.title}} | {{.state}} | merged={{.merged_at}} | {{.merge_commit_sha}} | base={{.base.ref}}{{"\n"}}'
+          sha=$(gh api repos/NixOS/nixpkgs/pulls/608337 --template '{{.merge_commit_sha}}')
+          gh api repos/NixOS/nixpkgs/pulls/608337/files --template '{{range .}}FILE {{.filename}} {{.status}}{{"\n"}}{{.patch}}{{"\n"}}{{end}}'
+          for ref in nixpkgs-unstable nixpkgs-unstable-small master; do gh api "repos/NixOS/nixpkgs/compare/$sha...$ref?per_page=1" --template "$ref {{.status}} ahead={{.ahead_by}} behind={{.behind_by}}{{\"\n\"}}" || true; done
