@@ -5,10 +5,13 @@
 # `releases` is a directory with one `<name>.json` per source, holding the
 # output of `gh api repos/<owner>/<repo>/releases`.
 {
+  pkgs ? import <nixpkgs> { },
   cutoff ? null,
   releases ? null,
 }:
 let
+  inherit (pkgs) lib;
+
   sources = builtins.fromTOML (builtins.readFile ../nvfetcher.toml);
   pinned = builtins.fromJSON (builtins.readFile ../pkgs/_sources/generated.json);
 
@@ -31,13 +34,30 @@ let
       ) (builtins.fromJSON (builtins.readFile "${releases}/${name}.json"));
     in
     if candidates == [ ] then current else (builtins.head candidates).tag_name;
+
+  checked =
+    name: source: tag:
+    let
+      version = lib.removePrefix (source.src.prefix or "") tag;
+    in
+    if lib.strings.sanitizeDerivationName version == version then
+      tag
+    else
+      throw "nvfetcher.toml: the release ${builtins.toJSON tag} of ${name} is not a plain version";
+
+  pin =
+    name: source:
+    source
+    // {
+      src = removeAttrs source.src [ "github" ] // {
+        manual = checked name source (select name source);
+      };
+    };
 in
 {
   # `<name> <owner>/<repo>` per source.
   repos = lines (name: source: "${name} ${source.src.github}\n");
 
-  # A sed script that pins every source.
-  sed = lines (
-    name: source: ''s|src.github = "${source.src.github}"|src.manual = "${select name source}"|'' + "\n"
-  );
+  # The nvfetcher configuration with every source pinned.
+  config = (pkgs.formats.toml { }).generate "nvfetcher.toml" (builtins.mapAttrs pin sources);
 }
