@@ -8,6 +8,7 @@
     "home-manager": "github:nix-community/home-manager",
     "homebrew-cask": "github:homebrew/homebrew-cask",
     "homebrew-core": "github:homebrew/homebrew-core",
+    "homebrew-dupin": "github:dupinapp/homebrew-tap",
     "homebrew-productdevbook": "github:productdevbook/homebrew-tap",
     "llm-agents": "github:numtide/llm-agents.nix",
     "mcp-servers-nix": "github:natsukium/mcp-servers-nix",
@@ -100,6 +101,19 @@
     "archive": {
       "hash": "sha256-tqxcXV/p4Y3CDX72OOB7qE8ffjf/kmaABldOCk92eSg=",
       "outHash": "sha256-1o3gOClzbV/SN7A2FeYCnr6l3zn/7sGCshdQrRJBF70="
+    },
+    "public": true
+  },
+  "homebrew-dupin": {
+    "type": "github",
+    "owner": "dupinapp",
+    "repo": "homebrew-tap",
+    "rev": "0291ebc9a67e0791ca52b6bfef98b23889ded92c",
+    "narHash": "sha256-XO2SjQYz8pZHucVqVOsHk27CPeW7nGIy05aNpgjWztA=",
+    "lastModified": 1796074162,
+    "archive": {
+      "hash": "sha256-EVsPZgTbFpy4HN70wXuL+Wb+V5k8xSRZGyvQIaFUFsU=",
+      "outHash": "sha256-awB8uJnrJ2OtkaIJP1CvNDaWvkDqkyzZAoHfTw5x4LM="
     },
     "public": true
   },

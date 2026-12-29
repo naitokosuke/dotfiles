@@ -45,6 +45,10 @@ type = "fetch"
 url = "github:productdevbook/homebrew-tap"
 type = "fetch"
 
+[inputs.homebrew-dupin]
+url = "github:dupinapp/homebrew-tap"
+type = "fetch"
+
 ## Inputs that keep their own nixpkgs
 # haipaki makes Caps Lock the Hyper key (home/haipaki.nix) and gyaku reverses
 # mouse wheel scrolling (home/gyaku.nix). macOS ties an Accessibility grant to
