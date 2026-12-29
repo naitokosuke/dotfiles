@@ -23,6 +23,13 @@ jobs:
 
       - uses: cachix/install-nix-action@v32.1.1
 
+      # The cooldown and nvfetcher's `extract` evaluate `import <nixpkgs>`, so the
+      # locked nixpkgs goes on NIX_PATH.
+      - name: Put the locked nixpkgs on NIX_PATH
+        run: |
+          nixpkgs=$(nix eval --raw --inputs-from . nixpkgs#path)
+          echo "NIX_PATH=nixpkgs=$nixpkgs" >> "$GITHUB_ENV"
+
       ## Cooldown
       # Releases younger than the cooldown are held back, so a hijacked one can
       # be noticed upstream first (#584).
@@ -36,22 +43,17 @@ jobs:
           echo "COOLDOWN_CUTOFF=$cutoff" >> "$GITHUB_ENV"
           releases=$RUNNER_TEMP/releases
           mkdir -p "$releases"
-          nix eval --raw --impure --expr '(import ./.github/nvfetcher-cooldown.nix { }).repos' |
+          nix eval --raw --file .github/nvfetcher-cooldown.nix repos |
             while read -r name repo; do
-              gh api "repos/$repo/releases?per_page=100" > "$releases/$name.json"
+              gh api --method GET "repos/$repo/releases" -F per_page=100 > "$releases/$name.json"
             done
-          nix eval --raw --impure --expr \
-            "(import ./.github/nvfetcher-cooldown.nix { cutoff = \"$cutoff\"; releases = \"$releases\"; }).sed" |
-            tee "$RUNNER_TEMP/pins.sed"
-          sed -f "$RUNNER_TEMP/pins.sed" nvfetcher.toml > "$RUNNER_TEMP/nvfetcher.toml"
+          nix build --file .github/nvfetcher-cooldown.nix config \
+            --argstr cutoff "$cutoff" --argstr releases "$releases" \
+            --out-link "$RUNNER_TEMP/nvfetcher.toml"
+          cat "$RUNNER_TEMP/nvfetcher.toml"
 
-      # `extract` evaluates `import <nixpkgs>`, so the locked nixpkgs goes on
-      # NIX_PATH.
       - name: Run nvfetcher
-        run: |
-          NIX_PATH="nixpkgs=$(nix eval --raw --inputs-from . nixpkgs#path)"
-          export NIX_PATH
-          nix run --inputs-from . nixpkgs#nvfetcher -- -c "$RUNNER_TEMP/nvfetcher.toml" -o pkgs/_sources
+        run: nix run --inputs-from . nixpkgs#nvfetcher -- -c "$RUNNER_TEMP/nvfetcher.toml" -o pkgs/_sources
 
       - uses: voidzero-dev/setup-vp@v1.23.1
         with:
