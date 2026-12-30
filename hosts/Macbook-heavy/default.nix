@@ -9,7 +9,7 @@
   home-manager.users.${config.naitokosuke.username} =
     { config, ... }:
     {
-      programs.ssh.settings."100.77.216.8" = {
+      programs.ssh.settings.mac-big = {
         User = config.naitokosuke.username;
         SecurityKeyProvider = "/usr/lib/ssh-keychain.dylib";
         IdentityFile = "${config.home.homeDirectory}/.ssh/id_ecdsa_sk_rk_ssh";

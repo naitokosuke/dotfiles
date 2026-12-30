@@ -136,11 +136,10 @@ routes off.
 * Disable key expiry for Mac-big in the Tailscale admin console, or it drops off the network until
   someone signs in again.
 
-* Connect to the Mac mini. On the MacBook,
-  [`hosts/Macbook-heavy/default.nix`](hosts/Macbook-heavy/default.nix) picks the Touch ID key for this
-  address, the one `tailscale ip -4` prints on the Mac mini.
+* Connect to the Mac mini by its Tailscale name. On the MacBook,
+  [`hosts/Macbook-heavy/default.nix`](hosts/Macbook-heavy/default.nix) picks the Touch ID key for it.
   ```bash
-  ssh 100.77.216.8
+  ssh mac-big
   ```
 
 After a restart, `tailscaled` starts only once FileVault is unlocked, so the unlock above still needs
