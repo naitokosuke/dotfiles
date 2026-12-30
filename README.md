@@ -136,9 +136,10 @@ routes off.
 * Disable key expiry for Mac-big in the Tailscale admin console, or it drops off the network until
   someone signs in again.
 
-* Connect to the address that `tailscale ip -4` prints on the Mac mini.
+* Connect to the Mac mini by its Tailscale name. On the MacBook,
+  [`hosts/Macbook-heavy/default.nix`](hosts/Macbook-heavy/default.nix) picks the Touch ID key for it.
   ```bash
-  ssh naitokosuke@<address>
+  ssh mac-big
   ```
 
 After a restart, `tailscaled` starts only once FileVault is unlocked, so the unlock above still needs
@@ -148,8 +149,9 @@ the same network or someone at the Mac.
 
 Nothing in this repository is encrypted and no secrets framework (`sops-nix`, `agenix`) is in the
 flake. That is a decision rather than an omission: the SSH key above and the Keychain cover
-everything this setup needs, and machine-local or private SSH host definitions are deliberately
-kept out of the repository — `home/ssh.nix` includes them from `~/.ssh/config.d/` instead.
+everything this setup needs, and apart from the Mac mini above, machine-local or private SSH host
+definitions are deliberately kept out of the repository — `home/ssh.nix` includes them from
+`~/.ssh/config.d/` instead.
 
 A framework would not remove the manual step either. An age key derived from the SSH key inherits
 the ordering problem above: the key that decrypts the secrets is the same key the bootstrap has to
