@@ -27,6 +27,10 @@ in
   # SSH for naitokosuke only, also to unlock FileVault after a restart.
   services.openssh.enable = true;
   services.openssh.allowUsers = [ username ];
+  services.openssh.prependConfig = ''
+    PasswordAuthentication no
+    KbdInteractiveAuthentication no
+  '';
 
   ## Remote Control server
   # `claude remote-control` in the repositories directory, restarted by launchd
