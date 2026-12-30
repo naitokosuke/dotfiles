@@ -3,7 +3,7 @@
 Personal Nix configuration for macOS using [nix-darwin](https://github.com/nix-darwin/nix-darwin) and [home-manager](https://github.com/nix-community/home-manager).
 
 An interactive, VS Code-flavoured walkthrough of this repository is published at
-**[naitokosuke-dotfiles.void.app](https://naitokosuke-dotfiles.void.app/)** (source in [`docs/`](docs/)).
+**[dotfiles.naito.dev](https://dotfiles.naito.dev/)** (source in [`docs/`](docs/)).
 
 ## Prerequisites
 
@@ -182,7 +182,7 @@ create by hand first. Worth revisiting when there is a secret that actually want
 │   ├── claude-*       # Claude Code context, skills and deletion guard hook
 │   └── …              # adrafinil, atuin, direnv, dupin, gh, gomi, gwq, gyaku, haipaki, mcp, nh, pnpm, privacy, rex, ssh, vscode, zoxide
 └── docs/              # Interactive walkthrough web app (Vite+ / void)
-                       #   deployed to https://naitokosuke-dotfiles.void.app/
+                       #   deployed to https://dotfiles.naito.dev/
 ```
 
 Each `default.nix` aggregates the modules in its directory — see them for the full list.
@@ -292,6 +292,6 @@ vp build     # production build
 vp check     # format, lint, and type-check
 ```
 
-It is deployed to <https://naitokosuke-dotfiles.void.app/> on every push to `main` by
+It is deployed to <https://dotfiles.naito.dev/> on every push to `main` by
 [`.github/workflows/deploy-docs.yml`](.github/workflows/deploy-docs.yml), which authenticates through GitHub OIDC
 and needs no stored secret. `vp run deploy` deploys by hand.
