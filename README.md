@@ -122,6 +122,28 @@ ssh naitokosuke@Mac-big.local
 Then log in as naitokosuke at the login window if the Mac stops there: the launchd agent, and with
 it Remote Control, runs only while naitokosuke is logged in.
 
+### Reaching the Mac mini from another network
+
+[`hosts/common/tailscale.nix`](hosts/common/tailscale.nix) runs `tailscaled` on both Macs (#858). It
+is only the route to macOS's own Remote Login, so leave Tailscale SSH, Serve, Funnel and subnet
+routes off.
+
+* Sign in once on each Mac, with the same account, and open the URL it prints.
+  ```bash
+  sudo tailscale up
+  ```
+
+* Disable key expiry for Mac-big in the Tailscale admin console, or it drops off the network until
+  someone signs in again.
+
+* Connect to the address that `tailscale ip -4` prints on the Mac mini.
+  ```bash
+  ssh naitokosuke@<address>
+  ```
+
+After a restart, `tailscaled` starts only once FileVault is unlocked, so the unlock above still needs
+the same network or someone at the Mac.
+
 ### Secrets
 
 Nothing in this repository is encrypted and no secrets framework (`sops-nix`, `agenix`) is in the
