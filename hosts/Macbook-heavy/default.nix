@@ -6,10 +6,20 @@
 
   system.defaults.NSGlobalDomain."com.apple.keyboard.fnState" = true;
 
-  home-manager.users.${config.naitokosuke.username}.programs.nix-plist-manager.options.applications.systemSettings.trackpad.moreGestures =
+  home-manager.users.${config.naitokosuke.username} =
+    { config, ... }:
     {
-      notificationCenter = false;
-      swipeBetweenFullScreenApplications = "Swipe Left or Right with Four Fingers";
+      programs.ssh.settings."100.77.216.8" = {
+        User = config.naitokosuke.username;
+        SecurityKeyProvider = "/usr/lib/ssh-keychain.dylib";
+        IdentityFile = "${config.home.homeDirectory}/.ssh/id_ecdsa_sk_rk_ssh";
+        IdentitiesOnly = true;
+      };
+
+      programs.nix-plist-manager.options.applications.systemSettings.trackpad.moreGestures = {
+        notificationCenter = false;
+        swipeBetweenFullScreenApplications = "Swipe Left or Right with Four Fingers";
+      };
     };
 
   programs.nix-plist-manager.options.applications.systemSettings.general.softwareUpdate.automaticallyInstallApplicationUpdatesFromTheAppStore =
