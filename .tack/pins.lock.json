@@ -12,6 +12,7 @@
     "homebrew-productdevbook": "github:productdevbook/homebrew-tap",
     "llm-agents": "github:numtide/llm-agents.nix",
     "mcp-servers-nix": "github:natsukium/mcp-servers-nix",
+    "nib": "github:manic-systems/nib",
     "nix-darwin": "github:nix-darwin/nix-darwin",
     "nix-homebrew": "github:zhaofengli/nix-homebrew",
     "nix-plist-manager": "github:SushyDev/nix-plist-manager",
@@ -146,6 +147,15 @@
     "rev": "af02c5df8ef9fa6da2afbe2fb8b51e972b87899a",
     "narHash": "sha256-ldACIrX4ceE0FPcSwic740TM8pJKUeXj1xRXT6SRkx8=",
     "lastModified": 1798555677,
+    "public": true
+  },
+  "nib": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "nib",
+    "rev": "2ac5daefea27ab31eb235512003aceea89569120",
+    "narHash": "sha256-+6BpC8kq2z7wsF7Irm2ayj+glJUi8Mkc5jI4VZ6Zqv0=",
+    "lastModified": 1798684182,
     "public": true
   },
   "nix-darwin": {

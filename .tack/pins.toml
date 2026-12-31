@@ -86,3 +86,7 @@ type = "fetch"
 [inputs.skill-skill-skill]
 url = "github:naitokosuke/skill-skill-skill"
 type = "fetch"
+
+[inputs.nib]
+url = "github:manic-systems/nib"
+follows = { nixpkgs = "nixpkgs" }
