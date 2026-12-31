@@ -4,7 +4,6 @@ allowBuilds:
   sharp: true
   workerd: true
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
   vite-plus: 1.12.0
   # Security floors for transitive deps whose parents pin or allow vulnerable versions
   # (miniflare/wrangler pin ws/undici exactly; sharp 0.35 is outside miniflare's ^0.34.5;
@@ -31,4 +30,20 @@ overrides:
   postal-mime: "catalog:"
   zod: "catalog:"
   minimatch: "catalog:"
-  vite@*: "catalog:"
+packageExtensions:
+  "@cloudflare/vite-plugin":
+    peerDependenciesMeta:
+      vite:
+        optional: true
+  "@vitejs/plugin-vue":
+    peerDependenciesMeta:
+      vite:
+        optional: true
+  "@void/vue":
+    peerDependenciesMeta:
+      vite:
+        optional: true
+  void:
+    peerDependenciesMeta:
+      vite:
+        optional: true
