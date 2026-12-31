@@ -16,7 +16,6 @@
     ghq
     gomi
     gwq
-    herdr
     idris2
     nixd
     oxfmt
