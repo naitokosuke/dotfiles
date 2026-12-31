@@ -1,6 +1,3 @@
-// Shared by herdr.ts and rex.ts: resolves a GitHub issue of the current
-// repository and creates (or reopens) its worktree.
-
 import { existsSync } from "node:fs";
 import { $ } from "bun";
 

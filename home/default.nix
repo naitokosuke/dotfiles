@@ -16,7 +16,6 @@
     ./gwq.nix
     ./gyaku.nix
     ./haipaki.nix
-    ./herdr.nix
     ./mcp.nix
     ./nh.nix
     ./playwright.nix
