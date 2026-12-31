@@ -24,9 +24,9 @@
     "type": "github",
     "owner": "naitokosuke",
     "repo": "ai-cant-comment",
-    "rev": "ae1051e5745414a15d02ea1b941148603b15533c",
-    "narHash": "sha256-qab5YmrZeJoYU3P+M9thHX2fQhCtX8GGcJ4z3aquDNc=",
-    "lastModified": 1798386654,
+    "rev": "1dd6f313c22beef8d76a6764d073780ebdf478a1",
+    "narHash": "sha256-jM91BCLTFoEeLnJpT6qQmdDkGbC7G3pAzn416+ncpMY=",
+    "lastModified": 1798504825,
     "public": true
   },
   "brew-src": {
@@ -73,21 +73,21 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "3162f22b2dec3fb49ae04d8b03f50a3cc251f086",
-    "narHash": "sha256-Fq6dx5k1qIfEomYQ8AI6b6bGb654LTu9h2vHEw7RZeE=",
-    "lastModified": 1798411770,
+    "rev": "20766afc95ef131102f8711d0f8f3b36afcb716d",
+    "narHash": "sha256-+akzL40jdH0rJhOE1eeWabsnyaHXvb7yHxktn0v2xb4=",
+    "lastModified": 1798573129,
     "public": true
   },
   "homebrew-cask": {
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-cask",
-    "rev": "d98bcf4ac5de1e2c6b907c02f673408205fcc400",
-    "narHash": "sha256-h4sWBmOnjQ8Th0dozpkfoKeFgaB1F2C3QDZ1wvbHVKE=",
-    "lastModified": 1798490308,
+    "rev": "814346327cc12a3b6f45aa34da623880af5ed07a",
+    "narHash": "sha256-6Ih+PDmVOVqqWdhqAW9rXO+8GQMI/7ln9k4u4sPBLlE=",
+    "lastModified": 1798575960,
     "archive": {
-      "hash": "sha256-TgvOw54Ept5oqMXlhqA7ndyXRAuqBlHfEsnQR1O6314=",
-      "outHash": "sha256-GP9DWm0wug5cSV33GUoLJvM6Rmr0nYIh5PwzofNg8EM="
+      "hash": "sha256-TrH8461Al1gQ+rSwjt5xOMHbjqpRb7DLF9a474nBDEQ=",
+      "outHash": "sha256-rjtxujjSaidtFpaU5VhylKMZqMQLRSkSc6ps1msSuKg="
     },
     "public": true
   },
@@ -95,12 +95,12 @@
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-core",
-    "rev": "ad2e6745b66fde64de7631201d5ad196afce887a",
-    "narHash": "sha256-Fp83HLDvKdFi2pZilhCwquxpdcPKF9EDGf9J1c4J4zQ=",
-    "lastModified": 1798495060,
+    "rev": "66aa1fbc98b66d5e393413593432a7fad56858a4",
+    "narHash": "sha256-tDZonnZ5F0LC11VSdtxT+RRIo+k7q9su7BBtjuulsww=",
+    "lastModified": 1798575460,
     "archive": {
-      "hash": "sha256-ORhqWz01MPP4q4DVqvk/l77XK7lExSKSWtdZeqJ5i6g=",
-      "outHash": "sha256-398iypWRwO864jtyFWfftx75ozGaYnDoj/KKHBIdZpU="
+      "hash": "sha256-Y5357xi0arq8J8yUjL7ymiB4CzpRuBg5o8rVAjw3jIw=",
+      "outHash": "sha256-udsGjkKR9yaPu8+DGPJZAOCKEasuNOcX1v9ct3rgbdM="
     },
     "public": true
   },
@@ -134,18 +134,18 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "62d69db4e44ecd9a13f10be455d20edb50cf16fc",
-    "narHash": "sha256-BsTsnFB0bbH+8i+KBM22BT6bE0XtDzTqwv2KytXBFkk=",
-    "lastModified": 1798485089,
+    "rev": "cbd339b987dfe005cc385a7d38a4d002b4a95433",
+    "narHash": "sha256-rhwb+1Pg66e9mwq5Tif8jg+AFfj3B5CHPNWGaPVdeUw=",
+    "lastModified": 1798580042,
     "public": true
   },
   "mcp-servers-nix": {
     "type": "github",
     "owner": "natsukium",
     "repo": "mcp-servers-nix",
-    "rev": "375174948a4e839e6b6cf9e8ac3c0afb99bbd921",
-    "narHash": "sha256-X7a8HKEvaRCJ9Mova1RZorLadV4rEEkRNd5EoE6+22Q=",
-    "lastModified": 1797982004,
+    "rev": "af02c5df8ef9fa6da2afbe2fb8b51e972b87899a",
+    "narHash": "sha256-ldACIrX4ceE0FPcSwic740TM8pJKUeXj1xRXT6SRkx8=",
+    "lastModified": 1798555677,
     "public": true
   },
   "nix-darwin": {
@@ -210,12 +210,12 @@
     "type": "github",
     "owner": "naitokosuke",
     "repo": "vscode-settings",
-    "rev": "e0fe648dcd54af7bbc57c20c7128296f9e70b48b",
-    "narHash": "sha256-/jW+cvSmpVoj3HC5o+z9+vE3ucHpDrXyyPHMyQ1pPgA=",
-    "lastModified": 1798386509,
+    "rev": "87ea30d36ff1e6d4a7f3208d3b38c5357595b951",
+    "narHash": "sha256-5Fg7xk3jM9eeXgqjPUUovUzUw40OpoFl3FGlxdYqINU=",
+    "lastModified": 1798504704,
     "archive": {
-      "hash": "sha256-BgTyFgVFJt9Mv3jXhwYGWjE3V+bUkjXJsp/6SgcLT1s=",
-      "outHash": "sha256-wii6AVGZZYq2gvN+R+bT8d1aboV9sNEUZNPMoWwxKdk="
+      "hash": "sha256-il+CQSXnCPXs6PQDYD1WJSLUcapcr9avOgGJ6N7xmJ4=",
+      "outHash": "sha256-R5jKnUfL4GsmslgJVY84OUX1RNSeuaPA0DkP/fOMwu4="
     },
     "public": true
   }
