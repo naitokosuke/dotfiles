@@ -5,7 +5,6 @@
 
 [inputs.nixpkgs]
 url = "github:NixOS/nixpkgs/nixpkgs-unstable"
-frozen = "1e69be93f90631933f1b6cb823bc985c152d2575"
 
 [inputs.nix-darwin]
 url = "github:nix-darwin/nix-darwin"
