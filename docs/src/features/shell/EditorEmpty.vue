@@ -21,7 +21,9 @@ import Logo from "../../primitives/Logo.vue";
     color: light-dark(rgba(0, 0, 0, 0.085), rgba(255, 255, 255, 0.075));
 
     :deep(.rotor) {
-      animation: empty-logo-spin 240s linear infinite;
+      @media (prefers-reduced-motion: no-preference) {
+        animation: empty-logo-spin 240s linear infinite;
+      }
     }
   }
 }

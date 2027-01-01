@@ -74,7 +74,7 @@ function openSidebarSheet(): void {
     transition:
       color 180ms var(--easing),
       background 180ms var(--easing),
-      scale 180ms var(--easing);
+      scale calc(180ms * var(--motion)) var(--easing);
 
     svg {
       transition: stroke-width 180ms var(--easing);
