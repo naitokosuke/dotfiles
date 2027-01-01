@@ -27,6 +27,25 @@ in
   # SSH for naitokosuke only, also to unlock FileVault after a restart.
   services.openssh.enable = true;
   services.openssh.allowUsers = [ username ];
+  services.openssh.hostKeys = [
+    {
+      type = "rsa";
+      path = "/etc/ssh/ssh_host_rsa_key";
+    }
+    {
+      type = "ecdsa";
+      path = "/etc/ssh/ssh_host_ecdsa_key";
+    }
+    {
+      type = "ed25519";
+      path = "/etc/ssh/ssh_host_ed25519_key";
+    }
+    {
+      type = "ecdsa";
+      bits = 384;
+      path = "/etc/ssh/ssh_host_ecdsa_p384_key";
+    }
+  ];
   services.openssh.prependConfig = ''
     PasswordAuthentication no
     KbdInteractiveAuthentication no
