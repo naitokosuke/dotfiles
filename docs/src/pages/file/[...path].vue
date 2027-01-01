@@ -60,7 +60,7 @@ const file = computed(() => filesByPath.get(filePath.value));
   text-decoration: none;
   transition:
     background 200ms var(--easing),
-    translate 200ms var(--easing);
+    translate calc(200ms * var(--motion)) var(--easing);
 
   &:hover {
     background: var(--hover);
