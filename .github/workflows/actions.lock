@@ -7,22 +7,22 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'cachix/cachix-action@v18.0.0'
         - 'cachix/install-nix-action@v32.1.1'
-        - 'voidzero-dev/setup-vp@v1.23.1'
+        - 'voidzero-dev/setup-vp@v1.23.3'
     '.github/workflows/deploy-docs.yml':
         - 'actions/checkout@v7.0.1'
         - 'cachix/install-nix-action@v32.1.1'
-        - 'voidzero-dev/setup-vp@v1.23.1'
+        - 'voidzero-dev/setup-vp@v1.23.3'
     '.github/workflows/nvfetcher.yml':
         - 'actions/checkout@v7.0.1'
         - 'cachix/install-nix-action@v32.1.1'
         - 'octo-sts/action@v1.1.1'
-        - 'peter-evans/create-pull-request@v8.1.4'
-        - 'voidzero-dev/setup-vp@v1.23.1'
+        - 'peter-evans/create-pull-request@v8.1.5'
+        - 'voidzero-dev/setup-vp@v1.23.3'
     '.github/workflows/tack-update.yml':
         - 'actions/checkout@v7.0.1'
         - 'cachix/install-nix-action@v32.1.1'
         - 'octo-sts/action@v1.1.1'
-        - 'peter-evans/create-pull-request@v8.1.4'
+        - 'peter-evans/create-pull-request@v8.1.5'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -44,13 +44,13 @@ dependencies:
         commit: 'sha1-f603d3be9d8dd9871a265776e625a27b00effe05'
         owner_id: 160145231
         repo_id: 749429568
-    'peter-evans/create-pull-request@v8.1.4':
-        ref: 'v8.1.4'
-        commit: 'sha1-197560e40247a4a511e4a792e6dbcfbcabd37b03'
+    'peter-evans/create-pull-request@v8.1.5':
+        ref: 'v8.1.5'
+        commit: 'sha1-e5b5aa8e18f676760a46ca8f5678522165749f77'
         owner_id: 18365890
         repo_id: 197176365
-    'voidzero-dev/setup-vp@v1.23.1':
-        ref: 'v1.23.1'
-        commit: 'sha1-18364cd6654b7cbd8e66ce9e864c858e19681f28'
+    'voidzero-dev/setup-vp@v1.23.3':
+        ref: 'v1.23.3'
+        commit: 'sha1-4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060'
         owner_id: 149750581
         repo_id: 1133264797
