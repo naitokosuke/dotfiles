@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 {
   # Only tools used outside any project; projects pin their own toolchain
@@ -17,6 +17,7 @@
     gomi
     gwq
     idris2
+    inputs.nib.packages.${stdenv.hostPlatform.system}.default
     nixd
     oxfmt
     naitokosuke.playwright-cli
