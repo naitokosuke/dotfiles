@@ -91,7 +91,7 @@ function onFileClick(): void {
       display: grid;
       place-items: center;
       color: var(--fg-subtle);
-      transition: rotate 200ms var(--easing);
+      transition: rotate calc(200ms * var(--motion)) var(--easing);
 
       &.open {
         rotate: 90deg;

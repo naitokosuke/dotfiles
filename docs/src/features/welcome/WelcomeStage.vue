@@ -98,7 +98,9 @@ const entries: ReadonlyArray<Entry> = [
     filter: blur(0.4px);
 
     :deep(.rotor) {
-      animation: welcome-logo-spin 240s linear infinite;
+      @media (prefers-reduced-motion: no-preference) {
+        animation: welcome-logo-spin 240s linear infinite;
+      }
     }
   }
 

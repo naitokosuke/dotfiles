@@ -40,6 +40,13 @@
   --shadow-lg: 0 10px 40px -10px light-dark(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.7));
 
   --easing: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Multiplier for the duration of transitions that move, rotate or scale. */
+  --motion: 1;
+
+  @media (prefers-reduced-motion: reduce) {
+    --motion: 0;
+  }
 }
 
 @font-face {
@@ -145,14 +152,5 @@ body.resizing-sidebar {
   }
   [data-resize-sidebar] {
     pointer-events: auto;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 1ms !important;
-    transition-duration: 1ms !important;
   }
 }

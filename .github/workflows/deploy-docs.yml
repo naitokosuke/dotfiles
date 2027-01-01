@@ -28,7 +28,7 @@ jobs:
       # For `nix eval --json .#docsData` (#612).
       - uses: cachix/install-nix-action@v32.1.1
 
-      - uses: voidzero-dev/setup-vp@v1.23.1
+      - uses: voidzero-dev/setup-vp@v1.23.3
         with:
           working-directory: docs
           cache: true

@@ -44,17 +44,17 @@ An interactive, VS Code-flavoured walkthrough of this repository is published at
 
 Activation builds everything this repository declares, and nothing below. Until these steps are
 done the machine looks healthy: the very first `git commit` is what fails, because
-[`home/git.nix`](home/git.nix) signs every commit and tag with `~/.ssh/id_ed25519.pub` and nothing
+[`home/git.nix`](home/git.nix) signs every commit and tag with `~/.ssh/id_ecdsa.pub` and nothing
 here creates that key.
 
 Run them after the Installation switch above — `gh` and `playwright-cli` come from the
 configuration — and in this order.
 
 * Generate the key pair that [`home/ssh.nix`](home/ssh.nix) uses as the GitHub identity and
-  `home/git.nix` signs with. Keep the default path (`~/.ssh/id_ed25519`); `UseKeychain` stores the
+  `home/git.nix` signs with. Keep the default path (`~/.ssh/id_ecdsa`); `UseKeychain` stores the
   passphrase in the macOS Keychain on first use.
   ```bash
-  ssh-keygen -t ed25519 -C "kosuke.naito.engineer@gmail.com"
+  ssh-keygen -t ecdsa -b 384 -C "kosuke.naito.engineer@gmail.com"
   ```
 
 * Log in to GitHub and register the public key twice — as an authentication key to push, and as a
@@ -63,8 +63,8 @@ configuration — and in this order.
   ```bash
   gh auth login
   gh auth refresh -h github.com -s admin:public_key -s admin:ssh_signing_key
-  gh ssh-key add ~/.ssh/id_ed25519.pub --type authentication --title "$(hostname -s)"
-  gh ssh-key add ~/.ssh/id_ed25519.pub --type signing --title "$(hostname -s)"
+  gh ssh-key add ~/.ssh/id_ecdsa.pub --type authentication --title "$(hostname -s)"
+  gh ssh-key add ~/.ssh/id_ecdsa.pub --type signing --title "$(hostname -s)"
   ```
 
 * Install the Playwright browsers. They are runtime-managed on purpose, so no closure contains

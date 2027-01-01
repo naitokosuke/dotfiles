@@ -28,7 +28,7 @@ defineProps<{
   transition:
     background 200ms var(--easing),
     border-color 200ms var(--easing),
-    translate 200ms var(--easing);
+    translate calc(200ms * var(--motion)) var(--easing);
 
   &.interactive:hover {
     background: light-dark(rgba(255, 255, 255, 0.9), rgba(28, 28, 32, 0.6));

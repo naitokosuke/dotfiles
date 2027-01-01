@@ -80,7 +80,7 @@ defineProps<{
     padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
     box-shadow: 0 -16px 50px -10px light-dark(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7));
     translate: 0 110%;
-    transition: translate 280ms var(--easing);
+    transition: translate calc(280ms * var(--motion)) var(--easing);
     overscroll-behavior: contain;
 
     .sidebar-handle {

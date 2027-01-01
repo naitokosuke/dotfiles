@@ -63,7 +63,7 @@ const html = computed(() => highlight(props.file.content, props.file.lang));
         display: inline-block;
         font-size: 10px;
         color: var(--fg-muted);
-        transition: rotate 180ms var(--easing);
+        transition: rotate calc(180ms * var(--motion)) var(--easing);
       }
     }
 
