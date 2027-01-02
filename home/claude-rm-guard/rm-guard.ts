@@ -3,8 +3,13 @@
 //
 // The command is parsed with `shfmt --to-json` rather than matched with
 // regexes, so `$(...)`, pipelines, wrappers such as `sudo` / `xargs` and
-// nested `sh -c` scripts are all seen (#463). Anything that cannot be checked
-// is blocked. Standard library only, so there is no lockfile to keep in step.
+// nested `sh -c` scripts are all seen (#463). A script or command name that
+// cannot be read is blocked. Standard library only, so there is no lockfile to
+// keep in step.
+//
+// This prevents accidents and is not a security boundary: code run by an
+// interpreter (`bun -e`, `uv run python -c`) and redirections that overwrite a
+// file are not covered (#903).
 
 import { writeSync } from "node:fs";
 
@@ -50,6 +55,13 @@ function word(node: Node): Word {
     .join("");
 }
 
+const denyDynamic: Finding = {
+  deny: "A command whose name is built by expansion is blocked, since it cannot be checked. Write the command name or its path literally.",
+};
+const denyDiscard: Finding = {
+  deny: "Discarding uncommitted work is blocked. Keep it with `git stash push -u` or a commit instead.",
+};
+
 const isOpt = (w: Word): w is string => w !== null && w.startsWith("-") && w !== "-";
 
 // Drops leading options; options listed in `valued` also drop their value.
@@ -87,6 +99,41 @@ function gitSubcommand(words: Word[]): Word[] {
   return rest;
 }
 
+const hasShortFlag = (args: Word[], flag: string) =>
+  args.some((arg) => arg !== null && /^-[A-Za-z]+$/.test(arg) && arg.includes(flag));
+
+function checkGit(words: Word[]): Finding[] {
+  const sub = gitSubcommand(words);
+  const args = sub.slice(1);
+  switch (sub[0]) {
+    case "clean":
+      return args.includes("--dry-run") || hasShortFlag(args, "n")
+        ? []
+        : [{ deny: "`git clean` is blocked. List the files with `git clean -n`, then `gomi` them." }];
+    case "reset":
+      return args.includes("--hard") ? [denyDiscard] : [];
+    case "checkout":
+      return args.some((arg) => arg === "--" || arg === "." || arg === "--force") || hasShortFlag(args, "f")
+        ? [denyDiscard]
+        : [];
+    case "restore": {
+      const staged = args.includes("--staged") || hasShortFlag(args, "S");
+      const worktree = args.includes("--worktree") || hasShortFlag(args, "W");
+      return staged && !worktree ? [] : [denyDiscard];
+    }
+    case "stash":
+      return args[0] === "drop" || args[0] === "clear"
+        ? [{ deny: "Dropping stashes is blocked, since they are hard to recover. Leave them for the user." }]
+        : [];
+    case "worktree":
+      return args[0] === "remove" && (args.includes("--force") || hasShortFlag(args, "f"))
+        ? [{ deny: "`git worktree remove --force` is blocked. Commit or stash the work in it, then remove it without --force." }]
+        : [];
+    default:
+      return [];
+  }
+}
+
 function shellArgs(words: Word[], c: boolean, stdin: boolean): Finding[] {
   let rest = words;
   for (;;) {
@@ -116,7 +163,8 @@ function shellArgs(words: Word[], c: boolean, stdin: boolean): Finding[] {
 
 function check(words: Word[]): Finding[] {
   const first = words[0];
-  if (first === undefined || first === null) return [];
+  if (first === undefined) return [];
+  if (first === null) return [denyDynamic];
   const cmd = first.split("/").at(-1);
   const args = words.slice(1);
   switch (cmd) {
@@ -149,6 +197,14 @@ function check(words: Word[]): Finding[] {
     case "shred":
     case "srm":
       return [denyRm];
+    case "truncate":
+      return [{ deny: "`truncate` is blocked, since the content is lost. `gomi` the file and create it again instead." }];
+    case "rsync":
+      return args.some((arg) => arg !== null && /^--(del$|delete|remove-source-files$)/.test(arg)) &&
+        !args.includes("--dry-run") &&
+        !hasShortFlag(args, "n")
+        ? [{ deny: "`rsync` with deletion is blocked. List the files with `--dry-run`, then `gomi` them." }]
+        : [];
     case "find": {
       const findings: Finding[] = [];
       if (args.includes("-delete")) {
@@ -163,13 +219,8 @@ function check(words: Word[]): Finding[] {
       });
       return findings;
     }
-    case "git": {
-      const sub = gitSubcommand(args);
-      const dryRun = sub.slice(1).some((arg) => arg === "--dry-run" || (arg !== null && /^-[A-Za-z]*n/.test(arg)));
-      return sub[0] === "clean" && !dryRun
-        ? [{ deny: "`git clean` is blocked. List the files with `git clean -n`, then `gomi` them." }]
-        : [];
-    }
+    case "git":
+      return checkGit(args);
     case "sh":
     case "bash":
     case "zsh":
