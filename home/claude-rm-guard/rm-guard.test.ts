@@ -22,6 +22,16 @@ const allowed = [
   "eval 'ls -la'",
   "nu -c 'ls'",
   "FOO=bar",
+  'X=rm; echo "$X"',
+  "git reset --soft HEAD~1",
+  "git checkout main",
+  "git checkout -b feature",
+  "git restore --staged file.txt",
+  "git stash push -u",
+  "git stash pop",
+  "git worktree remove ../repo---feature",
+  "rsync -a src/ dest/",
+  "rsync -an --delete src/ dest/",
 ];
 
 const denied = [
@@ -72,6 +82,21 @@ const denied = [
   "if true; then rm file.txt; fi",
   "f() { rm file.txt; }; f",
   "ls 'unterminated",
+  "X=rm; $X file.txt",
+  "$(echo rm) file.txt",
+  'sudo "$X" file.txt',
+  "git reset --hard",
+  "git -C repo reset --hard origin/main",
+  "git checkout -- file.txt",
+  "git checkout .",
+  "git checkout -f main",
+  "git restore file.txt",
+  "git restore --staged --worktree file.txt",
+  "git stash drop",
+  "git stash clear",
+  "git worktree remove --force ../repo---feature",
+  "truncate -s 0 file.txt",
+  "rsync -a --delete src/ dest/",
 ];
 
 test.each(allowed)("allows %s", (command) => {
