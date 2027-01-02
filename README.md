@@ -253,12 +253,8 @@ git pull
 nh darwin switch
 ```
 
-To update right away instead, `nhup` updates the inputs to their newest commits (no cooldown), switches,
-and pushes the lock to main; `nhu` builds instead of switching. What they build is pushed to the Cachix
-cache too, which needs a write token for the cache on each Mac, set once:
-```bash
-nix run nixpkgs#cachix -- authtoken --stdin
-```
+To update right away instead, `nhup` starts the same workflow without the cooldown. Merge the update PR once
+its checks pass, then pull and switch as above.
 
 Update nvfetcher-tracked tool versions (regenerates `pkgs/_sources/`):
 ```bash
