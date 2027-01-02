@@ -19,12 +19,4 @@ in
 
     "Library/Application Support/Code/User/keybindings.json".source = keybindings-json;
   };
-
-  # The patch re-signs the bundle, so VS Code's updater stops working: use
-  # `brew upgrade --cask visual-studio-code`. Writing to the bundle needs the
-  # terminal allowed under Privacy & Security > App Management.
-  home.activation.vscodeBackground = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    run ${lib.getExe pkgs.bun} ${./vscode-background.ts} apply \
-      || warnEcho "VS Code background was not applied. Allow your terminal under App Management and switch again."
-  '';
 }
