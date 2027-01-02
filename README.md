@@ -78,9 +78,9 @@ configuration — and in this order.
   build from their own pinned nixpkgs, so only their own updates rebuild them. Dupin is a cask
   signed with a Developer ID, so it keeps its permissions when it updates itself. It starts at login
   from the launchd agent in [`home/dupin.nix`](home/dupin.nix), so leave Launch at login off in its
-  Settings; allow it Accessibility the first time a window shortcut asks, and Always Allow for
-  pasting from other apps when clipboard history (⌥⌘V) asks. The window extension and its grants
-  come from the `dupin` pin. If a Dupin update changes its extension sandbox, the grants stop
+  Settings: a second instance breaks clipboard history, and a switch warns when it finds one. Allow it
+  Accessibility the first time a window shortcut asks, and Always Allow for pasting from other apps
+  when clipboard history (⌥⌘V) asks. The window extension and its grants come from the `dupin` pin. If a Dupin update changes its extension sandbox, the grants stop
   applying: update the pin and switch, or turn the extension on in Dupin's Settings.
 
 * Turn on Reduce transparency and Reduce motion in System Settings > Accessibility. macOS protects

@@ -116,4 +116,15 @@ in
       EnvironmentVariables.XDG_CONFIG_HOME = config.xdg.configHome;
     };
   };
+
+  ## A second instance
+  # Dupin's own Launch at login starts another one next to the agent, and only
+  # one can open the clipboard history (#915). Reading the login items needs
+  # a permission prompt, so this counts processes. The extension host has an
+  # argument, so -x leaves it out.
+  home.activation.dupinSingleInstance = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if [ "$(/usr/bin/pgrep -fx ${dupin} | wc -l)" -gt 1 ]; then
+      warnEcho "Dupin is running twice, which breaks its clipboard history. Remove Dupin from System Settings > General > Login Items, then run: pkill -x dupin; launchctl kickstart gui/$UID/org.nix-community.home.dupin"
+    fi
+  '';
 }
