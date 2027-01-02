@@ -9,6 +9,7 @@
     ./claude.nix
     ./direnv.nix
     ./dupin.nix
+    ./fzf.nix
     ./gh.nix
     ./ghostty.nix
     ./git.nix
