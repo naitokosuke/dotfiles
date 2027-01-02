@@ -29,9 +29,10 @@ An interactive, VS Code-flavoured walkthrough of this repository is published at
    cd dotfiles
    ```
 
-4. Apply the configuration:
+4. Apply the configuration, with the name of the Mac from [Hosts](#hosts) in place of `<host>`. Later
+   switches pick it from the hostname, which this one sets:
    ```bash
-   sudo nix run nix-darwin --extra-experimental-features "nix-command flakes" -- switch --flake .#Mac-big
+   sudo nix run nix-darwin --extra-experimental-features "nix-command flakes" -- switch --flake '.#<host>'
    ```
 
 ## First-Time Setup on a New Machine
@@ -241,7 +242,7 @@ nh darwin switch
 ```
 
 `nh` picks the host from the hostname, shows nix-output-monitor progress and a closure diff before
-activating. `sudo darwin-rebuild switch --flake .#Mac-big` is the plain equivalent.
+activating. `sudo darwin-rebuild switch --flake '.#<host>'` is the plain equivalent.
 
 Inputs are pinned with [tack](https://github.com/manic-systems/tack) in [`.tack/pins.toml`](.tack/pins.toml), and
 `flake.nix` declares none itself. After editing the pins, run `tack update <name>`; `tack look` shows what is behind
