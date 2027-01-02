@@ -13,7 +13,6 @@
     ./privacy.nix
     ./screen_capture.nix
     ./tailscale.nix
-    ./universalaccess.nix
     ./xcode.nix
   ];
 }
