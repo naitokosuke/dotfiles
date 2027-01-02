@@ -29,13 +29,7 @@ An interactive, VS Code-flavoured walkthrough of this repository is published at
    cd dotfiles
    ```
 
-4. Grant Full Disk Access to the app that runs the switch, in System Settings > Privacy &
-   Security > Full Disk Access: the terminal you use, or, over SSH, Allow full disk access for
-   remote users under Remote Login. [`hosts/common/universalaccess.nix`](hosts/common/universalaccess.nix)
-   writes `com.apple.universalaccess`, which macOS protects, so without it activation aborts at
-   user defaults. Only a person or an MDM server can grant it. Restart the terminal after granting.
-
-5. Apply the configuration:
+4. Apply the configuration:
    ```bash
    sudo nix run nix-darwin --extra-experimental-features "nix-command flakes" -- switch --flake .#Mac-big
    ```
@@ -87,6 +81,10 @@ configuration — and in this order.
   pasting from other apps when clipboard history (⌥⌘V) asks. The window extension and its grants
   come from the `dupin` pin. If a Dupin update changes its extension sandbox, the grants stop
   applying: update the pin and switch, or turn the extension on in Dupin's Settings.
+
+* Turn on Reduce transparency and Reduce motion in System Settings > Accessibility. macOS protects
+  these settings, and a switch that writes them aborts without Full Disk Access, so they are not
+  declared.
 
 * Require a password as soon as the display turns off, on the MacBook. macOS asks for the user's
   password to change this, so it cannot be declared.
