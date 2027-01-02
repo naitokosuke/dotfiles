@@ -220,12 +220,12 @@
     "type": "github",
     "owner": "naitokosuke",
     "repo": "vscode-settings",
-    "rev": "87ea30d36ff1e6d4a7f3208d3b38c5357595b951",
-    "narHash": "sha256-5Fg7xk3jM9eeXgqjPUUovUzUw40OpoFl3FGlxdYqINU=",
-    "lastModified": 1798504704,
+    "rev": "4b015a626fd78f10c14bd398c37d24db32921cd0",
+    "narHash": "sha256-YEXFTVaVXmsr2mhKyJr6nhI2r77WwTfaxAR5rRIBb88=",
+    "lastModified": 1798894575,
     "archive": {
-      "hash": "sha256-il+CQSXnCPXs6PQDYD1WJSLUcapcr9avOgGJ6N7xmJ4=",
-      "outHash": "sha256-R5jKnUfL4GsmslgJVY84OUX1RNSeuaPA0DkP/fOMwu4="
+      "hash": "sha256-yCwzIpRijZpPxq0BaOLHziOjL/xKB0wyahUa2omDGa4=",
+      "outHash": "sha256-wbLHuVvYnMqMbzDUi68jVur9/VRqE3AWOUBvs5HYbe8="
     },
     "public": true
   }
