@@ -163,7 +163,7 @@ create by hand first. Worth revisiting when there is a secret that actually want
 ├── .tack/             # Inputs, pinned with tack: pins.toml is edited by hand,
 │                      #   pins.lock.json and default.nix are generated
 ├── nvfetcher.toml     # Version tracker for CLI tools not in nixpkgs (nvfetcher)
-├── pkgs/              # Custom package derivations (cclens, frog, gh-secure, gh-sub-issue, playwright-cli, vite-plus)
+├── pkgs/              # Custom package derivations (cclens, frog, fxtwitter, gh-secure, gh-sub-issue, playwright-cli, vite-plus)
 │   └── _sources/      # nvfetcher-generated pins (version + URL + hash) — never edit by hand
 ├── modules/
 │   └── naitokosuke/   # Shared module: personal constants (username, email, …)
@@ -180,7 +180,7 @@ create by hand first. Worth revisiting when there is a secret that actually want
 │   ├── ghostty.nix    # Terminal
 │   ├── starship.nix   # Prompt
 │   ├── claude-*       # Claude Code context, skills and deletion guard hook
-│   └── …              # adrafinil, atuin, direnv, dupin, gh, gomi, gwq, gyaku, haipaki, mcp, nh, pnpm, privacy, rex, ssh, vscode, zoxide
+│   └── …              # The rest, listed in default.nix
 └── docs/              # Interactive walkthrough web app (Vite+ / void)
                        #   deployed to https://dotfiles.naito.dev/
 ```
@@ -191,7 +191,9 @@ Each `default.nix` aggregates the modules in its directory — see them for the 
 
 Managed via nixpkgs. See [`hosts/common/packages.nix`](hosts/common/packages.nix).
 
-Tools not available in nixpkgs ([`frog`](https://github.com/wevm/frog),
+Tools not available in nixpkgs ([`cclens`](https://github.com/lambdalisue/cclens),
+[`frog`](https://github.com/wevm/frog),
+[`fxtwitter`](https://github.com/otnc/fxtwitter-wrapper),
 [`gh-secure`](https://github.com/GitHubSecurityLab/gh-secure),
 [`gh-sub-issue`](https://github.com/yahsan2/gh-sub-issue),
 [`vite-plus`](https://github.com/voidzero-dev/vite-plus) (`vp`),
